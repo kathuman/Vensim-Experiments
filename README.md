@@ -30,6 +30,13 @@ The following files are available:
 * An *mdl* file with a System Dynamics model that can be run in Vensim, or 
 * An *ipynb* file that can be opened as a [Jupyter Notebook](https://github.com/jupyter/notebook) or [Jupyter Lab](https://github.com/jupyterlab/jupyterlab) 
  
+## AI Reliability Illusion
+
+An interactive system dynamics model of a supply chain that learns to trust AI: how a system can look more reliable while it becomes less reliable, and how a detection governor damps the cycle.
+
+* **Live model:** https://kathuman.github.io/Vensim-Experiments/26-12-AI-Reliability-Illusion/ (add `?scenario=governor` or `?scenario=audit` to open a given policy)
+* Source, Python version, diagrams and equations: [`26-12-AI-Reliability-Illusion/`](26-12-AI-Reliability-Illusion/)
+
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 

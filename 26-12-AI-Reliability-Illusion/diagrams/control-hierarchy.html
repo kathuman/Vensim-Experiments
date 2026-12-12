@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Supply Chain Control Hierarchy</title>
+<meta name="claude:search" content="A diagram of the supply chain as a hierarchy of control levels, from physical assets up to institutions, showing control actions flowing down, feedback flowing up, the information layer as the feedback channel, and how far automation and AI have reached at each level. Resembles a sociotechnical control structure in the style of Rasmussen or STAMP.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: conceptual control-structure diagram
+   IDEA engineering datasheet, companion to the CLD page
+   PICTURE stacked controller levels with control down, feedback up, info spine, peer firms
+   COLOUR white, ink, cobalt strip; automation status in cobalt steps, orange for the current AI frontier
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT strip title, diagram full width, then reading notes in two columns */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#111318,#e8ebf4);--mute:light-dark(#5a6070,#9aa2b8);--rule:light-dark(#d9deea,#283049);--zone:light-dark(#eef2ff,#121a33);--cob:#1240e0;--s0:light-dark(#ffffff,#0a0d18);--s1:light-dark(#dfe6ff,#1a2550);--s2:light-dark(#9db0f5,#2c46a8);--s3:light-dark(#1240e0,#5577ff);--fr:light-dark(#e2571c,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.strip h1{font:600 clamp(30px,4.2vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:24ch}
+.strip p{margin:0;max-width:74ch;color:#dfe6ff}
+h2{font:600 24px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.scroll{overflow-x:auto}
+#h{display:block;width:100%;min-width:900px;height:auto}
+#h text{font-family:Inter,sans-serif;fill:var(--ink)}
+#h .lv{font:600 17px "Space Grotesk",sans-serif}
+#h .ex{font-size:14px;fill:var(--mute)}
+#h .hz{font-size:13px;fill:var(--mute)}
+#h .ar{font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#h .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+#h .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+#h .fb{stroke:var(--mute);stroke-dasharray:5 4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:28px}
+.cols p{margin:0 0 10px}
+</style>
+
+<header class="band strip"><div class="wrap">
+<h1>AI is the first automation to reach the coordination level</h1>
+<p>The supply chain as a hierarchy of control. Each level sets constraints and setpoints for the level below and receives feedback from it. Automation has climbed this stack from the bottom for two centuries; AI now operates at planning and coordination, and touches governance.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="scroll"><svg id="h" viewBox="0 0 1200 830" role="img" aria-label="Six stacked control levels with control actions down, feedback up, an information spine and peer firms"></svg></div>
+<div class="legend">
+<span><span class="sw" style="background:var(--s0)"></span>Human</span>
+<span><span class="sw" style="background:var(--s1)"></span>Human, AI advising</span>
+<span><span class="sw" style="background:var(--fr)"></span>AI frontier now</span>
+<span><span class="sw" style="background:var(--s2)"></span>Algorithmic</span>
+<span><span class="sw" style="background:var(--s3)"></span>Automated</span>
+<span>Solid arrow: control action, down. Dashed arrow: feedback, up.</span>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div><h2>Information is not a rung</h2><p>In the seven-layer list, information sat between execution and planning. As a control structure it does not belong there: it controls nothing. It is the measurement channel that carries feedback to every level, so it is drawn as a spine. That leaves six control levels. Whoever designs this channel decides what each level can see, and that makes it a quiet form of control in its own right.</p></div>
+<div><h2>Coordination is partly sideways</h2><p>Coordination and planning work across firms as well as up and down. Contracts, collaborative planning and negotiation connect peers who don't control each other. That is where AI agents now meet other firms' agents. Interactions there can create dynamics that no single control hierarchy designed or watches, as in algorithmic trading.</p></div>
+<div><h2>Where humans stay</h2><p>As the controllers below them speed up and get harder to see into, the upper levels lose sight of them, because their feedback arrives filtered by models. The human role at the top is not supplying more answers. It is setting purpose and constraints, and owning accountability. That only works if the feedback channel stays readable by people.</p></div>
+</div>
+<p class="wrap" style="font-size:14px;color:var(--mute);margin-top:18px">Basis: Rasmussen (1997) on the sociotechnical hierarchy in risk management; Leveson's STAMP control structures. The dates for automation reaching each level are approximate.</p>
+</section>
+
+<script>
+{
+const L=[
+{n:'Institutional',ex:'Regulation, GMP, trade rules, social norms',hz:'Years to decades',st:'s0',ai:'Human; AI drafts and monitors compliance'},
+{n:'Purpose and governance',ex:'Objectives, cost–resilience–access trade-offs, risk appetite, decision rights',hz:'Years',st:'s1',ai:'Human by necessity; AI advises'},
+{n:'Coordination',ex:'S&OP, contracts, supplier negotiation, collaborative planning',hz:'Months to quarters',st:'fr',ai:'AI agents entering now',peer:1},
+{n:'Planning and decision',ex:'Forecasting, supply planning, allocation, network design',hz:'Weeks to years',st:'s2',ai:'Optimisation since the 1990s; AI agents now',peer:1},
+{n:'Execution and control',ex:'Scheduling, picking, process control, quality release',hz:'Minutes to days',st:'s3',ai:'PLC and MES since the 1970s'},
+{n:'Physical',ex:'Plants, lines, warehouses, trucks, inventory',hz:'Seconds to hours',st:'s3',ai:'Mechanised since the 1800s; robotics'}];
+const A=[
+['Laws, licences, standards','Inspections, audits, incident reports'],
+['Objectives, risk appetite, decision rights','Performance against targets, risk exposure'],
+['Agreed demand, supply and capacity plans','Plan feasibility, gaps, exceptions'],
+['Schedules, allocations, inventory targets','Adherence, backlog, yields'],
+['Setpoints, work orders, batch releases','Sensor data, counts, quality results']];
+const svg=document.getElementById('h'),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const tx=(s,a,p)=>{const e=mk('text',a,p);e.textContent=s;return e};
+const d=mk('defs',{});[['a','var(--ink)'],['f','var(--mute)']].forEach(([id,c])=>{const m=mk('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},d);mk('path',{d:'M0,0L10,5L0,10z',fill:c},m)});
+const X0=130,X1=820,BH=86,G=52,Y0=24,fill=s=>`var(--${s})`;
+// information spine
+const sy=Y0+20,sh=L.length*BH+(L.length-1)*G-40;
+mk('rect',{x:30,y:sy,width:46,height:sh,fill:'var(--zone)',stroke:'var(--rule)'});
+const st=tx('Information layer: orders, ERP, inventory records, track and trace',{x:0,y:0,class:'ex','text-anchor':'middle',transform:`translate(58 ${sy+sh/2}) rotate(-90)`});st.style.fill='var(--ink)';
+L.forEach((l,i)=>{const y=Y0+i*(BH+G);
+ mk('line',{x1:76,y1:y+BH/2,x2:X0,y2:y+BH/2,class:'ln fb'});
+ mk('rect',{x:X0,y,width:X1-X0,height:BH,rx:4,class:'box'});
+ mk('rect',{x:X0,y,width:14,height:BH,fill:fill(l.st),stroke:'var(--ink)','stroke-width':1.4});
+ tx(l.n,{x:X0+30,y:y+28,class:'lv'});tx(l.hz,{x:X1-14,y:y+28,class:'hz','text-anchor':'end'});
+ tx(l.ex,{x:X0+30,y:y+52,class:'ex'});
+ const t=tx(l.ai,{x:X0+30,y:y+74,class:'hz'});t.style.fill=l.st==='fr'?'var(--fr)':'var(--ink)';t.style.fontWeight=600;
+ if(l.peer){mk('rect',{x:990,y:y+8,width:190,height:BH-16,rx:4,fill:'var(--zone)',stroke:'var(--rule)'});
+  tx("Other firms' controllers",{x:1085,y:y+38,'text-anchor':'middle',class:'ex'}).style.fill='var(--ink)';
+  tx('human and AI agents',{x:1085,y:y+58,'text-anchor':'middle',class:'ex'});
+  mk('line',{x1:X1+2,y1:y+BH/2,x2:988,y2:y+BH/2,class:'ln','marker-end':'url(#a)','marker-start':'url(#a)'});
+  tx(i===2?'negotiation, contracts':'shared forecasts, orders',{x:905,y:y+BH/2-8,'text-anchor':'middle',class:'ar'})}
+ if(i<A.length){const y1=y+BH,y2=y1+G;
+  mk('line',{x1:300,y1:y1+2,x2:300,y2:y2-2,class:'ln','marker-end':'url(#a)'});tx(A[i][0],{x:312,y:y1+G/2+5,class:'ar'});
+  mk('line',{x1:640,y1:y2-2,x2:640,y2:y1+2,class:'ln fb','marker-end':'url(#f)'});tx(A[i][1],{x:652,y:y1+G/2+5,class:'ar'}).style.fill='var(--mute)'}});
+}
+</script>
+
+<p style="max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 32px;font:14px Inter,system-ui,sans-serif"><a href="../index.html">Back to the interactive model</a></p>
+</html>

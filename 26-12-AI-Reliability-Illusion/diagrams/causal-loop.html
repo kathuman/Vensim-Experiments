@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Reliance Feedback Structure</title>
+<meta name="claude:search" content="A causal loop diagram of how reliance on AI in supply chain management interacts with model opacity, instability and homogeneity. It shows reinforcing and balancing feedback loops with polarities and delays, a link table with mechanisms, and a loop table computed from the graph. Resembles a system dynamics conceptual model or dynamic hypothesis sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical conceptual model for a system dynamicist
+   IDEA engineering datasheet for a dynamic hypothesis
+   PICTURE the full CLD, loops identified, click a loop to trace it
+   COLOUR white, black ink, cobalt strip; R loops red-orange, B loops teal
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT strip title, finding, diagram full width, then loop and link tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf4);--mute:light-dark(#5a6070,#9aa2b8);--rule:light-dark(#d9deea,#283049);--zone:light-dark(#eef2ff,#121a33);--cob:#1240e0;--r:light-dark(#c8361c,#ff7a5c);--b:light-dark(#0b7d6c,#3fd0b8);--hl:light-dark(#1240e0,#7d9bff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.strip h1{font:600 clamp(30px,4.2vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.strip p{margin:0;max-width:72ch;color:#dfe6ff}
+.frame{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:20px}
+.frame div{background:var(--bg);padding:12px 14px;font-size:14px}
+.frame b{display:block;font:600 15px "Space Grotesk",sans-serif;margin-bottom:2px}
+h2{font:600 26px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#cld{display:block;width:100%;min-width:920px;height:auto}
+#cld text{font-family:Inter,sans-serif;fill:var(--ink)}
+#cld .node{font-size:15px;font-weight:500}
+#cld .stock rect{fill:var(--zone);stroke:var(--rule)}
+#cld .exo{font-style:italic}
+#cld .edge{fill:none;stroke:var(--mute);stroke-width:1.6}
+#cld .sign{font-size:19px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#cld .dly{stroke:var(--ink);stroke-width:2}
+#cld .lid{font:600 15px "Space Grotesk",sans-serif;text-anchor:middle;dominant-baseline:central}
+#cld .lname{font-size:13px;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#cld .on{stroke:var(--hl);stroke-width:3}
+#cld.dim .edge:not(.on){opacity:.25}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend b{color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols p{margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:600 14px "Space Grotesk",sans-serif;text-align:left;border-bottom:2px solid var(--ink);padding:7px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+tbody tr.pick{cursor:pointer}
+tbody tr.pick:hover,tbody tr.sel{background:var(--zone)}
+.t{font:600 14px "Space Grotesk",sans-serif;white-space:nowrap}
+.R{color:var(--r)}.B{color:var(--b)}
+.pol{font-weight:600;text-align:center}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}}
+</style>
+
+<header class="band strip"><div class="wrap">
+<h1>AI makes the supply chain look more reliable while it becomes less so</h1>
+<p>Causal loop model of reliance on AI in supply chain decisions, built around opacity, instability and homogeneity. Five reinforcing loops push reliance up by suppressing error detection; the only brakes act through real disruptions, after a delay.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="frame">
+<div><b>Reference mode</b>AI reliance and perceived reliability climb steadily while undetected model errors build up, until a correlated shock causes a sharp loss of trust and a scramble for human judgment that has already eroded.</div>
+<div><b>Boundary and horizon</b>Industry level, 5 to 15 years. Endogenous: reliance, trust, skills, detection, homogeneity. Exogenous: environmental change. Excluded: regulation, cost of compute, labour market.</div>
+<div><b>Stocks</b>AI reliance, perceived AI reliability, human judgment capacity, latent model errors, model homogeneity (shaded in the diagram).</div>
+</div>
+<div class="scroll"><svg id="cld" viewBox="0 0 1300 800" role="img" aria-label="Causal loop diagram with 14 variables and 19 feedback loops"></svg></div>
+<div class="legend"><span><b>+</b> same direction</span><span><b>−</b> opposite direction</span><span><b>||</b> significant delay</span><span><b class="R">R</b> reinforcing</span><span><b class="B">B</b> balancing</span><span><i>Italic</i> exogenous</span><span>Click a loop in the table to trace it</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Dynamic hypothesis</h2>
+<p><b>Early phase.</b> Efficiency lock-in (R1) drives adoption. Complacency (R2), deskilling (R3), opacity masking (R4) and the monoculture blind spot (R5) all strengthen it, and they share one mechanism: they cut the number of errors that get detected, not the number of errors that exist. Perceived reliability is fed by detected errors, so it separates from actual reliability, which sits in the latent error stock.</p>
+<p><b>Instability.</b> Patch churn (R6) works against error correction (B1). Every retraining fixes known faults and adds new, untested behaviour, and environmental change keeps adding errors from outside. The track record people trust is evidence about an earlier version operating in an earlier world.</p>
+<p><b>Late phase.</b> The balancing loops that could stop the drift, the systemic wake-up call (B2) and crisis relearning (B3), only act through actual disruption, and each carries two or more delays. By the time they dominate, human judgment has run down and homogeneity has made the shock correlated across firms. The structure implies overshoot and collapse of trust, with a risk of oscillation as reliance swings back once the crisis fades.</p>
+<p><b>Archetypes.</b> Shifting the Burden: AI is the quick fix, and its side effect erodes the fundamental solution, human judgment. R6 is Fixes that Fail. The tragedy-of-the-commons element is homogeneity: each firm's adoption is rational, while correlation is a cost shared by everyone.</p>
+<p><b>Leverage.</b> Make detection independent of reliance: practised manual operation (protects J), mandated model and data diversity (protects V), shadow benchmarks that estimate latent errors rather than counting the ones found, and change control on model updates. This is a CLD, so loop polarity shows tendency only. Gains and delay lengths need a stock-and-flow simulation before any conclusion about which loop dominates.</p>
+</div>
+<div>
+<h2>Loops</h2>
+<div class="scroll"><table class="stack" id="loops"><thead><tr><th>ID</th><th>Name</th><th>Path</th><th>−</th><th>||</th></tr></thead><tbody></tbody></table></div>
+<p class="note">All 19 elementary cycles are enumerated from the link table on load and classified by the product of signs. The 10 compound loops combine the named mechanisms.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Link table</h2>
+<div class="scroll"><table class="stack" id="links"><thead><tr><th>#</th><th>From</th><th>To</th><th>Pol.</th><th>Delay</th><th>Mechanism</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<script>
+{
+const N={
+A:{t:['AI reliance'],x:190,y:430,s:1},
+F:{t:['Operational','performance'],x:330,y:392},
+P:{t:['Perceived AI','reliability'],x:560,y:318,s:1},
+J:{t:['Human judgment','capacity'],x:360,y:160,s:1},
+S:{t:['Scrutiny of','AI outputs'],x:730,y:185},
+D:{t:['Detected','errors'],x:870,y:430},
+O:{t:['Model opacity'],x:530,y:490},
+H:{t:['Model','homogeneity'],x:240,y:660,s:1},
+V:{t:['Diversity of','independent judgment'],x:560,y:615},
+C:{t:['Decision','correlation'],x:610,y:755},
+X:{t:['Systemic','disruption severity'],x:1080,y:80},
+U:{t:['Model update','frequency'],x:985,y:285},
+L:{t:['Latent model','errors'],x:1090,y:470,s:1},
+E:{t:['Environmental','change'],x:950,y:640,e:1}};
+// from,to,sign,delay,ctrl(s),signSide,mechanism,basis
+const E=[
+['A','F',1,0,[[250,400]],1,'Delegating routine planning and execution to agents cuts cycle time and cost.','Assumption, consistent with automation evidence'],
+['F','P',1,0,[[450,385]],1,'Visible performance gains are read as evidence that the system is reliable.','Trust in automation literature (Lee & See 2004)'],
+['P','A',1,0,[[360,215]],-1,'Trusted systems get more decisions delegated to them.','Parasuraman & Riley 1997'],
+['A','J',-1,1,[[200,250]],1,'Tasks no longer practised decay as skills, and new staff never build them.','Bainbridge 1983, ironies of automation'],
+['J','S',1,0,[[540,120]],1,'Only people who can reason about the problem can meaningfully check the output.','Expert judgment'],
+['P','S',-1,0,[[690,300]],1,'Trust lowers the felt need to check outputs.','Parasuraman & Manzey 2010, automation complacency'],
+['S','D',1,0,[[840,260]],1,'Checking surfaces errors that would otherwise pass.','Definitional'],
+['D','P',-1,0,[[720,395]],1,'Each visible error lowers trust in the system.','Lee & See 2004'],
+['A','O',1,0,[[350,500]],-1,'Deeper delegation and agent chaining move more decision logic into model weights and inter-agent calls.','Assumption'],
+['O','D',-1,0,[[700,505]],1,'The less legible the reasoning, the harder it is to tell a wrong answer from a right one.','Explainability literature; assumption on magnitude'],
+['A','H',1,1,[[150,560]],1,'As firms adopt AI they converge on a few foundation models, vendors and data sources.','Assumption, platform concentration'],
+['H','V',-1,0,[[400,600]],1,'Shared models, data and prompts replace the varied heuristics of independent planners.','Assumption'],
+['V','D',1,0,[[830,610]],-1,'Diverse views disagree, and disagreement exposes errors.','Page 2007; ensemble logic'],
+['H','C',1,0,[[390,770]],1,'Same model, same signal: firms react the same way at the same time.','Correlated-agent argument; assumption'],
+['C','X',1,1,[[1300,860],[1330,250]],-1,'Correlated actions, such as buying ahead or switching to the same alternate supplier, amplify a shock once it arrives.','Bullwhip and shortage-gaming literature (Lee et al. 1997)'],
+['L','X',1,1,[[1175,290]],-1,'Undetected errors surface as failures when conditions shift.','Expert judgment'],
+['X','P',-1,0,[[640,60]],-1,'A visible systemic failure damages trust in AI-run planning.','Lee & See 2004'],
+['X','J',1,1,[[720,-50]],1,'Crises force manual work and trigger reinvestment in human expertise.','Assumption; post-crisis capability building'],
+['D','L',-1,0,[[980,405]],1,'Detected errors get corrected.','Definitional'],
+['L','D',1,0,[[975,540]],1,'More latent errors means more to find, for a given detection effort.','Definitional'],
+['D','U',1,0,[[895,330]],1,'Error findings prompt retraining, fine-tuning, prompt changes and model swaps.','Observed MLOps practice'],
+['U','L',1,0,[[1075,350]],1,'Every update changes behaviour in untested ways, so the past track record no longer applies.','Model drift and update literature; assumption'],
+['E','L',1,0,[[1040,590]],1,'Shifts in demand, regulation and geopolitics move the world away from the training data.','Distribution shift']];
+const NAMED={
+'A,F,P':['R1','Efficiency lock-in','Exponential adoption',[395,318],-1],
+'D,P,S':['R2','Complacency','Trust and checking diverge',[755,315],1],
+'A,D,J,P,S':['R3','Deskilling','Slow erosion of the ability to override',[470,215],1],
+'A,D,O,P':['R4','Opacity masking','Errors hidden as reliance deepens',[665,440],-1],
+'A,D,H,P,V':['R5','Monoculture blind spot','Loss of dissent across firms',[395,555],-1],
+'D,L,U':['R6','Patch churn','Instability, fixes that fail',[1000,385],1],
+'D,L':['B1','Error correction','Goal-seeking reduction of known errors',[978,465],1],
+'A,C,H,P,X':['B2','Systemic wake-up call','Delayed collapse of trust',[810,690],-1],
+'D,J,L,S,X':['B3','Crisis relearning','Delayed rebuild of human judgment',[905,195],-1]};
+const svg=document.getElementById('cld'),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const defs=mk('defs',{});
+const mkr=(id,c)=>{const m=mk('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);mk('path',{d:'M0,0L10,5L0,10z',fill:c},m)};
+const css=getComputedStyle(document.documentElement);
+mkr('ah','var(--mute)');mkr('ahon','var(--hl)');
+['R','B'].forEach(t=>{const m=mk('marker',{id:'ah'+t,viewBox:'0 0 10 10',refX:6,refY:5,markerWidth:8,markerHeight:8,markerUnits:'userSpaceOnUse',orient:'auto'},defs);mk('path',{d:'M0,0L10,5L0,10z',fill:t=='R'?'var(--r)':'var(--b)'},m)});
+const gE=mk('g',{}),gL=mk('g',{}),gN=mk('g',{});
+// nodes
+for(const k in N){const n=N[k],g=mk('g',{class:n.s?'stock':''},gN);const r=n.s?mk('rect',{rx:3},g):null;
+ const tx=mk('text',{class:'node'+(n.e?' exo':''),'text-anchor':'middle',x:n.x,y:n.y-(n.t.length-1)*9+5},g);
+ n.t.forEach((l,i)=>{const s=mk('tspan',{x:n.x,dy:i?18:0},tx);s.textContent=l});
+ const b=tx.getBBox();n.b={x:b.x-8,y:b.y-6,w:b.width+16,h:b.height+12};
+ if(r){r.setAttribute('x',n.b.x+3);r.setAttribute('y',n.b.y+3);r.setAttribute('width',n.b.w-6);r.setAttribute('height',n.b.h-6)}}
+const inB=(p,b)=>p[0]>b.x&&p[0]<b.x+b.w&&p[1]>b.y&&p[1]<b.y+b.h;
+const bez=(p0,c1,c2,p3,t)=>{const u=1-t;return[0,1].map(i=>u*u*u*p0[i]+3*u*u*t*c1[i]+3*u*t*t*c2[i]+t*t*t*p3[i])};
+const edgeEls=[];
+E.forEach((e,i)=>{const a=N[e[0]],z=N[e[1]],p0=[a.x,a.y-4],p3=[z.x,z.y-4];let c1,c2;
+ if(e[4].length==2){[c1,c2]=e[4]}else{const q=e[4][0];c1=[p0[0]+2/3*(q[0]-p0[0]),p0[1]+2/3*(q[1]-p0[1])];c2=[p3[0]+2/3*(q[0]-p3[0]),p3[1]+2/3*(q[1]-p3[1])]}
+ const pts=[];for(let k=0;k<=300;k++)pts.push(bez(p0,c1,c2,p3,k/300));
+ let s=0;while(s<300&&inB(pts[s],a.b))s++;let f=300;while(f>0&&inB(pts[f],z.b))f--;f=Math.max(f-2,s+2);
+ const seg=pts.slice(s,f+1);
+ const path=mk('path',{class:'edge',d:'M'+seg.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L'),'marker-end':'url(#ah)'},gE);
+ const tan=(j)=>{const p=seg[Math.min(j+1,seg.length-1)],q=seg[Math.max(j-1,0)],dx=p[0]-q[0],dy=p[1]-q[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+ // sign near head
+ let acc=0,j=seg.length-1;while(j>1&&acc<24){acc+=Math.hypot(seg[j][0]-seg[j-1][0],seg[j][1]-seg[j-1][1]);j--}
+ const [tx,ty]=tan(j),sd=e[5];
+ const sg=mk('text',{class:'sign',x:seg[j][0]-ty*14*sd,y:seg[j][1]+tx*14*sd},gL);sg.textContent=e[2]>0?'+':'−';
+ if(e[3]){const m=Math.floor(seg.length/2),[mx,my]=tan(m),c=seg[m];[-3,3].forEach(o=>{const cx=c[0]+mx*o,cy=c[1]+my*o;mk('line',{class:'dly',x1:cx-my*8,y1:cy+mx*8,x2:cx+my*8,y2:cy-mx*8},gL)})}
+ edgeEls.push(path)});
+// cycles
+const keys=Object.keys(N),adj={};keys.forEach(k=>adj[k]=[]);E.forEach((e,i)=>adj[e[0]].push([e[1],i]));
+const cyc=[];keys.forEach((s,si)=>{const go=(v,path,ed)=>{for(const[w,i]of adj[v]){if(w===s)cyc.push({n:path.slice(),e:[...ed,i]});else if(keys.indexOf(w)>si&&!path.includes(w))go(w,[...path,w],[...ed,i])}};go(s,[s],[])});
+let rc=7,bc=4;
+cyc.forEach(c=>{c.neg=c.e.filter(i=>E[i][2]<0).length;c.del=c.e.filter(i=>E[i][3]).length;c.type=c.neg%2?'B':'R';const k=c.n.slice().sort().join(',');const nm=NAMED[k];
+ if(nm){c.id=nm[0];c.name=nm[1];c.beh=nm[2];c.pos=nm[3];c.dir=nm[4]}else{c.id=c.type+(c.type=='R'?rc++:bc++);c.name='Compound';c.beh=''}
+ if(nm&&nm[0][0]!==c.type)console.warn('label mismatch',nm[0])});
+cyc.sort((a,b)=>(!!b.pos-!!a.pos)||a.type.localeCompare(b.type)*-1||a.id.localeCompare(b.id,undefined,{numeric:true}));
+// loop markers
+cyc.filter(c=>c.pos).forEach(c=>{const[x,y]=c.pos,r=15,col=c.type=='R'?'var(--r)':'var(--b)';const g=mk('g',{},gL);
+ const a0=-60*Math.PI/180,a1=a0+(c.dir>0?1:-1)*300*Math.PI/180,P=a=>[x+r*Math.cos(a),y+r*Math.sin(a)];
+ const[sx,sy]=P(a0),[ex,ey]=P(a1);mk('path',{d:`M${sx},${sy}A${r},${r} 0 1 ${c.dir>0?1:0} ${ex},${ey}`,fill:'none',stroke:col,'stroke-width':2,'marker-end':'url(#ah'+c.type+')'},g);
+ const t=mk('text',{class:'lid',x,y},g);t.textContent=c.id;t.style.fill=col;
+ const n=mk('text',{class:'lname',x,y:y+r+16},g);n.textContent=c.name});
+// tables
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const nm=k=>N[k].t.join(' ');
+const tb=document.querySelector('#loops tbody');
+tb.innerHTML=cyc.map((c,i)=>`<tr class="pick" data-i="${i}"><td data-l="ID" class="t ${c.type}">${c.id}</td><td data-l="Name">${esc(c.name)}${c.beh?`<br><span class="note">${esc(c.beh)}</span>`:''}</td><td data-l="Path">${c.n.map(k=>esc(nm(k))).join(' → ')} → ${esc(nm(c.n[0]))}</td><td data-l="Neg. links">${c.neg}</td><td data-l="Delays">${c.del}</td></tr>`).join('');
+let sel=-1;
+tb.addEventListener('click',ev=>{const tr=ev.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;sel=sel===i?-1:i;
+ tb.querySelectorAll('tr').forEach(r=>r.classList.toggle('sel',+r.dataset.i===sel));
+ edgeEls.forEach(p=>{p.classList.remove('on');p.setAttribute('marker-end','url(#ah)')});svg.classList.toggle('dim',sel>=0);
+ if(sel>=0)cyc[sel].e.forEach(k=>{edgeEls[k].classList.add('on');edgeEls[k].setAttribute('marker-end','url(#ahon)')});
+ if(sel>=0&&window.innerWidth<900)svg.scrollIntoView({behavior:'smooth',block:'center'})});
+document.querySelector('#links tbody').innerHTML=E.map((e,i)=>`<tr><td data-l="#">${i+1}</td><td data-l="From">${esc(nm(e[0]))}</td><td data-l="To">${esc(nm(e[1]))}</td><td data-l="Polarity" class="pol">${e[2]>0?'+':'−'}</td><td data-l="Delay">${e[3]?'||':''}</td><td data-l="Mechanism">${esc(e[6])}</td><td data-l="Basis">${esc(e[7])}</td></tr>`).join('');
+}
+</script>
+
+<p style="max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 32px;font:14px Inter,system-ui,sans-serif"><a href="../index.html">Back to the interactive model</a></p>
+</html>
