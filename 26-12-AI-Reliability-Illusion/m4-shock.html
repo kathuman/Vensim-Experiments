@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 · The shock · The AI reliability illusion</title>
+<meta name="description" content="Module 4: fragility builds up in calm times. Move the shock in time and watch the damage multiply.">
+<link rel="alternate" hreflang="es" href="es/m4-shock.html"><link rel="alternate" hreflang="da" href="da/m4-shock.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m4">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Module 4 of 6 · 10 minutes</p>
+<h1>Calm years store up the damage</h1>
+<p class="lede">The same disruption can be a nuisance or a crisis. What decides is not the shock itself but the state of the system when it arrives.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Two things make a shock worse</h2>
+<p>In the model, a disruption is any sudden event that the AI was not trained for: a pandemic, a port closure, a cyber attack, a sudden shift in demand. Its severity is multiplied by two things that build up quietly:</p>
+<ul>
+<li><b>Correlation.</b> If most firms rely on similar models, they make the same mistake at the same time. Nobody is left to absorb the shock or to see it differently.</li>
+<li><b>Hidden errors.</b> Errors that nobody found earlier all come to light under stress, at the worst moment.</li>
+</ul>
+<p>The chart shows a run <b>with no shocks at all</b>. The thick line shows how much a shock would be amplified if it arrived in that year. It climbs throughout the calm years.</p>
+</div>
+
+<div class="lab">
+<h3 id="h-win">The window of vulnerability</h3>
+<div id="kW" data-cf="Correlation factor" data-ef="Hidden-error factor"></div>
+<div class="fig" id="fW"></div>
+<p class="note" id="nW">Amplification = correlation factor × hidden-error factor. A value of 1 means the shock does no more damage than it would to a clean, diverse system.</p>
+</div>
+
+<div class="q">
+<p class="qq">Predict: the same shock arrives in year 2 or in year 10. How much worse is the year 10 disruption?</p>
+<div class="opts">
+<button data-fb="Much more. Eight years of growing reliance multiply the damage several times over.">About 20% worse</button>
+<button data-fb="More than that. Both multipliers grow together, so their product grows fast.">About twice as bad</button>
+<button data-ok data-fb="Amplification is about 1.6 times in year 2 and about 10.5 times in year 10, so the year 10 disruption is between six and seven times worse.">Six to seven times as bad</button>
+<button data-fb="Not quite that much in year 10, but it does reach about 20 times in year 18 if no shock comes first.">About twenty times as bad</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="prose">
+<h2>Experiment: choose when the shock comes</h2>
+<p>Move the first shock and switch the second one on or off. Watch the worst amplification and how far human judgment falls.</p>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="ctl">
+<label class="switch"><input type="checkbox" id="second" checked><span><b id="secondLbl">Second shock in year 22</b></span></label>
+</div>
+<div>
+<div id="tS"></div>
+<span class="ct" id="ctS1"></span><div id="kS1"></div><div class="fig sm" id="fS1"></div>
+<span class="ct" id="ctS2"></span><div id="kS2"></div><div class="fig sm" id="fS2"></div>
+<p class="note" id="nS"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>After the shock</h2>
+<p>Look at what happens in the year after a shock in the default run:</p>
+<ul>
+<li><b>Trust collapses</b> from about 0.88 to about 0.12, far below actual reliability. For a while people underrate the AI.</li>
+<li><b>Hidden errors come to light</b> and get fixed, so actual reliability improves a little.</li>
+<li><b>Human judgment recovers only partly</b>, from 0.19 to about 0.48, roughly half of where it started. A few months of crisis cannot rebuild a decade of practice.</li>
+<li><b>The cycle restarts.</b> Within about five years reliance is back to 0.75, and the second shock arrives at an even worse moment than the first.</li>
+</ul>
+<p>The system does not learn on its own. A crisis resets beliefs but not the structure that produced them.</p>
+
+<div class="box lv-m">
+<p class="tag">For managers: exposure is a stock</p>
+<ul>
+<li><b>Calm is not evidence of safety.</b> Your exposure grows during the quiet years. Stress-test AI-driven processes against scenarios they have never seen, especially after years without incidents.</li>
+<li><b>Keep a reserve of judgment.</b> Decide in advance who takes over which decisions when the AI is wrong, and make sure they still practise.</li>
+<li><b>Correlation is shared.</b> If your suppliers, logistics partners and competitors use the same models, a shock hits all of you at once. Ask about it in supplier risk reviews.</li>
+<li><b>Expect over-correction.</b> After a shock, trust may swing too low and good automation may be abandoned. Plan to restore autonomy step by step, based on audit evidence.</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For practitioners: the shock equations</p>
+<div class="eq">shock(t)      = shock size during [t1, t1 + w) and [t2, t2 + w), otherwise 0
+amplification = (1 + aC · H · R) · (1 + aL · L / Lref)     aC = 3, aL = 1
+disruption X  = shock · amplification
+revealed F    = kF · L during a shock                      kF = 1 /yr
+trust loss    = PR · eX · X                                eX = 1.5
+crisis skill  = (1 − J) · kX · X                           kX = 0.12</div>
+<p>The two factors multiply, so amplification grows faster than either. That makes the response to a shock strongly dependent on when it happens. The pulse is a rectangle of six months, so in Euler integration with dt = 1/52 it lasts 26 steps. Revealed errors (assumption A16) are new in version 2: they drain hidden errors during a shock and count as visible errors, so trust also falls through visible reliability, not only through the disruption term.</p>
+<p>The exogenous shock is the weakest part of the model's boundary. In reality, high correlation may also make shocks more likely, for example when many systems react to the same signal at once. See Haldane and May (2011) on homogeneity and systemic risk in banking, and Bommasani et al. (2022) on outcome homogenisation in machine learning.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/m4.js"></script>
+</body>
+</html>

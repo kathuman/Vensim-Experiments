@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab · The AI reliability illusion</title>
+<meta name="description" content="The full AI reliability illusion simulator: every parameter, three policies, downloadable data and shareable links.">
+<meta property="og:title" content="The AI reliability illusion: the lab">
+<meta property="og:image" content="images/preview.png">
+<link rel="alternate" hreflang="es" href="es/lab.html"><link rel="alternate" hreflang="da" href="da/lab.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="lab">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Lab</p>
+<h1>The full simulator</h1>
+<p class="lede">Every parameter of the model in one place. Choose a policy, change any assumption and compare the result with the baseline. Hover over a chart to read its values.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="grid2">
+<div class="panel" id="ctl">
+<div id="scen"></div>
+<div id="quick"></div>
+<div id="groups"></div>
+<div class="row" style="margin-top:14px">
+<button class="btn" id="reset"></button>
+<button class="btn" id="csv"></button>
+<button class="btn" id="link"></button>
+</div>
+<p class="note" id="msg" aria-live="polite"></p>
+</div>
+<div>
+<div id="tiles"></div>
+<span class="ct" id="ct1"></span><div id="k1"></div><div class="fig" id="f1"></div>
+<span class="ct" id="ct2"></span><div id="k2"></div><div class="fig sm" id="f2"></div>
+<span class="ct" id="ct3"></span><div id="k3"></div><div class="fig sm" id="f3"></div>
+<span class="ct" id="ct4"></span><div id="k4"></div><div class="fig sm" id="f4"></div>
+<p class="note" id="note"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Suggested experiments</h2>
+<ol>
+<li><b>Break the illusion.</b> Set complacency to 0 and opacity growth to 0. How much of the gap is left?</li>
+<li><b>Earlier shock.</b> Move the first shock to year 4. Is the system better off overall, or worse?</li>
+<li><b>Self-contamination.</b> Set self-contamination to 0.2. What happens to the recovery after each shock?</li>
+<li><b>A sluggish sensor.</b> Choose the governor and set the audit estimate delay to 2 years. How much does reliance overshoot?</li>
+<li><b>Cheap trust.</b> Double "visible errors that halve trust". What does a more forgiving culture do?</li>
+</ol>
+<p class="note">Assumptions are explained in <a href="m6-assumptions.html">module 6</a>. The same model runs in <a href="model/model.py">Python</a> and <a href="model/reliability-illusion.mdl">Vensim</a>.</p>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/lab.js"></script>
+</body>
+</html>

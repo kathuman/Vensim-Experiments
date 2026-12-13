@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-pålidelighedsillusionen: et kort kursus med en model, du selv kan køre</title>
+<meta name="description" content="Et interaktivt kursus i seks moduler om, hvordan tillid til AI kan få en forsyningskæde til at se mere pålidelig ud, mens den bliver mindre pålidelig, med en system dynamics-simulator, en Vensim-model og undervisningsmateriale.">
+<meta property="og:title" content="AI-pålidelighedsillusionen: et kort kursus med en model, du selv kan køre">
+<meta property="og:description" content="Hvorfor systemer, der overlader beslutninger til AI, kan se mere pålidelige ud, mens de bliver mindre pålidelige, og hvad man kan gøre ved det.">
+<meta property="og:image" content="../images/preview.png">
+<link rel="alternate" hreflang="en" href="../index.html"><link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var q=new URLSearchParams(location.search);if(q.get('scenario'))location.replace('lab.html'+location.search);document.documentElement.dataset.level=q.get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="index">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Et kort kursus i seks moduler · cirka 90 minutter</p>
+<h1>AI-pålidelighedsillusionen</h1>
+<p class="lede">Når en forsyningskæde overlader beslutninger til AI, kan den se mere pålidelig ud, mens den bliver mindre pålidelig. Dette kursus viser hvorfor, med en model du selv kan køre, og hvad du kan gøre ved det.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+<div class="cols" style="align-items:center">
+<div class="prose">
+<h2>Idéen på ét minut</h2>
+<p>En virksomhed begynder at bruge AI til rutinebeslutninger. Det virker, så medarbejderne stoler mere på den og kontrollerer den mindre. Med årene svinder deres egne færdigheder, konkurrenterne tager lignende systemer i brug, og AI'en bliver sværere at gennemskue.</p>
+<p>Fejlrapporten ser rolig ud, fordi <b>der bliver fundet færre fejl</b>, ikke fordi der findes færre. De skjulte fejl hober sig op. Når en forstyrrelse kommer, rammer den et system, der er mere skrøbeligt, end nogen troede.</p>
+<p>Den blå linje viser, hvor pålidelig folk tror, AI'en er. Den orange linje viser, hvor pålidelig den faktisk er.</p>
+</div>
+<div>
+<div id="k0"></div>
+<div class="fig sm" id="f0"></div>
+<p class="note" id="n0"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Vælg dit niveau</h2>
+<p class="prose">Hvert modul har tre lag. Vælg ét her, eller skift når som helst med vælgeren øverst på siden. Hvert niveau bygger oven på det forrige.</p>
+<div class="levels">
+<button data-setlevel="g"><b>Alle læsere</b>Idéerne, historierne og simuleringerne, uden ligninger. Cirka 60 minutter.</button>
+<button data-setlevel="m"><b>Leder</b>Tilføjer advarselstegn, spørgsmål at stille, politiske valg og afvejninger. Cirka 90 minutter.</button>
+<button data-setlevel="p"><b>Studerende eller fagperson</b>Tilføjer ligninger, sløjfeanalyse, følsomhedsanalyse og modelleringsmetode. Cirka 3 timer med øvelserne.</button>
+</div>
+
+<h2>Det vil du kunne bagefter</h2>
+<ul class="prose">
+<li>Forklare, hvorfor en fejlrapport kan ligge fladt, mens de skjulte fejl vokser.</li>
+<li>Genkende de feedbacksløjfer, der får tilliden til AI til at forstærke sig selv.</li>
+<li>Forklare, hvorfor det samme chok gør mere skade efter år med ro.</li>
+<li class="lv-m">Få øje på advarselstegn i din egen organisation og stille de rigtige spørgsmål til AI-leverandører og -teams.</li>
+<li class="lv-m">Sammenligne politikker (audits, krav om praksis, flere leverandører, en governor for autonomi) og vurdere deres omkostninger.</li>
+<li class="lv-p">Læse og ændre lager-strømningsmodellen, dens ligninger og dens antagelser.</li>
+<li class="lv-p">Udføre sløjfe-knockout og følsomhedsanalyser og planlægge, hvordan modellen kalibreres med data.</li>
+</ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Moduler</h2>
+<div class="cards">
+<a class="card" href="m1-illusion.html"><span class="num">Modul 1 · 10 min</span><h3>Illusionen</h3><p>Et dashboard, der ser bedre ud hvert år. Forudsig, hvad der virkelig sker, og afslør det så.</p></a>
+<a class="card" href="m2-stocks-flows.html"><span class="num">Modul 2 · 12 min</span><h3>Lagre og strømme</h3><p>Hvorfor en rapport over fundne fejl siger lidt om de fejl, der findes. Se modellen køre.</p></a>
+<a class="card" href="m3-loops.html"><span class="num">Modul 3 · 15 min</span><h3>Feedbacksløjfer</h3><p>Fem forstærkende og fire balancerende sløjfer. Slå dem fra én ad gangen, og se hvad der ændrer sig.</p></a>
+<a class="card" href="m4-shock.html"><span class="num">Modul 4 · 10 min</span><h3>Chokket</h3><p>Skrøbeligheden bygges op i rolige tider. Flyt chokket i tid, og se skaden mangedobles.</p></a>
+<a class="card" href="m5-policies.html"><span class="num">Modul 5 · 15 min</span><h3>Politikker</h3><p>Audits, praksis, mangfoldighed og en governor, der knytter autonomien til målte fejl. Hvad virker, og hvad koster det?</p></a>
+<a class="card" href="m6-assumptions.html"><span class="num">Modul 6 · 20 min</span><h3>Antagelser og begrænsninger</h3><p>Alle antagelser forklaret i almindelige ord, med en følsomhedsanalyse, der viser, hvilke der betyder noget.</p></a>
+<a class="card" href="lab.html"><span class="num">Laboratorium</span><h3>Den fulde simulator</h3><p>Alle parametre, tre politikker, data til download og links, der kan deles.</p></a>
+<a class="card" href="teach.html"><span class="num">Undervisningsmateriale</span><h3>Til undervisere og facilitatorer</h3><p>Lektionsplaner, diskussionsspørgsmål, en quiz, øvelser, ordliste og litteratur.</p></a>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Om modellen</h2>
+<p>Det er en system dynamics-model med fem lagre: afhængighed af AI, opfattet AI-pålidelighed, menneskelig dømmekraft, skjulte modelfejl og hvor ens virksomhedernes modeller er på tværs af branchen. Parametrene er plausible, ikke kalibrerede, så læs modellen som en strukturel hypotese, ikke en prognose. Alle antagelser står i <a href="m6-assumptions.html">modul 6</a>.</p>
+<p>Den samme model findes i tre former: i din browser, i <a href="../model/model.py">Python</a> og som <a href="../model/reliability-illusion.mdl">Vensim-model</a>.</p>
+</div>
+<div>
+<h2>Modelark</h2>
+<p>Tekniske ark fra modellens første version, på engelsk: <a href="../diagrams/causal-loop.html">kausaldiagram</a> · <a href="../diagrams/stock-and-flow.html">lager-strømningsmodel</a> · <a href="../diagrams/control-hierarchy.html">forsyningskædens kontrolhierarki</a>.</p>
+<p>Findes også på <a href="../index.html">English</a> og <a href="../es/index.html">español</a>.</p>
+</div>
+</div></section>
+</main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/home.js"></script>
+</body>
+</html>

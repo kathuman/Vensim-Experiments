@@ -2,165 +2,94 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI Reliability Illusion Model</title>
-<meta name="claude:search" content="An interactive system dynamics simulator of AI reliance in supply chains. Readers switch between baseline, audit-only and governor policies and move sliders for complacency, skill decay, homogenisation and error tolerance, and see perceived versus actual reliability, reliance and human judgment over 32 years. Resembles a Vensim or Stella model explorer.">
-<meta name="description" content="Interactive system dynamics model: how trust in AI can make a supply chain look more reliable while it becomes less so.">
-<meta property="og:title" content="The AI reliability illusion: a model you can run">
-<meta property="og:description" content="Five stocks, seven feedback loops, one governor. Move the sliders and watch trust and reality drift apart.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AI reliability illusion: a short course with a model you can run</title>
+<meta name="description" content="A six-module interactive course on how trust in AI can make a supply chain look more reliable while it becomes less so, with a system dynamics simulator, Vensim model and teaching kit.">
+<meta property="og:title" content="The AI reliability illusion: a short course with a model you can run">
+<meta property="og:description" content="Why systems that hand decisions to AI can look more reliable while they become less reliable, and what to do about it.">
 <meta property="og:image" content="images/preview.png">
+<link rel="alternate" hreflang="es" href="es/index.html"><link rel="alternate" hreflang="da" href="da/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE work: interactive model explorer for a general and expert readership
-   IDEA engineering datasheet with live controls, same family as the model sheets
-   PICTURE the live reliability chart, perceived vs actual, the gap shaded
-   COLOUR white, ink, cobalt strip; perceived cobalt, actual orange, reliance grey, judgment teal
-   TYPE Space Grotesk 600 + Inter
-   LAYOUT title strip; controls left, charts right on laptop; stacked chart-first on phone */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#111318,#e8ebf4);--mute:light-dark(#5a6070,#9aa2b8);--rule:light-dark(#d9deea,#283049);--zone:light-dark(#eef2ff,#121a33);--cob:#1240e0;--c1:light-dark(#1240e0,#7d9bff);--c2:light-dark(#e2571c,#ff8a4c);--c3:light-dark(#5a6070,#9aa2b8);--c4:light-dark(#0b7d6c,#3fd0b8)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.strip{background:var(--cob);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:24px}
-.strip h1{font:600 clamp(28px,4vw,44px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px;max-width:28ch}
-.strip p{margin:0;max-width:76ch;color:#dfe6ff}
-h2{font:600 22px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
-.app{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.charts{order:-1}}
-.panel{border:1px solid var(--rule);background:var(--zone);border-radius:6px;padding:16px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:14px}
-.seg button{font:500 14px Inter,sans-serif;padding:10px 4px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
-.seg button+button{border-left:1px solid var(--ink)}
-.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
-.ctl{margin:14px 0}
-.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500}
-.ctl output{font-variant-numeric:tabular-nums;color:var(--c1);font-weight:600}
-.ctl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
-input[type=range]{width:100%;accent-color:var(--cob);height:28px}
-.ctl.off{opacity:.45}
-.reset{font:500 14px Inter,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px;width:100%}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
-.tile{background:var(--bg);padding:10px 12px}
-.tile b{display:block;font:600 26px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
-.tile span{font-size:13px;color:var(--mute)}
-.tile i{font-style:normal;font-size:13px}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:4px 0 6px}
-.key i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:6px}
-.fig{position:relative;height:300px}
-.fig.sm{height:220px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:13px Inter,sans-serif;fill:var(--mute)}
-.ct{font:600 15px "Space Grotesk",sans-serif;margin-top:14px;display:block}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:28px}
-.cols p{margin:0 0 10px}
-figure{margin:0}
-figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
-figcaption{font-size:14px;color:var(--mute);margin-top:6px}
-.note{font-size:14px;color:var(--mute)}
-a{color:var(--c1)}
-footer{border-top:1px solid var(--rule)}
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var q=new URLSearchParams(location.search);if(q.get('scenario'))location.replace('lab.html'+location.search);document.documentElement.dataset.level=q.get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
 </head>
-<body>
+<body data-page="index">
 <header class="band strip"><div class="wrap">
-<h1>The AI reliability illusion: a model you can run</h1>
-<p>A system dynamics model of a supply chain that learns to trust AI. Move the controls and watch how reliable the system looks drift away from how reliable it is, until a shock reveals the difference.</p>
+<p class="kicker">A short course in six modules · about 90 minutes</p>
+<h1>The AI reliability illusion</h1>
+<p class="lede">When a supply chain hands decisions to AI, it can look more reliable while it becomes less reliable. This course shows you why, with a model you can run, and what you can do about it.</p>
 </div></header>
 
 <main>
-<section class="band"><div class="wrap app">
-<div class="panel" aria-label="Model controls">
-<h2>Policy</h2>
-<div class="seg" role="group" aria-label="Scenario">
-<button id="sc-baseline" data-s="baseline" aria-pressed="true">Baseline</button>
-<button id="sc-audit" data-s="audit" aria-pressed="false">Audit only</button>
-<button id="sc-governor" data-s="governor" aria-pressed="false">Governor</button>
+<section class="band"><div class="wrap">
+<div class="cols" style="align-items:center">
+<div class="prose">
+<h2>The idea in one minute</h2>
+<p>A company starts using AI for routine decisions. It works, so people trust it more and check it less. Over the years their own skills fade, competitors adopt similar systems, and the AI gets harder to inspect.</p>
+<p>The error report looks calm because <b>fewer errors are being found</b>, not because fewer errors exist. Hidden errors pile up. When a disruption arrives, it hits a system that is more fragile than anyone believed.</p>
+<p>The blue line is how reliable people think the AI is. The orange line is how reliable it actually is.</p>
 </div>
-<p class="note" id="scdesc"></p>
-<h2 style="margin-top:18px">Assumptions</h2>
-<div class="ctl"><label for="cS">Complacency <output id="o-cS"></output></label><input type="range" id="cS" min="0" max="1" step="0.05"><small>How much checking falls as trust rises</small></div>
-<div class="ctl"><label for="dJ">Skill decay <output id="o-dJ"></output></label><input type="range" id="dJ" min="0.05" max="0.7" step="0.05"><small>How fast unused judgment fades, per year at full reliance</small></div>
-<div class="ctl"><label for="tH">Homogenisation time <output id="o-tH"></output></label><input type="range" id="tH" min="1" max="12" step="0.5"><small>Years for the industry to converge on similar models</small></div>
-<div class="ctl" id="c-Ltol"><label for="Ltol">Hidden-error tolerance <output id="o-Ltol"></output></label><input type="range" id="Ltol" min="2" max="12" step="0.5"><small>Governor only: estimated hidden errors at which autonomy is halved</small></div>
-<button class="reset" id="reset">Reset to defaults</button>
+<div>
+<div id="k0"></div>
+<div class="fig sm" id="f0"></div>
+<p class="note" id="n0"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Choose your depth</h2>
+<p class="prose">Every module has three layers. Choose one here or change it at any time with the switch at the top of the page. Each level adds to the one before it.</p>
+<div class="levels">
+<button data-setlevel="g"><b>General reader</b>The ideas, stories and simulations, without equations. About 60 minutes.</button>
+<button data-setlevel="m"><b>Manager</b>Adds warning signs, questions to ask, policy choices and trade-offs. About 90 minutes.</button>
+<button data-setlevel="p"><b>Student or practitioner</b>Adds equations, loop analysis, sensitivity analysis and modelling method. About 3 hours with the exercises.</button>
 </div>
 
-<div class="charts">
-<div class="tiles" id="tiles"></div>
-<b class="ct" style="margin-top:0">Perceived versus actual reliability</b>
-<div class="key"><span><i style="background:var(--c1)"></i>Perceived AI reliability</span><span><i style="background:var(--c2)"></i>Actual reliability</span><span id="ghostkey"><i style="background:var(--c3);opacity:.5"></i>Actual, baseline</span></div>
-<div class="fig" id="f1"></div>
-<b class="ct">Who is making the decisions</b>
-<div class="key"><span><i style="background:var(--c3)"></i>AI reliance</span><span><i style="background:var(--c4)"></i>Human judgment capacity</span><span id="ceilkey"><i style="background:var(--c1);height:0;border-top:2px dashed var(--c1)"></i>Autonomy ceiling</span></div>
-<div class="fig sm" id="f2"></div>
-<p class="note">Shocks in years 10 and 22, each lasting six months (shaded). All values are indices from 0 to 1. Parameters are plausible, not calibrated: read the shapes, not the decimals.</p>
+<h2>What you will be able to do</h2>
+<ul class="prose">
+<li>Explain why an error report can stay flat while hidden errors grow.</li>
+<li>Recognise the feedback loops that make trust in AI self-reinforcing.</li>
+<li>Explain why the same shock does more damage after years of calm.</li>
+<li class="lv-m">Spot early warning signs in your own organisation and ask the right questions of AI vendors and teams.</li>
+<li class="lv-m">Compare policies (audits, practice requirements, diversity of suppliers, an autonomy governor) and judge their costs.</li>
+<li class="lv-p">Read and change the stock and flow model, its equations and its assumptions.</li>
+<li class="lv-p">Run loop knockout and sensitivity analyses, and plan how to calibrate the model with data.</li>
+</ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Modules</h2>
+<div class="cards">
+<a class="card" href="m1-illusion.html"><span class="num">Module 1 · 10 min</span><h3>The illusion</h3><p>A dashboard that looks better every year. Predict what is really happening, then reveal it.</p></a>
+<a class="card" href="m2-stocks-flows.html"><span class="num">Module 2 · 12 min</span><h3>Stocks and flows</h3><p>Why a report of errors found tells you little about errors that exist. Watch the model run.</p></a>
+<a class="card" href="m3-loops.html"><span class="num">Module 3 · 15 min</span><h3>Feedback loops</h3><p>Five reinforcing loops and four balancing ones. Switch them off one by one and see what changes.</p></a>
+<a class="card" href="m4-shock.html"><span class="num">Module 4 · 10 min</span><h3>The shock</h3><p>Fragility builds up in calm times. Move the shock in time and watch the damage multiply.</p></a>
+<a class="card" href="m5-policies.html"><span class="num">Module 5 · 15 min</span><h3>Policies</h3><p>Audits, practice, diversity and a governor that ties autonomy to measured errors. What works, and at what cost?</p></a>
+<a class="card" href="m6-assumptions.html"><span class="num">Module 6 · 20 min</span><h3>Assumptions and limits</h3><p>Every assumption stated in plain words, with sensitivity analysis showing which ones matter.</p></a>
+<a class="card" href="lab.html"><span class="num">Lab</span><h3>The full simulator</h3><p>Every parameter, three policies, downloadable data and shareable links.</p></a>
+<a class="card" href="teach.html"><span class="num">Teaching kit</span><h3>For teachers and facilitators</h3><p>Lesson plans, discussion questions, a quiz, exercises, glossary and references.</p></a>
 </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap cols">
-<figure><img src="images/stock-flow.png" alt="Stock and flow diagram with five stocks: AI reliance, perceived AI reliability, human judgment capacity, latent model errors and model homogeneity" loading="lazy"><figcaption>The stock and flow structure. Detected errors are the flow that drains latent errors.</figcaption></figure>
 <div>
-<h2>How the model works</h2>
-<p>Five stocks build up and drain over time: AI reliance, perceived AI reliability, human judgment capacity, latent model errors and model homogeneity across the industry.</p>
-<p>Reliance grows with trust. Trust grows with performance and falls when errors are detected or a disruption hits. Errors are detected through human scrutiny and diverse judgment, and less so as opacity rises. All three weaken as reliance grows, so hidden errors pile up while the error count on the dashboard stays flat.</p>
-<p>The <b>governor</b> adds a fixed random audit of AI decisions, an estimate of hidden errors and a probation period after each model update. It sets a ceiling on autonomy from those measurements instead of from trust.</p>
-<p>Full equations and a Python version are in the <a href="model/model.py">model folder</a>.</p>
-<p>Model sheets: <a href="diagrams/causal-loop.html">causal loop diagram</a> · <a href="diagrams/stock-and-flow.html">stock and flow model with equations</a> · <a href="diagrams/control-hierarchy.html">supply chain control hierarchy</a>.</p>
+<h2>About the model</h2>
+<p>This is a system dynamics model with five stocks: AI reliance, perceived AI reliability, human judgment capacity, hidden model errors and how similar firms' models are across the industry. Its parameters are plausible, not calibrated, so read it as a structural hypothesis, not a forecast. Every assumption is listed in <a href="m6-assumptions.html">module 6</a>.</p>
+<p>The same model is available in three forms: in your browser, as <a href="model/model.py">Python</a> and as a <a href="model/reliability-illusion.mdl">Vensim model</a>.</p>
+</div>
+<div>
+<h2>Model sheets</h2>
+<p>Technical sheets from the first version of the model, in English: <a href="diagrams/causal-loop.html">causal loop diagram</a> · <a href="diagrams/stock-and-flow.html">stock and flow model</a> · <a href="diagrams/control-hierarchy.html">supply chain control hierarchy</a>.</p>
+<p>Also available in <a href="es/index.html">español</a> and <a href="da/index.html">dansk</a>.</p>
 </div>
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
-
-<script>
-{
-const DEF={kR:.5,kRr:.6,gF:1.2,kT:.6,eD:.15,eX:1.5,kJ:.25,kX:.12,dJ:.35,tH:4,U0:2,kU:1,eU:1.5,env:4,O0:.2,kO:.6,cS:.8,d0:3,wS:.6,wV:.4,Lref:10,Dref:10,shock:1,w_sh:.5,aC:3,aL:1,dA:.5,tE:.5,Rcap:.95,Ltol:5,tS:.25,tTR:1,kP:.1};
-const SHOCKS=[10,22],T=32,DT=1/52;
-const DESC={baseline:'Autonomy follows trust. No independent check on hidden errors.',audit:'A fixed random audit finds and fixes hidden errors, but autonomy still follows trust.',governor:'The audit sets a ceiling on autonomy. Model updates trigger probation. Excess decisions step back to people.'};
-const run=(p,sc)=>{const gov=sc==='governor',aud=sc!=='baseline';let R=.1,PR=.5,J=.9,L=3,H=.1,Lh=3,TR=1;const out=[];
- for(let k=0;k<=Math.round(T/DT);k++){const t=k*DT;
-  const O=p.O0+p.kO*R,C=H*R,S=J*(1-p.cS*PR),V=1-H,df=p.d0*(p.wS*S+p.wV*V)*(1-O),D=(df+(aud?p.dA:0))*L;
-  const U=p.U0*(1+p.kU*D/p.Dref),G=R*(U*p.eU+p.env),sh=SHOCKS.some(s=>t>=s&&t<s+p.w_sh)?p.shock:0,X=sh*(1+p.aC*C)*(1+p.aL*L/p.Lref);
-  const ceil=gov?p.Rcap*TR/(1+(Lh/p.Ltol)**2):1,gate=Math.min(1,Math.max(0,(ceil-R)/.05));
-  const dele=(1-R)*p.kR*PR*gate,recl=R*p.kRr*(1-PR)+(gov?Math.max(0,R-ceil)/p.tS:0);
-  const tb=(1-PR)*p.kT*p.gF*R,te=PR*(p.eD*D/p.Dref+p.eX*X),sb=(1-J)*(p.kJ*(1-R)+p.kX*X),sd=J*p.dJ*R;
-  if(k%13===0)out.push({t,R,PR,AR:1/(1+L/p.Lref),J,X,ceil});
-  R+=DT*(dele-recl);PR+=DT*(tb-te);J+=DT*(sb-sd);L+=DT*(G-D);H+=DT*(R-H)/p.tH;Lh+=DT*(L-Lh)/p.tE;TR+=DT*((1-TR)/p.tTR-TR*p.kP*U)}
- return out};
-const sum=o=>({gap:Math.max(...o.map(r=>r.PR-r.AR)),low:Math.min(...o.map(r=>r.AR)),peak:Math.max(...o.map(r=>r.X)),rel:o.reduce((a,r)=>a+r.R,0)/o.length});
-let p={...DEF},sc='baseline';
-const ids=['cS','dJ','tH','Ltol'],fmt={cS:v=>v.toFixed(2),dJ:v=>v.toFixed(2),tH:v=>v.toFixed(1)+' yr',Ltol:v=>v.toFixed(1)};
-const sync=()=>{ids.forEach(i=>{document.getElementById(i).value=p[i];document.getElementById('o-'+i).textContent=fmt[i](p[i])});
- document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sc));
- document.getElementById('scdesc').textContent=DESC[sc];document.getElementById('c-Ltol').classList.toggle('off',sc!=='governor');
- document.getElementById('ghostkey').hidden=sc==='baseline';document.getElementById('ceilkey').hidden=sc!=='governor'};
-const NS='http://www.w3.org/2000/svg';
-const mkChart=(el,lines,band)=>{const s=document.createElementNS(NS,'svg');el.appendChild(s);let data=null;
- const draw=()=>{if(!data)return;const W=el.clientWidth,H=el.clientHeight,ml=34,mr=12,mt=10,mb=28,X=t=>ml+(W-ml-mr)*t/T,Y=v=>mt+(H-mt-mb)*(1-Math.max(0,Math.min(1,v)));let h='';
-  [0,.5,1].forEach(v=>h+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
-  (W<480?[0,10,20,30]:[0,4,8,12,16,20,24,28,32]).forEach(t=>h+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle">${t===0?'Year 0':t}</text>`);
-  SHOCKS.forEach(t=>h+=`<rect x="${X(t)}" y="${mt}" width="${X(t+.5)-X(t)}" height="${H-mt-mb}" fill="var(--c2)" opacity=".14"/>`);
-  if(band){const o=data.main;h+=`<path d="M${o.map(r=>X(r.t).toFixed(1)+','+Y(r.PR).toFixed(1)).join('L')}L${o.slice().reverse().map(r=>X(r.t).toFixed(1)+','+Y(r.AR).toFixed(1)).join('L')}Z" fill="var(--c1)" opacity=".08"/>`}
-  lines.forEach(l=>{const o=data[l.src];if(!o||l.hide&&l.hide())return;h+=`<path d="M${o.map(r=>X(r.t).toFixed(1)+','+Y(r[l.k]).toFixed(1)).join('L')}" fill="none" stroke="${l.c}" stroke-width="${l.w}" ${l.dash?'stroke-dasharray="5 4"':''} ${l.op?`opacity="${l.op}"`:''}/>`});
-  if(band){const o=data.main,m=o.reduce((a,r)=>r.PR-r.AR>a.PR-a.AR?r:a,o[0]);if(m.PR-m.AR>.05){const x=X(m.t);h+=`<line x1="${x}" x2="${x}" y1="${Y(m.PR)}" y2="${Y(m.AR)}" stroke="var(--ink)" stroke-width="1"/><text x="${x+(x>W-110?-6:6)}" y="${(Y(m.PR)+Y(m.AR))/2+4}" text-anchor="${x>W-110?'end':'start'}" style="fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px">Gap ${(m.PR-m.AR).toFixed(2)}</text>`}}
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h};
- const ro=new ResizeObserver(draw);ro.observe(el);return d=>{data=d;draw()}};
-const c1=mkChart(document.getElementById('f1'),[{src:'base',k:'AR',c:'var(--c3)',w:1.4,op:.5,hide:()=>sc==='baseline'},{src:'main',k:'PR',c:'var(--c1)',w:2.6},{src:'main',k:'AR',c:'var(--c2)',w:2.6}],true);
-const c2=mkChart(document.getElementById('f2'),[{src:'main',k:'R',c:'var(--c3)',w:2.2},{src:'main',k:'J',c:'var(--c4)',w:2.2},{src:'main',k:'ceil',c:'var(--c1)',w:1.4,dash:1,hide:()=>sc!=='governor'}],false);
-const tile=(v,lbl,b,better)=>{const d=v-b,cmp=sc==='baseline'||Math.abs(d)<.005?'':`<i style="color:${(better==='low'?d<0:d>0)?'var(--c4)':'var(--c2)'}">${d>0?'+':'−'}${Math.abs(d).toFixed(2)} vs baseline</i>`;return `<div class="tile"><b>${v.toFixed(2)}</b><span>${lbl}</span><br>${cmp}</div>`};
-const update=()=>{sync();const main=run(p,sc),base=run(p,'baseline'),m=sum(main),b=sum(base);
- document.getElementById('tiles').innerHTML=tile(m.gap,'Largest gap, perceived minus actual',b.gap,'low')+tile(m.low,'Lowest actual reliability',b.low,'high')+tile(m.peak,'Peak disruption severity',b.peak,'low')+tile(m.rel,'Average AI reliance',b.rel,'high');
- c1({main,base});c2({main,base})};
-ids.forEach(i=>document.getElementById(i).addEventListener('input',e=>{p[i]=+e.target.value;update()}));
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{sc=b.dataset.s;update()}));
-document.getElementById('reset').addEventListener('click',()=>{p={...DEF};update()});
-try{const q=new URLSearchParams(location.search).get('scenario');if(DESC[q])sc=q}catch(e){}
-update();
-}
-</script>
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/home.js"></script>
 </body>
 </html>

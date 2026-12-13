@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 · Politikker · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Modul 5: audits, praksis, mangfoldighed og en governor, der knytter autonomien til målte fejl. Hvad virker, og hvad koster det?">
+<link rel="alternate" hreflang="en" href="../m5-policies.html"><link rel="alternate" hreflang="es" href="../es/m5-policies.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m5">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Modul 5 af 6 · 15 minutter</p>
+<h1>Knyt autonomien til fakta, ikke til fornemmelser</h1>
+<p class="lede">Nogle politikker behandler symptomerne, andre ændrer strukturen. Du afprøver fire af dem og vejer, hvad hver af dem koster.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Fire politikker</h2>
+<dl>
+<dt><b>Minimum af manuel praksis</b></dt><dd>En mindsteandel af beslutningerne bliver altid øvet af mennesker, så deres dømmekraft ikke forsvinder helt.</dd>
+<dt><b>Loft over ensartethed</b></dt><dd>Begrænser, hvor ens modellerne i branchen må blive, for eksempel ved at bruge forskellige leverandører eller en udfordrermodel.</dd>
+<dt><b>Tilfældig audit</b></dt><dd>Uafhængige bedømmere kontrollerer en tilfældig stikprøve af AI-beslutninger igen. Den finder skjulte fejl uanset folks tillid eller færdigheder. Den er en <i>sensor</i>.</dd>
+<dt><b>Governor</b></dt><dd>Bruger auditens estimat af skjulte fejl til at sætte et <i>loft over autonomien</i>. Når de estimerede fejl stiger, går beslutningerne tilbage til mennesker. Hver modelopdatering starter en prøveperiode. Den føjer en <i>aktuator</i> til sensoren.</dd>
+</dl>
+</div>
+
+<div class="q">
+<p class="qq">Forudsig: hvilken politik mindsker kløften mellem tro og virkelighed mest med standardindstillingerne?</p>
+<div class="opts">
+<button data-fb="Den hjælper knap nok: den største kløft bliver på 0,64. Praksis beskytter dømmekraften lidt, men ændrer ikke, hvad der bliver opdaget.">Et minimum af manuel praksis på 40 %</button>
+<button data-fb="Den hjælper, kløften falder fra 0,66 til 0,48, og den mindsker chokforstærkningen kraftigt. Men de skjulte fejl vokser stadig ubemærket.">Et loft over ensartethed på 0,3</button>
+<button data-fb="Tæt på: kløften falder til 0,30. Men afhængigheden forbliver lige så høj, og den menneskelige dømmekraft styrtdykker stadig.">Kun en tilfældig audit</button>
+<button data-ok data-fb="Governoren mindsker kløften til 0,15 og holder dømmekraften over 0,46. Prisen er mindre automation: den gennemsnitlige afhængighed falder fra 0,68 til 0,46.">Governoren</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="ctl"></div>
+<div>
+<div id="tP"></div>
+<span class="ct" id="ctP1"></span><div id="kP1"></div><div class="fig sm" id="fP1"></div>
+<span class="ct" id="ctP2"></span><div id="kP2"></div><div class="fig sm" id="fP2"></div>
+<p class="note" id="nP"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Sammenligning af politikpakker</h2>
+<p>Hver række er en fuld kørsel over 32 år med standardantagelserne. Grøn er bedre end basis; orange er dårligere.</p>
+</div>
+<div class="tw"><table id="cmp">
+<thead><tr><th>Politikpakke</th><th class="n">Største kløft</th><th class="n">Laveste faktiske pålidelighed</th><th class="n">Værste chokforstærkning</th><th class="n">Laveste dømmekraft</th><th class="n">Gennemsnitlig afhængighed</th></tr></thead>
+<tbody>
+<tr data-sc="baseline" data-p='{}'><td>Basis: ingen politik</td></tr>
+<tr data-sc="baseline" data-p='{"floor":0.4}'><td>Minimum af praksis 40 %</td></tr>
+<tr data-sc="baseline" data-p='{"Hcap":0.3}'><td>Loft over ensartethed 0,3</td></tr>
+<tr data-sc="baseline" data-p='{"floor":0.3,"Hcap":0.4}'><td>Minimum af praksis + loft over ensartethed</td></tr>
+<tr data-sc="audit" data-p='{}'><td>Tilfældig audit</td></tr>
+<tr data-sc="audit" data-p='{"dA":1.5}'><td>Intensiv audit (tre gange raten)</td></tr>
+<tr data-sc="audit" data-p='{"floor":0.3,"Hcap":0.4}'><td>Audit + praksis + loft</td></tr>
+<tr data-sc="governor" data-p='{}'><td>Governor</td></tr>
+<tr data-sc="governor" data-p='{"Ltol":8}'><td>Governor, løsere tolerance</td></tr>
+</tbody></table></div>
+
+<div class="lab">
+<h3 id="h-trade">Afvejningen: automation mod illusion</h3>
+<div class="fig" id="fT" data-x="Gennemsnitlig afhængighed af AI (mere automation →)" data-y="Største kløft" data-gov="Governor, tolerance fra 1,5 til 15" data-aud="Audit, rate fra 0 til 2"></div>
+<p class="note">Hvert punkt er en politikpakke fra tabellen. Linjerne gennemløber én politikindstilling. Nede til højre er bedst: mere automation med mindre kløft.</p>
+</div>
+
+<div class="prose">
+<h2>Det viser sammenligningen</h2>
+<ul>
+<li><b>Symptombehandling hjælper mindre, end man skulle tro.</b> Et minimum af praksis beskytter lidt dømmekraft, men ændrer ellers ikke meget. Et loft over ensartethed gør chok langt mindre alvorlige, men de skjulte fejl vokser stadig.</li>
+<li><b>En sensor uden en aktuator lader cyklussen bestå.</b> Auditten retter fejl, men afhængigheden følger stadig tilliden, så dømmekraften styrtdykker stadig.</li>
+<li><b>Governoren ændrer strukturen.</b> Den erstatter den forstærkende forbindelse "tillid øger autonomien" med en balancerende sløjfe: "målte fejl begrænser autonomien". Illusionen kan ikke vokse, når autonomien afhænger af fakta.</li>
+<li><b>Intet er gratis.</b> Governoren opgiver omkring en tredjedel af automationen. I denne model ser en meget intensiv audit næsten lige så god ud uden tab af automation, fordi <b>audits koster ingenting her</b> (antagelse A20). I virkeligheden koster de tid og penge, og de beskytter hverken den menneskelige dømmekraft eller modstandskraften over for korrelerede chok.</li>
+</ul>
+
+<div class="box lv-m">
+<p class="tag">For ledere: sådan ser en governor ud i praksis</p>
+<ol>
+<li><b>Sensor:</b> en fast tilfældig stikprøve af AI-beslutninger, som bedømmes uafhængigt hver måned. Rapportér den estimerede fejlrate ved siden af de sædvanlige nøgletal.</li>
+<li><b>Autonomitrin:</b> definér niveauer (AI foreslår; AI beslutter med gennemgang; AI beslutter alene) med en tærskel for fejlraten på hvert niveau.</li>
+<li><b>Aktuator:</b> når den estimerede fejlrate krydser en tærskel, går man automatisk et trin ned, uden at vente på en debat.</li>
+<li><b>Prøveperiode:</b> start ét trin lavere efter hver modelopdatering, og optjen autonomien igen med auditdata.</li>
+<li><b>Praksis:</b> hold de mennesker, der skal tage over, i jævnlig øvelse, og følg deres færdigheder.</li>
+</ol>
+<p><b>Valget af tolerance er den afgørende beslutning.</b> En stram tolerance betyder mindre automation og færre overraskelser. En løs betyder det modsatte. Det er en beslutning om risikovillighed, så den hører hjemme i bestyrelsen eller direktionen, ikke kun i AI-teamet.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For fagfolk: governor-ligningerne</p>
+<div class="eq">auditopdagelse           = dA · L                         lægges til D, dA = 0,5 /år
+estimerede skjulte fejl  d(Lh)/dt = (L − Lh) / tE         tE = 0,5 år
+track record-tillid      d(TR)/dt = (1 − TR)/tTR − TR · kP · U
+loft over autonomi       C = Rcap · TR / (1 + (Lh / Ltol)²)
+delegeringsport          g = clip((C − R) / 0,05, 0, 1)     ganges på delegeringen
+tilbagetrækningsstrøm    max(0, R − C) / tS                 lægges til tilbagetagningen, tS = 0,25 år</div>
+<p>Estimatet halter <i>tE</i> efter virkeligheden, så governoren skyder over: afhængigheden topper, før estimatet indhenter den, og falder en tid efter hvert chok. Inden for de intervaller, der blev testet i arket for version 1 (et fire gange langsommere estimat, en 60 % svagere audit, ingen prøveperiode), holdt den største kløft sig mellem 0,12 og 0,16. Gentag testen på version 2 i <a href="lab.html?scenario=governor">laboratoriet</a> eller med <code>python model.py --scenario governor --set tE=2</code>.</p>
+<p><b>Øvelse.</b> Føj en auditomkostning til modellen: en omkostning pr. enhed <i>dA</i> og en gevinst pr. enhed afhængighed. Find den auditrate og tolerance, der maksimerer nettogevinsten minus den forventede omkostning ved forstyrrelser. Hvordan ændrer svaret sig, hvis forstyrrelser er dobbelt så sandsynlige?</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m5.js"></script>
+</body>
+</html>

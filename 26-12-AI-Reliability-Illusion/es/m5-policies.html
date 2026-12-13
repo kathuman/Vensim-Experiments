@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 · Políticas · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Módulo 5: auditorías, práctica, diversidad y un gobernador que vincula la autonomía a los errores medidos. ¿Qué funciona y a qué coste?">
+<link rel="alternate" hreflang="en" href="../m5-policies.html"><link rel="alternate" hreflang="da" href="../da/m5-policies.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m5">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Módulo 5 de 6 · 15 minutos</p>
+<h1>Vincule la autonomía a la evidencia, no a las sensaciones</h1>
+<p class="lede">Algunas políticas corrigen los síntomas y otras cambian la estructura. Probará cuatro y valorará lo que cuesta cada una.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Cuatro políticas</h2>
+<dl>
+<dt><b>Práctica manual mínima</b></dt><dd>Una parte mínima de las decisiones siempre la practican personas, para que su juicio no se pierda del todo.</dd>
+<dt><b>Límite de homogeneidad</b></dt><dd>Limita cuánto pueden parecerse los modelos del sector, por ejemplo usando proveedores distintos o un modelo de contraste.</dd>
+<dt><b>Auditoría aleatoria</b></dt><dd>Revisores independientes vuelven a comprobar una muestra aleatoria de decisiones de la IA. Encuentra errores ocultos sea cual sea la confianza o la destreza de la gente. Es un <i>sensor</i>.</dd>
+<dt><b>Gobernador</b></dt><dd>Usa la estimación de errores ocultos de la auditoría para fijar un <i>techo a la autonomía</i>. Cuando los errores estimados suben, las decisiones vuelven a las personas. Cada actualización del modelo abre un periodo de prueba. Añade un <i>actuador</i> al sensor.</dd>
+</dl>
+</div>
+
+<div class="q">
+<p class="qq">Prediga: con los valores por defecto, ¿qué política reduce más la brecha entre creencia y realidad?</p>
+<div class="opts">
+<button data-fb="Apenas ayuda: la mayor brecha se queda en 0,64. La práctica protege algo el juicio, pero no cambia lo que se detecta.">Una práctica manual mínima del 40 %</button>
+<button data-fb="Ayuda, con la brecha bajando de 0,66 a 0,48, y reduce mucho la amplificación de los shocks. Pero los errores ocultos siguen creciendo sin que se vean.">Un límite de homogeneidad de 0,3</button>
+<button data-fb="Cerca: la brecha baja a 0,30. Pero la dependencia sigue igual de alta y el juicio humano se sigue desplomando.">Solo una auditoría aleatoria</button>
+<button data-ok data-fb="El gobernador reduce la brecha a 0,15 y mantiene el juicio por encima de 0,46. El precio es menos automatización: la dependencia media baja de 0,68 a 0,46.">El gobernador</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="ctl"></div>
+<div>
+<div id="tP"></div>
+<span class="ct" id="ctP1"></span><div id="kP1"></div><div class="fig sm" id="fP1"></div>
+<span class="ct" id="ctP2"></span><div id="kP2"></div><div class="fig sm" id="fP2"></div>
+<p class="note" id="nP"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Comparar paquetes de políticas</h2>
+<p>Cada fila es una simulación completa de 32 años con los supuestos por defecto. El verde es mejor que la base; el naranja, peor.</p>
+</div>
+<div class="tw"><table id="cmp">
+<thead><tr><th>Paquete de políticas</th><th class="n">Mayor brecha</th><th class="n">Fiabilidad real más baja</th><th class="n">Peor amplificación</th><th class="n">Juicio más bajo</th><th class="n">Dependencia media</th></tr></thead>
+<tbody>
+<tr data-sc="baseline" data-p='{}'><td>Base: sin política</td></tr>
+<tr data-sc="baseline" data-p='{"floor":0.4}'><td>Práctica mínima del 40 %</td></tr>
+<tr data-sc="baseline" data-p='{"Hcap":0.3}'><td>Límite de homogeneidad 0,3</td></tr>
+<tr data-sc="baseline" data-p='{"floor":0.3,"Hcap":0.4}'><td>Práctica mínima + límite de homogeneidad</td></tr>
+<tr data-sc="audit" data-p='{}'><td>Auditoría aleatoria</td></tr>
+<tr data-sc="audit" data-p='{"dA":1.5}'><td>Auditoría intensiva (el triple)</td></tr>
+<tr data-sc="audit" data-p='{"floor":0.3,"Hcap":0.4}'><td>Auditoría + práctica + límite</td></tr>
+<tr data-sc="governor" data-p='{}'><td>Gobernador</td></tr>
+<tr data-sc="governor" data-p='{"Ltol":8}'><td>Gobernador, tolerancia más laxa</td></tr>
+</tbody></table></div>
+
+<div class="lab">
+<h3 id="h-trade">El compromiso: automatización frente a ilusión</h3>
+<div class="fig" id="fT" data-x="Dependencia media de la IA (más automatización →)" data-y="Mayor brecha" data-gov="Gobernador, tolerancia de 1,5 a 15" data-aud="Auditoría, tasa de 0 a 2"></div>
+<p class="note">Cada punto es un paquete de la tabla. Las líneas recorren un ajuste de política. Abajo a la derecha es mejor: más automatización con menos brecha.</p>
+</div>
+
+<div class="prose">
+<h2>Qué muestra la comparación</h2>
+<ul>
+<li><b>Corregir síntomas ayuda menos de lo esperado.</b> La práctica mínima protege algo del juicio, pero cambia poco más. El límite de homogeneidad hace los shocks mucho menos graves, pero los errores ocultos siguen creciendo.</li>
+<li><b>Un sensor sin actuador deja el ciclo intacto.</b> La auditoría corrige errores, pero la dependencia sigue a la confianza, así que el juicio se sigue desplomando.</li>
+<li><b>El gobernador cambia la estructura.</b> Sustituye el enlace de refuerzo «la confianza aumenta la autonomía» por un bucle de equilibrio: «los errores medidos limitan la autonomía». La ilusión no puede crecer cuando la autonomía depende de la evidencia.</li>
+<li><b>Nada es gratis.</b> El gobernador renuncia a cerca de un tercio de la automatización. En este modelo, una auditoría muy intensiva parece casi igual de buena sin pérdida de automatización, porque <b>aquí las auditorías no cuestan nada</b> (supuesto A20). En la realidad cuestan tiempo y dinero, y no protegen ni el juicio humano ni la resiliencia ante shocks correlacionados.</li>
+</ul>
+
+<div class="box lv-m">
+<p class="tag">Para directivos: cómo es un gobernador en la práctica</p>
+<ol>
+<li><b>Sensor:</b> una muestra aleatoria permanente de decisiones de la IA, revisadas de forma independiente cada mes. Informe de la tasa de error estimada junto a las métricas habituales.</li>
+<li><b>Niveles de autonomía:</b> defina niveles (la IA sugiere; la IA decide con revisión; la IA decide sola) con un umbral de tasa de error para cada uno.</li>
+<li><b>Actuador:</b> cuando la tasa de error estimada supera un umbral, baje un nivel automáticamente, sin esperar a un debate.</li>
+<li><b>Periodo de prueba:</b> tras cada actualización del modelo, empiece un nivel por debajo y recupere la autonomía con evidencia de la auditoría.</li>
+<li><b>Práctica:</b> mantenga en práctica a las personas que tomarían el relevo, y mida su destreza.</li>
+</ol>
+<p><b>Elegir la tolerancia es la decisión clave.</b> Una tolerancia estricta significa menos automatización y menos sorpresas. Una laxa, lo contrario. Es una decisión de apetito de riesgo, así que corresponde al consejo o al comité de dirección, no solo al equipo de IA.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">Para especialistas: las ecuaciones del gobernador</p>
+<div class="eq">detección por auditoría   = dA · L                         se suma a D, dA = 0,5 /año
+errores ocultos estimados d(Lh)/dt = (L − Lh) / tE         tE = 0,5 años
+confianza en el historial d(TR)/dt = (1 − TR)/tTR − TR · kP · U
+techo de autonomía        C = Rcap · TR / (1 + (Lh / Ltol)²)
+compuerta de delegación   g = clip((C − R) / 0,05, 0, 1)     multiplica la delegación
+flujo de retirada         max(0, R − C) / tS                 se suma a la recuperación, tS = 0,25 años</div>
+<p>La estimación va por detrás de la realidad en <i>tE</i>, así que el gobernador se pasa: la dependencia alcanza un máximo antes de que la estimación la alcance, y baja durante un tiempo tras cada shock. En los rangos probados en la ficha de la versión 1 (una estimación cuatro veces más lenta, una auditoría un 60 % más débil, sin periodo de prueba), la mayor brecha se mantuvo entre 0,12 y 0,16. Repita esa prueba con la versión 2 en el <a href="lab.html?scenario=governor">laboratorio</a> o con <code>python model.py --scenario governor --set tE=2</code>.</p>
+<p><b>Ejercicio.</b> Añada un coste de auditoría al modelo: un coste por unidad de <i>dA</i> y un beneficio por unidad de dependencia. Encuentre la tasa de auditoría y la tolerancia que maximizan el beneficio neto menos el coste esperado de las disrupciones. ¿Cómo cambia la respuesta si las disrupciones son el doble de probables?</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m5.js"></script>
+</body>
+</html>

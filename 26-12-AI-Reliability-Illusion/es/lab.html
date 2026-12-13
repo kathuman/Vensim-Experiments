@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="El simulador completo de la ilusión de fiabilidad de la IA: todos los parámetros, tres políticas, datos descargables y enlaces para compartir.">
+<meta property="og:title" content="La ilusión de fiabilidad de la IA: el laboratorio">
+<meta property="og:image" content="../images/preview.png">
+<link rel="alternate" hreflang="en" href="../lab.html"><link rel="alternate" hreflang="da" href="../da/lab.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="lab">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Laboratorio</p>
+<h1>El simulador completo</h1>
+<p class="lede">Todos los parámetros del modelo en un solo lugar. Elija una política, cambie cualquier supuesto y compare el resultado con la base. Pase el cursor sobre un gráfico para leer sus valores.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="grid2">
+<div class="panel" id="ctl">
+<div id="scen"></div>
+<div id="quick"></div>
+<div id="groups"></div>
+<div class="row" style="margin-top:14px">
+<button class="btn" id="reset"></button>
+<button class="btn" id="csv"></button>
+<button class="btn" id="link"></button>
+</div>
+<p class="note" id="msg" aria-live="polite"></p>
+</div>
+<div>
+<div id="tiles"></div>
+<span class="ct" id="ct1"></span><div id="k1"></div><div class="fig" id="f1"></div>
+<span class="ct" id="ct2"></span><div id="k2"></div><div class="fig sm" id="f2"></div>
+<span class="ct" id="ct3"></span><div id="k3"></div><div class="fig sm" id="f3"></div>
+<span class="ct" id="ct4"></span><div id="k4"></div><div class="fig sm" id="f4"></div>
+<p class="note" id="note"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Experimentos sugeridos</h2>
+<ol>
+<li><b>Romper la ilusión.</b> Ponga la complacencia y el crecimiento de la opacidad a 0. ¿Cuánta brecha queda?</li>
+<li><b>Un shock antes.</b> Mueva el primer shock al año 4. ¿Sale ganando el sistema en conjunto, o pierde?</li>
+<li><b>Autocontaminación.</b> Ponga la autocontaminación en 0,2. ¿Qué pasa con la recuperación tras cada shock?</li>
+<li><b>Un sensor lento.</b> Elija el gobernador y ponga el retraso de la estimación en 2 años. ¿Cuánto se pasa la dependencia?</li>
+<li><b>Confianza barata.</b> Duplique los «errores visibles que reducen la confianza a la mitad». ¿Qué hace una cultura más indulgente?</li>
+</ol>
+<p class="note">Los supuestos se explican en el <a href="m6-assumptions.html">módulo 6</a>. El mismo modelo funciona en <a href="../model/model.py">Python</a> y en <a href="../model/reliability-illusion.mdl">Vensim</a>.</p>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/lab.js"></script>
+</body>
+</html>

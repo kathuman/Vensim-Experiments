@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 · La ilusión · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Módulo 1: un panel que mejora cada año. Prediga lo que está ocurriendo de verdad y luego descúbralo.">
+<link rel="alternate" hreflang="en" href="../m1-illusion.html"><link rel="alternate" hreflang="da" href="../da/m1-illusion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m1">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Módulo 1 de 6 · 10 minutos</p>
+<h1>El panel que solo mejora</h1>
+<p class="lede">Verá lo que ven los directivos, predecirá lo que está ocurriendo de verdad y después verá la diferencia.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Una historia</h2>
+<p>Usted dirige la planificación de un gran distribuidor. Hace diez años su equipo empezó a usar IA para fijar los pedidos de reposición. Al principio se revisaban todos los pedidos. La IA acertaba, así que se revisaron menos. Hoy hace la mayoría de los pedidos sin que nadie los cambie.</p>
+<p>Cada trimestre recibe el mismo informe: lo fiable que la gente cree que es la IA, cuántos errores de la IA se encontraron y qué parte de las decisiones toma la IA. Este es ese informe para los últimos diez años.</p>
+</div>
+
+<div class="lab" id="dash">
+<h3 id="dash-title" data-real="El panel y la realidad">Lo que muestra el panel</h3>
+<div id="k1"></div>
+<div class="fig" id="f1"></div>
+<span class="ct" id="ct2"></span>
+<div id="k2"></div>
+<div class="fig sm" id="f2"></div>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="reveal" hidden></button></div>
+<p class="note" id="n1"></p>
+</div>
+
+<div class="q" data-reveal="riReveal">
+<p class="qq">Prediga antes de descubrirlo: durante estos diez años, ¿qué pasó con la fiabilidad real de las decisiones de la IA?</p>
+<div class="opts">
+<button data-fb="Eso es lo que sugiere el panel, pero el panel solo cuenta los errores que alguien encontró.">Subió, igual que la confianza.</button>
+<button data-fb="El número de errores encontrados sí se mantuvo estable, pero eso mide la detección, no los errores.">Se mantuvo más o menos igual.</button>
+<button data-ok data-fb="La fiabilidad real alcanzó su máximo el primer año y cayó durante los nueve siguientes, mientras la confianza seguía subiendo.">Cayó de forma continua.</button>
+<button data-fb="Es la respuesta honesta, y ese es el problema: nada en este panel puede decírselo. Vea ahora lo que dice el modelo.">No se puede saber con este panel.</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="prose">
+<h2>Qué ocurrió</h2>
+<p>En los dos primeros años la confianza creció por buenas razones: la IA era de verdad más fiable de lo que la gente esperaba. Después, la fiabilidad real cayó mientras la confianza seguía alta. En el año diez, la IA tenía aproximadamente un tercio de la fiabilidad que la gente le atribuía, medida en la misma escala.</p>
+<p>Entonces llegó una disrupción: el cierre de un puerto, un pico de demanda, la quiebra de un proveedor. Sacó a la luz de golpe los errores ocultos. La confianza se desplomó, la gente recuperó las decisiones y descubrió que sus propias destrezas se habían perdido. Unos años después el ciclo volvió a empezar.</p>
+
+<div class="box key">
+<p class="tag">La idea clave</p>
+<p><b>Errores encontrados = errores ocultos × la parte de ellos que se encuentra.</b> Si la parte encontrada cae tan rápido como crecen los errores ocultos, el número de errores encontrados se mantiene estable. El panel parece tranquilo mientras el problema crece.</p>
+</div>
+
+<h2>Por qué se encuentran menos errores</h2>
+<p>Cuatro fuerzas reducen la parte de los errores que alguien detecta, y las cuatro crecen con la dependencia de la IA:</p>
+<ol>
+<li><b>Complacencia.</b> Cuando la gente confía en un sistema, lo revisa menos.</li>
+<li><b>Pérdida de destreza.</b> Quien deja de tomar las decisiones pierde el criterio para detectar una mala.</li>
+<li><b>Homogeneización.</b> Cuantas más empresas usan modelos parecidos, menos gente en el sector ve el problema de otra manera, así que menos errores destacan.</li>
+<li><b>Opacidad.</b> Cuanto más decide la IA, más difícil es inspeccionar su razonamiento.</li>
+</ol>
+<p>Ninguna de ellas es un error de nadie. Cada una es una respuesta sensata a un sistema que parece funcionar. La ilusión nace de la estructura, no del descuido. Verá esa estructura en el <a href="m2-stocks-flows.html">módulo 2</a> y sus bucles de realimentación en el <a href="m3-loops.html">módulo 3</a>.</p>
+
+<div class="box lv-m">
+<p class="tag">Para directivos: señales de alerta</p>
+<ul>
+<li>El número de errores de la IA encontrados se mantiene o baja mientras la parte de decisiones que toma la IA sigue subiendo.</li>
+<li>El personal corrige a la IA cada año con menos frecuencia, y cada vez menos personas saben explicar por qué decidió lo que decidió.</li>
+<li>La mayoría de sus competidores, o los sistemas de sus proveedores, funcionan con los mismos pocos modelos o proveedores.</li>
+<li>Los errores solo se revisan cuando alguien se queja, nunca sobre una muestra aleatoria.</li>
+<li>Tras una actualización del modelo, la autonomía sigue siendo la misma que antes.</li>
+</ul>
+<p><b>Una pregunta para su equipo:</b> «¿Cuántos errores comete la IA que nadie ha encontrado todavía, y cómo lo sabemos?». Si la respuesta es una suposición, está mirando el panel, no el sistema.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">Para especialistas: el modo de referencia</p>
+<p>Dos medidas comparten la escala de 0 a 1. La fiabilidad real de la IA cae a medida que crecen los errores ocultos (latentes) <i>L</i>. La fiabilidad visible, la que la gente puede observar, cae cuando se detectan errores (<i>D</i>) o cuando una disrupción los revela (<i>F</i>):</p>
+<div class="eq">fiabilidad real     AR = 1 / (1 + L / Lref)           Lref = 10
+fiabilidad visible  VR = 1 / (1 + (D + F) / Dvis)     Dvis = 25
+errores detectados  D  = fracción de detección × L</div>
+<p>La fiabilidad percibida se mueve hacia <i>VR</i>, no hacia <i>AR</i> (supuesto A3 del <a href="m6-assumptions.html">módulo 6</a>). En la simulación base, <i>D</i> se mantiene entre 1,9 y 3,3 errores al año del año 1 al 10, mientras <i>L</i> se multiplica por unas quince, de 1,7 a 26,5. La fiabilidad percibida empieza por debajo de la real (0,50 frente a 0,77) y las dos líneas se cruzan en el año 2,1. El modo de referencia es una divergencia creciente que termina con un shock, seguida de una recuperación parcial y una repetición.</p>
+</div>
+
+<h2>¿Dónde lo hemos visto?</h2>
+<p>El modelo es abstracto, pero el patrón está bien documentado:</p>
+<ul>
+<li><b>Complacencia ante la automatización.</b> Décadas de investigación muestran que las personas vigilan menos la automatización fiable y pasan por alto sus raros fallos (Parasuraman y Manzey, 2010).</li>
+<li><b>Las ironías de la automatización.</b> Automatizar el trabajo rutinario elimina la práctica que los operadores necesitan en las raras situaciones en que deben tomar el control (Bainbridge, 1983). La pérdida del vuelo 447 de Air France en 2009 se cita a menudo como ejemplo de destrezas manuales deterioradas tras una desconexión de la automatización.</li>
+<li><b>Monocultivo algorítmico.</b> Cuando muchos decisores usan el mismo modelo, sus errores se correlacionan y el resultado global puede empeorar aunque cada modelo sea preciso (Kleinberg y Raghavan, 2021).</li>
+</ul>
+<p class="note">Las referencias completas están en el <a href="teach.html#refs">material docente</a>.</p>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m1.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 · Chokket · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Modul 4: skrøbeligheden bygges op i rolige tider. Flyt chokket i tid, og se skaden mangedobles.">
+<link rel="alternate" hreflang="en" href="../m4-shock.html"><link rel="alternate" hreflang="es" href="../es/m4-shock.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m4">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Modul 4 af 6 · 10 minutter</p>
+<h1>Rolige år samler skaden op</h1>
+<p class="lede">Den samme forstyrrelse kan være en irritation eller en krise. Det afgørende er ikke selve chokket, men systemets tilstand, når det kommer.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>To ting gør et chok værre</h2>
+<p>I modellen er en forstyrrelse enhver pludselig hændelse, som AI'en ikke er trænet til: en pandemi, en lukket havn, et cyberangreb, et brat skift i efterspørgslen. Dens alvor ganges med to ting, der vokser i det stille:</p>
+<ul>
+<li><b>Korrelation.</b> Hvis de fleste virksomheder bruger lignende modeller, begår de samme fejl på samme tid. Der er ingen tilbage til at absorbere chokket eller se det anderledes.</li>
+<li><b>Skjulte fejl.</b> Fejl, som ingen fandt tidligere, kommer alle frem under pres, på det værst tænkelige tidspunkt.</li>
+</ul>
+<p>Grafen viser en kørsel <b>helt uden chok</b>. Den tykke linje viser, hvor meget et chok ville blive forstærket, hvis det kom det år. Den stiger gennem alle de rolige år.</p>
+</div>
+
+<div class="lab">
+<h3 id="h-win">Sårbarhedsvinduet</h3>
+<div id="kW" data-cf="Korrelationsfaktor" data-ef="Faktor for skjulte fejl"></div>
+<div class="fig" id="fW"></div>
+<p class="note" id="nW">Forstærkning = korrelationsfaktor × faktor for skjulte fejl. En værdi på 1 betyder, at chokket ikke gør mere skade, end det ville gøre på et rent og mangfoldigt system.</p>
+</div>
+
+<div class="q">
+<p class="qq">Forudsig: det samme chok kommer i år 2 eller i år 10. Hvor meget værre er forstyrrelsen i år 10?</p>
+<div class="opts">
+<button data-fb="Meget mere. Otte års voksende afhængighed mangedobler skaden.">Omkring 20 % værre</button>
+<button data-fb="Mere end det. Begge faktorer vokser samtidig, så deres produkt vokser hurtigt.">Omkring dobbelt så slem</button>
+<button data-ok data-fb="Forstærkningen er omkring 1,6 gange i år 2 og omkring 10,5 gange i år 10, så forstyrrelsen i år 10 er mellem seks og syv gange værre.">Seks til syv gange så slem</button>
+<button data-fb="Ikke helt så meget i år 10, men den når omkring 20 gange i år 18, hvis der ikke kommer et chok før.">Omkring tyve gange så slem</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="prose">
+<h2>Eksperiment: vælg, hvornår chokket kommer</h2>
+<p>Flyt det første chok, og slå det andet til eller fra. Hold øje med den værste forstærkning, og hvor langt den menneskelige dømmekraft falder.</p>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="ctl">
+<label class="switch"><input type="checkbox" id="second" checked><span><b id="secondLbl">Andet chok i år 22</b></span></label>
+</div>
+<div>
+<div id="tS"></div>
+<span class="ct" id="ctS1"></span><div id="kS1"></div><div class="fig sm" id="fS1"></div>
+<span class="ct" id="ctS2"></span><div id="kS2"></div><div class="fig sm" id="fS2"></div>
+<p class="note" id="nS"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Efter chokket</h2>
+<p>Se, hvad der sker i året efter et chok i basiskørslen:</p>
+<ul>
+<li><b>Tilliden styrtdykker</b> fra omkring 0,88 til omkring 0,12, langt under den faktiske pålidelighed. I en periode undervurderer folk AI'en.</li>
+<li><b>Skjulte fejl kommer frem</b> og bliver rettet, så den faktiske pålidelighed forbedres en smule.</li>
+<li><b>Den menneskelige dømmekraft kommer sig kun delvist</b>, fra 0,19 til omkring 0,48, cirka halvvejs tilbage til udgangspunktet. Nogle måneders krise kan ikke genopbygge ti års praksis.</li>
+<li><b>Cyklussen begynder forfra.</b> Inden for cirka fem år er afhængigheden tilbage på 0,75, og det andet chok kommer på et endnu værre tidspunkt end det første.</li>
+</ul>
+<p>Systemet lærer ikke af sig selv. En krise nulstiller forestillingerne, men ikke den struktur, der skabte dem.</p>
+
+<div class="box lv-m">
+<p class="tag">For ledere: eksponering er et lager</p>
+<ul>
+<li><b>Ro er ikke bevis på sikkerhed.</b> Din eksponering vokser i de stille år. Stresstest AI-drevne processer mod scenarier, de aldrig har set, især efter år uden hændelser.</li>
+<li><b>Hold en reserve af dømmekraft.</b> Beslut på forhånd, hvem der overtager hvilke beslutninger, når AI'en tager fejl, og sørg for, at de stadig øver sig.</li>
+<li><b>Korrelation er fælles.</b> Hvis dine leverandører, logistikpartnere og konkurrenter bruger de samme modeller, rammer et chok jer alle på én gang. Spørg ind til det i leverandørrisikovurderinger.</li>
+<li><b>Forvent overkorrektion.</b> Efter et chok kan tilliden svinge for langt ned, og god automation kan blive opgivet. Planlæg at genindføre autonomien trin for trin på grundlag af auditdata.</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For fagfolk: chokligningerne</p>
+<div class="eq">chok(t)        = chokstørrelse i [t1, t1 + w) og [t2, t2 + w), ellers 0
+forstærkning   = (1 + aC · H · R) · (1 + aL · L / Lref)     aC = 3, aL = 1
+forstyrrelse X = chok · forstærkning
+afsløret F     = kF · L under et chok                         kF = 1 /år
+tillidstab     = PR · eX · X                                  eX = 1,5
+kriselæring    = (1 − J) · kX · X                             kX = 0,12</div>
+<p>De to faktorer ganges, så forstærkningen vokser hurtigere end hver af dem. Derfor afhænger reaktionen på et chok stærkt af, hvornår det kommer. Pulsen er et rektangel på seks måneder, så med Euler-integration og dt = 1/52 varer den 26 trin. Afslørede fejl (antagelse A16) er nye i version 2: de tømmer lageret af skjulte fejl under et chok og tæller som synlige fejl, så tilliden også falder via den synlige pålidelighed, ikke kun via forstyrrelsesleddet.</p>
+<p>Det eksogene chok er den svageste del af modellens afgrænsning. I virkeligheden kan høj korrelation også gøre chok mere sandsynlige, for eksempel når mange systemer reagerer på det samme signal samtidig. Se Haldane og May (2011) om ensartethed og systemisk risiko i banksektoren og Bommasani et al. (2022) om ensretning af udfald i maskinlæring.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m4.js"></script>
+</body>
+</html>

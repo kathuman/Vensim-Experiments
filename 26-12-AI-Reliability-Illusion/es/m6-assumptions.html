@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 · Supuestos y límites · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Módulo 6: cada supuesto del modelo explicado con palabras sencillas, con un análisis de sensibilidad que muestra cuáles importan.">
+<link rel="alternate" hreflang="en" href="../m6-assumptions.html"><link rel="alternate" hreflang="da" href="../da/m6-assumptions.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m6">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Módulo 6 de 6 · 20 minutos</p>
+<h1>Qué supone el modelo y cuánto importa</h1>
+<p class="lede">Todo modelo es un conjunto de supuestos. Aquí están todos, con palabras sencillas, junto con una prueba de cuáles cambian las conclusiones.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Cómo leer esta página</h2>
+<p>Cada supuesto indica qué da por sentado el modelo, por qué es plausible y qué cambiaría si fuera falso. Abra cualquiera para ver los detalles. En el nivel de especialista verá también la ecuación y los valores de los parámetros.</p>
+<p>El modelo es <b>plausible, no está calibrado</b>. Sus valores se eligieron por razonables, no se estimaron con datos. Confíe más en las formas y en las comparaciones entre políticas que en cualquier número concreto.</p>
+</div>
+
+<h2>Frontera y estructura</h2>
+<details><summary>A1 · Un sector representativo, durante 32 años</summary>
+<p>El modelo trata un sector como un único decisor agregado. Todas las decisiones son similares, y la «dependencia» es la parte que toma la IA. Las empresas no se modelan por separado, así que la competencia, la imitación y las diferencias entre empresas quedan fuera, salvo a través de la homogeneidad.</p>
+<p><b>Si fuera falso:</b> las empresas líderes y las rezagadas podrían comportarse de forma distinta, y unas pocas empresas prudentes podrían aportar una diversidad que el modelo agregado no recoge.</p>
+<p class="lv-p"><b>Unidad de tiempo:</b> años. <b>Horizonte:</b> 32 años. Cinco stocks más dos stocks de política.</p>
+</details>
+<details><summary>A2 · La gente delega según lo que cree, no según lo que es cierto</summary>
+<p>Las decisiones pasan a la IA más rápido cuando la fiabilidad percibida es alta, y vuelven a las personas cuando es baja. Nadie en el modelo ve directamente la fiabilidad real.</p>
+<p><b>Por qué es plausible:</b> las decisiones de adopción se basan en el rendimiento observado y la reputación, no en tasas de error desconocidas.</p>
+<p><b>Si fuera falso:</b> si las organizaciones midieran la fiabilidad real de forma rutinaria, la ilusión se reduciría. Eso es justo lo que hacen las políticas de auditoría y de gobernador.</p>
+<div class="eq lv-p">delegación   = (1 − R) · kR · PR          kR  = 0,5 /año
+recuperación = R · kRr · (1 − PR)          kRr = 0,6 /año</div>
+</details>
+
+<h2>Confianza</h2>
+<details><summary>A3 · La confianza se acerca a lo que la gente puede ver, más rápido cuanto más se usa</summary>
+<p>La fiabilidad percibida se ajusta hacia la <i>fiabilidad visible</i>, que cae cuantos más errores se encuentran o se revelan. Cuanto más usa la gente la IA, más rápido se ajustan sus creencias, porque ve más resultados.</p>
+<p><b>Por qué es plausible:</b> la gente juzga un sistema por los fallos que nota. Este es el núcleo de la ilusión: si la detección cae, la fiabilidad visible sigue alta mientras la real cae.</p>
+<p><b>Si fuera falso:</b> si la confianza respondiera también a otras evidencias, como informes del sector o casi accidentes, la brecha sería menor. Pruebe a bajar la velocidad de aprendizaje de la confianza en el laboratorio.</p>
+<div class="eq lv-p">d(PR)/dt = kT · (a0 + R) · (VR − PR) − PR · eX · X
+VR = 1 / (1 + (D + F) / Dvis)             kT = 1, a0 = 0,3, Dvis = 25 errores/año</div>
+<p class="lv-p"><b>Cambio en la versión 2.</b> En la versión 1, la confianza crecía con el uso a un ritmo constante (un «rendimiento percibido» fijo de 1,2), hiciera lo que hiciera la IA. Ahora la confianza hay que ganarla con rendimiento visible, lo que hace el mecanismo explícito y contrastable.</p>
+</details>
+<details><summary>A4 · Al principio, la gente desconfía de la IA</summary>
+<p>La simulación empieza con una fiabilidad percibida de 0,5 y una real de 0,77: una tecnología nueva genera escepticismo. La confianza sube luego por buenas razones durante unos dos años antes de que aparezca la ilusión.</p>
+<p><b>Si fuera falso:</b> empezar con exceso de confianza, por ejemplo por el marketing del proveedor, adelantaría la ilusión. Los valores iniciales no cambian el patrón a largo plazo.</p>
+</details>
+<details><summary>A5 · Las disrupciones destruyen la confianza directamente</summary>
+<p>Una disrupción reduce la confianza en proporción a su gravedad, además de los errores que revela.</p>
+<p><b>Por qué es plausible:</b> las crisis llaman la atención. La gente reacciona al daño, no solo al número de errores.</p>
+<p class="lv-p">Pérdida de confianza = PR · eX · X, con eX = 1,5.</p>
+</details>
+
+<h2>Errores y detección</h2>
+<details><summary>A6 · La fiabilidad real depende solo de los errores ocultos de la IA</summary>
+<p>La fiabilidad real de la IA cae suavemente a medida que crecen los errores ocultos, y se reduce a la mitad cuando alcanzan el nivel de referencia. No se incluye la calidad de las decisiones que la gente sigue tomando a mano.</p>
+<p><b>Si fuera falso:</b> una medida global que incluyera las decisiones humanas caería menos con dependencia baja y más cuando el juicio humano se ha deteriorado.</p>
+<div class="eq lv-p">AR = 1 / (1 + L / Lref)                   Lref = 10 unidades de error</div>
+</details>
+<details><summary>A7 · Los errores nuevos vienen de las actualizaciones y de un mundo que cambia, en proporción a la dependencia</summary>
+<p>Cada actualización del modelo y cada cambio del entorno pueden introducir errores, pero solo en las decisiones que la IA toma de verdad. Sin dependencia, no se crean errores de IA.</p>
+<div class="eq lv-p">generación = R · (U · eU + env) + kC · R · L      eU = 1,5, env = 4 /año</div>
+</details>
+<details><summary>A8 · Corregir errores provoca más actualizaciones</summary>
+<p>Cada error detectado aumenta la tasa de actualización, y las actualizaciones pueden introducir errores nuevos. Este bucle de «correcciones en cadena» es débil con los valores por defecto.</p>
+<div class="eq lv-p">U = U0 · (1 + kU · D / Dref)                U0 = 2 /año, kU = 1, Dref = 10 /año</div>
+</details>
+<details><summary>A9 · La parte de errores encontrados depende del escrutinio, la diversidad y la opacidad</summary>
+<p>Los errores se encuentran gracias a la revisión humana y a la diversidad de juicio en el sector. La opacidad reduce ambas. El escrutinio y la diversidad se suman; la opacidad multiplica.</p>
+<p><b>Si fuera falso:</b> una supervisión automática que no dependa de las personas debilitaría la ilusión. En el modelo, eso es lo que hace la auditoría.</p>
+<div class="eq lv-p">DF = d0 · (wS · S + wV · (1 − H)) · (1 − O)     d0 = 3 /año, wS = 0,6, wV = 0,4
+D  = (DF + auditoría) · L</div>
+</details>
+<details><summary>A10 · Complacencia: la revisión cae cuando sube la confianza, y requiere juicio</summary>
+<p>El escrutinio es el producto del juicio de la gente y de su disposición a revisar. La disposición cae cuando sube la confianza.</p>
+<p><b>Evidencia:</b> investigación sobre complacencia y sesgo de automatización (Parasuraman y Manzey, 2010; Goddard et al., 2012).</p>
+<div class="eq lv-p">S = J · (1 − cS · PR)                       cS = 0,8</div>
+</details>
+<details><summary>A11 · La IA se vuelve más difícil de inspeccionar a medida que asume más decisiones</summary>
+<p>La opacidad crece en línea recta con la dependencia: cuanto más decide la IA, menos gente entiende su razonamiento en contexto.</p>
+<div class="eq lv-p">O = O0 + kO · R                            O0 = 0,2, kO = 0,6</div>
+</details>
+<details><summary>A12 · El sector converge en modelos parecidos a medida que crece la dependencia</summary>
+<p>La homogeneidad se acerca al nivel de dependencia a lo largo de varios años, a medida que las empresas adoptan proveedores, datos y métodos similares. La diversidad de juicio es el complemento de la homogeneidad.</p>
+<p><b>Evidencia:</b> monocultivo algorítmico (Kleinberg y Raghavan, 2021) y homogeneización de resultados (Bommasani et al., 2022).</p>
+<div class="eq lv-p">d(H)/dt = (min(R, Hcap) − H) / tH           tH = 4 años, Hcap = 1 (sin límite)</div>
+</details>
+<details><summary>A13 · El juicio crece con la práctica y las crisis, y se pierde con el desuso</summary>
+<p>Las personas desarrollan juicio tomando decisiones y gestionando disrupciones. Lo pierden cuando la IA toma las decisiones.</p>
+<p><b>Evidencia:</b> pérdida de destrezas tras la automatización (Bainbridge, 1983; Casner et al., 2014, sobre las destrezas manuales de los pilotos).</p>
+<div class="eq lv-p">d(J)/dt = (1 − J) · (kJ · max(1 − R, floor) + kX · X) − J · dJ · R
+kJ = 0,25 /año, kX = 0,12, dJ = 0,35 /año</div>
+</details>
+
+<h2>Shocks</h2>
+<details><summary>A14 · Los shocks vienen de fuera, en momentos fijos</summary>
+<p>Dos shocks del mismo tamaño llegan en los años 10 y 22 y duran seis meses cada uno. Su momento no depende del sistema.</p>
+<p><b>Si fuera falso:</b> los sistemas muy correlacionados también podrían hacer los shocks más probables. Eso haría la ilusión más peligrosa de lo que se muestra.</p>
+</details>
+<details><summary>A15 · La correlación y los errores ocultos multiplican el daño</summary>
+<p>Un shock hace más daño cuando las decisiones están correlacionadas entre empresas y cuando hay muchos errores ocultos. Los dos efectos se multiplican.</p>
+<div class="eq lv-p">X = shock · (1 + aC · H · R) · (1 + aL · L / Lref)    aC = 3, aL = 1</div>
+</details>
+<details><summary>A16 · Los shocks sacan a la luz los errores ocultos</summary>
+<p>Durante un shock, los errores ocultos afloran rápidamente, se corrigen y cuentan como fallos visibles. Esto sustituye la limitación de la versión 1, en la que los errores ocultos nunca afloraban como fallos.</p>
+<div class="eq lv-p">F = kF · L durante un shock                      kF = 1 /año</div>
+</details>
+
+<h2>Otras simplificaciones</h2>
+<details><summary>A17 · Los errores encontrados se corrigen al instante</summary>
+<p>Un error detectado sale del stock de inmediato. En la realidad las correcciones llevan tiempo, así que los errores ocultos serían algo mayores de lo que se muestra.</p>
+</details>
+<details><summary>A18 · Sin autocontaminación por defecto</summary>
+<p>Una IA que se reentrena con resultados que sus propias decisiones condicionaron puede consolidar sus errores. Este bucle está incluido pero desactivado (kC = 0). Actívelo en el laboratorio para ver un deterioro más rápido.</p>
+<div class="eq lv-p">generación adicional = kC · R · L               kC = 0 (pruebe de 0,1 a 0,2)</div>
+</details>
+
+<h2>Políticas</h2>
+<details><summary>A19 · La auditoría es independiente; el gobernador actúa sobre la estimación de la auditoría</summary>
+<p>La auditoría encuentra errores sea cual sea la confianza, la destreza de la gente o la opacidad de la IA. El gobernador fija un techo a la autonomía a partir de una estimación retardada de los errores ocultos, lo baja tras cada actualización del modelo y devuelve a las personas las decisiones que sobran en cuestión de meses.</p>
+<p class="lv-p">Las ecuaciones están en el <a href="m5-policies.html">módulo 5</a>.</p>
+</details>
+<details><summary>A20 · No se modelan costes ni beneficios</summary>
+<p>El modelo no cuenta el dinero ahorrado por la automatización, el coste de las auditorías ni las pérdidas por disrupciones. La dependencia media se usa como medida aproximada de aquello a lo que renuncia una política.</p>
+<p><b>Consecuencia:</b> una auditoría intensiva parece casi gratuita. Cualquier decisión real necesita añadir estos costes.</p>
+</details>
+
+<h2>Valores y método</h2>
+<details><summary>A21 · Los valores son plausibles, no estimados</summary>
+<p>Cada parámetro se eligió por razonable y para reproducir el patrón esperado. Ninguno se estimó con datos. El análisis de sensibilidad de abajo muestra cuáles importan más.</p>
+</details>
+<details><summary>A22 · Integración de Euler con paso semanal</summary>
+<p>El modelo se resuelve en pasos semanales. Las versiones del navegador, Python y Vensim usan las mismas ecuaciones.</p>
+<p class="lv-p">dt = 1/52 años. Los resultados son estables con pasos menores; compruébelo con <code>python model.py</code> y con el modelo de Vensim, que usan las mismas ecuaciones.</p>
+</details>
+
+<h2>¿Qué supuestos importan? Análisis de sensibilidad</h2>
+<div class="prose">
+<p>El gráfico cambia cada parámetro un 25 % hacia arriba y hacia abajo, de uno en uno, y muestra cuánto se mueve el resultado. Las barras largas son los supuestos que más importan y que más necesitan datos.</p>
+</div>
+<div class="lab">
+<div class="chips" id="metric"><button data-m="gap">Mayor brecha</button><button data-m="peak">Peor amplificación</button><button data-m="lowJ">Juicio humano más bajo</button></div>
+<div id="kTor" class="key"><span><i style="background:var(--c1)"></i>−25 %</span><span><i style="background:var(--c2)"></i>+25 %</span></div>
+<div class="fig" id="tor" style="height:440px"></div>
+</div>
+
+<div class="prose">
+<p>A continuación, todos los parámetros cambian a la vez, al azar, dentro de ±25 %, en 300 simulaciones. Las bandas muestran dónde cae el 50 % y el 90 % central de las simulaciones.</p>
+</div>
+<div class="lab">
+<div class="key"><span><i style="background:var(--c1)"></i><span id="mcPR"></span></span><span><i style="background:var(--c2)"></i><span id="mcAR"></span></span></div>
+<div class="fig" id="mc"></div>
+<p id="mcText" data-t="En el {n} % de las simulaciones la mayor brecha entre fiabilidad percibida y real supera 0,3. La mediana de la mayor brecha es {m}."></p>
+</div>
+
+<div class="prose">
+<div class="box key">
+<p class="tag">Qué dice el análisis</p>
+<p>La ilusión es robusta. Cuando todos los parámetros varían al azar hasta un 25 %, creencia y realidad siguen divergiendo con fuerza en todas las simulaciones. El tamaño de la brecha depende sobre todo de cuatro cosas: lo rápido que la IA se vuelve opaca al crecer la dependencia, cuántos errores visibles hacen falta para minar la confianza, lo rápido que se delegan las decisiones y la capacidad de detección inicial. Son los primeros supuestos que conviene contrastar con datos.</p>
+</div>
+
+<h2>Qué cambió respecto a la versión 1</h2>
+<ul>
+<li><b>Confianza a partir del rendimiento visible (A3).</b> Sustituye un término de crecimiento constante.</li>
+<li><b>Los shocks revelan errores ocultos (A16).</b> Cierra una limitación conocida.</li>
+<li><b>La autocontaminación está disponible como opción (A18).</b> Cierra la segunda limitación conocida.</li>
+<li><b>El momento y el tamaño de los shocks son ajustables (A14).</b></li>
+<li><b>Dos nuevas palancas de política:</b> una práctica manual mínima y un límite de homogeneidad.</li>
+<li><b>La disrupción se expresa como amplificación</b> respecto a un sistema limpio y diverso, para que la cifra tenga significado.</li>
+</ul>
+<p>Los resultados principales mantienen la misma forma que en la versión 1. La mayor brecha es 0,66 frente a 0,64; con el gobernador, 0,15 frente a 0,12.</p>
+
+<div class="box lv-m">
+<p class="tag">Para directivos: preguntas antes de confiar en un modelo como este</p>
+<ul>
+<li>¿De qué tres supuestos depende más la conclusión? (Aquí: lo rápido que la IA se vuelve opaca y cuántos errores visibles hacen falta para minar la confianza.)</li>
+<li>¿Qué datos podríamos recoger para contrastarlos? (Registros de correcciones, muestras de auditoría, ejercicios de destreza, concentración de proveedores.)</li>
+<li>¿Cambiaría la recomendación de política si esos supuestos fueran falsos? (Aquí, para la mayoría de los valores plausibles, no.)</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">Para especialistas: un plan de calibración</p>
+<ol>
+<li><b>Dependencia:</b> la parte de las decisiones de la IA aceptadas sin cambios, a partir de los registros de decisiones.</li>
+<li><b>Errores ocultos:</b> revisiones a ciegas de una muestra aleatoria, para estimar la tasa de error y, con ella, <i>L</i>.</li>
+<li><b>Fracción de detección:</b> la razón entre los errores encontrados en la operación normal y los encontrados por la auditoría.</li>
+<li><b>Fiabilidad percibida:</b> encuestas breves a usuarios, más las tasas de corrección como medida de comportamiento.</li>
+<li><b>Juicio:</b> ejercicios puntuados sin apoyo de la IA.</li>
+<li><b>Homogeneidad:</b> concentración de proveedores y modelos en la red, y correlación de las decisiones entre empresas.</li>
+</ol>
+<p>Ajuste mediante calibración parcial del modelo (un sector cada vez) y luego contraste con el histórico, con condiciones extremas y con la consistencia dimensional (Sterman, 2000, capítulo 21). Haga análisis de sensibilidad sobre las conclusiones de política, no solo sobre el comportamiento.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m6.js"></script>
+</body>
+</html>

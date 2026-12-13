@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 · Policies · The AI reliability illusion</title>
+<meta name="description" content="Module 5: audits, practice, diversity and a governor that ties autonomy to measured errors. What works, and at what cost?">
+<link rel="alternate" hreflang="es" href="es/m5-policies.html"><link rel="alternate" hreflang="da" href="da/m5-policies.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m5">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Module 5 of 6 · 15 minutes</p>
+<h1>Tie autonomy to evidence, not to feelings</h1>
+<p class="lede">Some policies fix the symptoms, and some change the structure. You will test four of them and weigh what each one costs.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Four policies</h2>
+<dl>
+<dt><b>Manual practice floor</b></dt><dd>A minimum share of decisions is always practised by people, so their judgment does not decay completely.</dd>
+<dt><b>Diversity cap</b></dt><dd>Limits how similar models can become across the industry, for example by using different vendors or a challenger model.</dd>
+<dt><b>Random audit</b></dt><dd>Independent reviewers re-check a random sample of AI decisions. This finds hidden errors whatever people's trust or skill. It is a <i>sensor</i>.</dd>
+<dt><b>Governor</b></dt><dd>Uses the audit's estimate of hidden errors to set a <i>ceiling on autonomy</i>. When estimated errors rise, decisions go back to people. Each model update starts a probation period. It adds an <i>actuator</i> to the sensor.</dd>
+</dl>
+</div>
+
+<div class="q">
+<p class="qq">Predict: at the default settings, which policy shrinks the gap between belief and reality the most?</p>
+<div class="opts">
+<button data-fb="It barely helps: the largest gap stays at 0.64. Practice protects judgment a little, but it does not change what gets detected.">A manual practice floor of 40%</button>
+<button data-fb="It helps, with the gap falling from 0.66 to 0.48, and it cuts shock amplification sharply. But hidden errors still grow unseen.">A diversity cap of 0.3</button>
+<button data-fb="Close: the gap falls to 0.30. But reliance stays just as high, and human judgment still collapses.">A random audit alone</button>
+<button data-ok data-fb="The governor cuts the gap to 0.15 and keeps judgment above 0.46. The price is less automation: average reliance falls from 0.68 to 0.46.">The governor</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="ctl"></div>
+<div>
+<div id="tP"></div>
+<span class="ct" id="ctP1"></span><div id="kP1"></div><div class="fig sm" id="fP1"></div>
+<span class="ct" id="ctP2"></span><div id="kP2"></div><div class="fig sm" id="fP2"></div>
+<p class="note" id="nP"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Comparing policy packages</h2>
+<p>Each row is a full 32-year run with the default assumptions. Green is better than the baseline; orange is worse.</p>
+</div>
+<div class="tw"><table id="cmp">
+<thead><tr><th>Policy package</th><th class="n">Largest gap</th><th class="n">Lowest actual reliability</th><th class="n">Worst shock amplification</th><th class="n">Lowest judgment</th><th class="n">Average reliance</th></tr></thead>
+<tbody>
+<tr data-sc="baseline" data-p='{}'><td>Baseline: no policy</td></tr>
+<tr data-sc="baseline" data-p='{"floor":0.4}'><td>Practice floor 40%</td></tr>
+<tr data-sc="baseline" data-p='{"Hcap":0.3}'><td>Diversity cap 0.3</td></tr>
+<tr data-sc="baseline" data-p='{"floor":0.3,"Hcap":0.4}'><td>Practice floor + diversity cap</td></tr>
+<tr data-sc="audit" data-p='{}'><td>Random audit</td></tr>
+<tr data-sc="audit" data-p='{"dA":1.5}'><td>Intensive audit (three times the rate)</td></tr>
+<tr data-sc="audit" data-p='{"floor":0.3,"Hcap":0.4}'><td>Audit + floor + diversity cap</td></tr>
+<tr data-sc="governor" data-p='{}'><td>Governor</td></tr>
+<tr data-sc="governor" data-p='{"Ltol":8}'><td>Governor, looser tolerance</td></tr>
+</tbody></table></div>
+
+<div class="lab">
+<h3 id="h-trade">The trade-off: automation against the illusion</h3>
+<div class="fig" id="fT" data-x="Average AI reliance (more automation →)" data-y="Largest gap" data-gov="Governor, tolerance from 1.5 to 15" data-aud="Audit, rate from 0 to 2"></div>
+<p class="note">Each dot is a policy package from the table. The lines sweep one policy setting. Down and to the right is better: more automation with a smaller gap.</p>
+</div>
+
+<div class="prose">
+<h2>What the comparison shows</h2>
+<ul>
+<li><b>Symptom fixes help less than you would expect.</b> A practice floor protects some judgment but changes little else. A diversity cap makes shocks much less severe, but hidden errors still grow.</li>
+<li><b>A sensor without an actuator leaves the cycle in place.</b> The audit corrects errors, but reliance still follows trust, so judgment still collapses.</li>
+<li><b>The governor changes the structure.</b> It replaces the reinforcing link "trust raises autonomy" with a balancing loop: "measured errors limit autonomy". The illusion cannot grow when autonomy depends on evidence.</li>
+<li><b>Nothing is free.</b> The governor gives up about a third of the automation. In this model a very intensive audit looks almost as good with no loss of automation, because <b>audits cost nothing here</b> (assumption A20). In reality they cost time and money, and they protect neither human judgment nor resilience to correlated shocks.</li>
+</ul>
+
+<div class="box lv-m">
+<p class="tag">For managers: what a governor looks like in practice</p>
+<ol>
+<li><b>Sensor:</b> a standing random sample of AI decisions, re-decided independently every month. Report the estimated error rate next to the usual metrics.</li>
+<li><b>Autonomy tiers:</b> define levels (AI suggests; AI decides with review; AI decides alone) with an error-rate threshold for each.</li>
+<li><b>Actuator:</b> when the estimated error rate crosses a threshold, step down a tier automatically, without waiting for a debate.</li>
+<li><b>Probation:</b> after each model update, start one tier lower and earn autonomy back with audit evidence.</li>
+<li><b>Practice:</b> keep the people who would take over in regular practice, and track their skill.</li>
+</ol>
+<p><b>Choosing the tolerance is the key decision.</b> A strict tolerance means less automation and fewer surprises. A loose one means the opposite. It is a risk-appetite decision, so it belongs with the board or the executive team, not only with the AI team.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For practitioners: the governor equations</p>
+<div class="eq">audit detection          = dA · L                         added to D, dA = 0.5 /yr
+estimated hidden errors  d(Lh)/dt = (L − Lh) / tE         tE = 0.5 yr
+track-record confidence  d(TR)/dt = (1 − TR)/tTR − TR · kP · U
+autonomy ceiling         C = Rcap · TR / (1 + (Lh / Ltol)²)
+delegation gate          g = clip((C − R) / 0.05, 0, 1)     multiplies delegation
+step-down flow           max(0, R − C) / tS                 added to reclamation, tS = 0.25 yr</div>
+<p>The estimate lags behind reality by <i>tE</i>, so the governor overshoots: reliance peaks before the estimate catches up, and it dips for a while after each shock. Within the ranges tested in the version 1 sheet (a four times slower estimate, a 60% weaker audit, no probation), the largest gap stayed between 0.12 and 0.16. Repeat that test on version 2 in the <a href="lab.html?scenario=governor">lab</a> or with <code>python model.py --scenario governor --set tE=2</code>.</p>
+<p><b>Exercise.</b> Add an audit cost to the model: a cost per unit of <i>dA</i> and a benefit per unit of reliance. Find the audit rate and tolerance that maximise net benefit minus the expected cost of disruption. How does the answer change if disruptions are twice as likely?</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/m5.js"></script>
+</body>
+</html>

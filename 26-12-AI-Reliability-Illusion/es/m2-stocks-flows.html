@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 · Stocks y flujos · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Módulo 2: por qué un informe de errores encontrados dice poco de los errores que existen. Vea el modelo de stocks y flujos en marcha.">
+<link rel="alternate" hreflang="en" href="../m2-stocks-flows.html"><link rel="alternate" hreflang="da" href="../da/m2-stocks-flows.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m2">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Módulo 2 de 6 · 12 minutos</p>
+<h1>Una bañera de errores ocultos</h1>
+<p class="lede">El panel informa de un flujo, los errores encontrados al año. El peligro es un stock, los errores que existen. Verá moverse a ambos.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Stocks y flujos en dos minutos</h2>
+<p>Piense en una bañera. El agua de la bañera es un <b>stock</b>: se acumula. El grifo y el desagüe son <b>flujos</b>: cambian el stock con el tiempo. El nivel sube siempre que entra más agua de la que sale, por estable que parezca el desagüe.</p>
+<p>Los errores ocultos de la IA se comportan igual. Entran errores nuevos cuando se actualiza el modelo o cambia el mundo. Salen cuando alguien los encuentra y los corrige. El panel mide el desagüe. Nadie mide la bañera.</p>
+<div class="box key">
+<p class="tag">La idea clave</p>
+<p>Un flujo de salida estable no dice nada del nivel. Si los errores llegan más rápido de lo que se encuentran, el stock de errores ocultos crece, aunque el número encontrado cada año no cambie nunca.</p>
+</div>
+<h2>El modelo en marcha</h2>
+<p>El modelo tiene cinco stocks. Pulse reproducir, o arrastre el control, para ver 32 años. El relleno de cada caja muestra el nivel del stock. El grosor de cada tubería muestra la velocidad de cada flujo. En el centro, compare lo que muestra el panel con la realidad.</p>
+</div>
+
+<div class="lab">
+<div id="scrub"></div>
+<div class="sfd" id="sfd"></div>
+<div class="cols" style="margin-top:6px">
+<div><span class="ct" id="ctA"></span><div id="kA"></div><div class="fig sm" id="fA"></div></div>
+<div><span class="ct" id="ctB"></span><div id="kB"></div><div class="fig sm" id="fB"></div></div>
+</div>
+<p class="note" id="nA"></p>
+</div>
+
+<div class="prose">
+<h2>Qué observar</h2>
+<ul>
+<li><b>Años 0 a 2.</b> La gente revisa con cuidado, así que los errores se encuentran más rápido de lo que llegan. Los errores ocultos bajan y la IA mejora de verdad.</li>
+<li><b>Años 2 a 10.</b> La entrada de errores nuevos sube con la dependencia, pero la salida apenas se mueve, porque se encuentra una parte cada vez menor de los errores. La bañera se llena. El panel sigue marcando alrededor de 0,9.</li>
+<li><b>El shock del año 10.</b> La disrupción revela errores de repente, así que el desagüe se abre de par en par. La fiabilidad visible cae y la confianza con ella.</li>
+<li><b>Después del shock.</b> La dependencia y la confianza se recuperan en pocos años. El juicio humano no: solo se recupera hasta la mitad.</li>
+</ul>
+
+<h2>Los cinco stocks</h2>
+<div class="tw"><table>
+<thead><tr><th>Stock</th><th>Qué significa</th><th>Se llena con</th><th>Se vacía con</th></tr></thead>
+<tbody>
+<tr><td><b>Dependencia de la IA</b></td><td>Parte de las decisiones que la IA toma sin que una persona las cambie</td><td>Delegación, más rápida con confianza alta</td><td>Recuperación, más rápida con confianza baja</td></tr>
+<tr><td><b>Fiabilidad percibida de la IA</b></td><td>Lo fiable que la gente cree que es la IA</td><td>Se acerca a lo que la gente puede ver</td><td>Disrupciones</td></tr>
+<tr><td><b>Capacidad de juicio humano</b></td><td>Lo bien que la gente podría seguir tomando estas decisiones por sí misma</td><td>Práctica, y aprendizaje durante las crisis</td><td>Pérdida cuando la gente deja de decidir</td></tr>
+<tr><td><b>Errores ocultos</b></td><td>Fallos de la IA que nadie ha encontrado todavía</td><td>Actualizaciones del modelo y un mundo que cambia</td><td>Detección, y errores revelados por shocks</td></tr>
+<tr><td><b>Homogeneidad de modelos</b></td><td>Grado de similitud entre los sistemas de IA de las empresas del sector</td><td>Converge hacia el nivel de dependencia, a lo largo de varios años</td><td>(el mismo flujo, cuando la dependencia baja)</td></tr>
+</tbody></table></div>
+
+<div class="box lv-m">
+<p class="tag">Para directivos: mida los stocks, no solo los flujos</p>
+<p>La mayoría de los informes sobre IA cuentan flujos: errores encontrados, incidentes, correcciones. Esas cifras pueden seguir tranquilas mientras derivan los stocks que importan. Tres maneras de estimar los stocks directamente:</p>
+<ul>
+<li><b>Errores ocultos:</b> pida a revisores independientes que vuelvan a decidir cada trimestre una muestra aleatoria de decisiones de la IA. La parte que cambiarían estima la tasa de error, diga lo que diga el panel.</li>
+<li><b>Juicio humano:</b> organice ejercicios periódicos en los que los equipos decidan sin la IA, y puntúelos.</li>
+<li><b>Homogeneidad:</b> sepa qué modelos y proveedores usan sus proveedores, clientes y competidores.</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">Para especialistas: las ecuaciones de los stocks</p>
+<div class="eq">d(dependencia)/dt          = delegación − recuperación
+  delegación   = (1 − R) · kR · PR           kR  = 0,5 /año
+  recuperación = R · kRr · (1 − PR)          kRr = 0,6 /año
+d(fiabilidad percibida)/dt = kT · (a0 + R) · (VR − PR) − PR · eX · X
+d(juicio)/dt               = (1 − J) · (kJ · max(1 − R, floor) + kX · X) − J · dJ · R
+d(errores ocultos)/dt      = R · (U · eU + env) + kC · R · L − D − F
+d(homogeneidad)/dt         = (min(R, Hcap) − H) / tH
+  U = U0 · (1 + kU · D / Dref)               actualizaciones del modelo al año
+  D = fracción de detección · L              errores detectados al año
+  F = kF · L durante un shock, si no 0       errores revelados por el shock</div>
+<p>Todos los stocks salvo los errores ocultos son índices adimensionales de 0 a 1. Los errores ocultos se cuentan en unidades de error; <i>Lref</i> = 10 fija la escala en la que la fiabilidad real es 0,5. La unidad de tiempo es el año. La integración es de Euler con dt = 1/52. Valores iniciales: R = 0,1, PR = 0,5, J = 0,9, L = 3, H = 0,1. Las ecuaciones completas están en el <a href="m6-assumptions.html">módulo 6</a>, en <a href="../model/model.py">model.py</a> y en el <a href="../model/reliability-illusion.mdl">modelo de Vensim</a>.</p>
+<p><b>Ejercicio.</b> Identifique el stock que no tiene un flujo de salida real (la homogeneidad solo se ajusta hacia un objetivo) y el flujo que puede cambiar de signo (el ajuste de confianza). ¿Qué implica cada uno para la velocidad con que el sistema puede recuperarse?</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m2.js"></script>
+</body>
+</html>

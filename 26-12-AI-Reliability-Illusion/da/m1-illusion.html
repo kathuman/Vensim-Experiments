@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 · Illusionen · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Modul 1: et dashboard, der ser bedre ud hvert år. Forudsig, hvad der virkelig sker, og afslør det så.">
+<link rel="alternate" hreflang="en" href="../m1-illusion.html"><link rel="alternate" hreflang="es" href="../es/m1-illusion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m1">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Modul 1 af 6 · 10 minutter</p>
+<h1>Dashboardet, der kun bliver bedre</h1>
+<p class="lede">Du ser det, lederne ser, forudsiger, hvad der virkelig sker, og ser derefter forskellen.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>En historie</h2>
+<p>Du står for planlægningen hos en stor grossist. For ti år siden begyndte dit team at bruge AI til at fastsætte genbestillinger. I starten blev hver ordre kontrolleret. AI'en klarede sig godt, så man kontrollerede færre. I dag afgiver den de fleste ordrer, uden at nogen ændrer dem.</p>
+<p>Hvert kvartal får du den samme rapport: hvor pålidelig folk tror, AI'en er, hvor mange AI-fejl der blev fundet, og hvor stor en andel af beslutningerne AI'en træffer. Her er rapporten for de seneste ti år.</p>
+</div>
+
+<div class="lab" id="dash">
+<h3 id="dash-title" data-real="Dashboardet og virkeligheden">Det viser dashboardet</h3>
+<div id="k1"></div>
+<div class="fig" id="f1"></div>
+<span class="ct" id="ct2"></span>
+<div id="k2"></div>
+<div class="fig sm" id="f2"></div>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="reveal" hidden></button></div>
+<p class="note" id="n1"></p>
+</div>
+
+<div class="q" data-reveal="riReveal">
+<p class="qq">Forudsig, før du afslører: hvad skete der i løbet af de ti år med den faktiske pålidelighed i AI'ens beslutninger?</p>
+<div class="opts">
+<button data-fb="Det er, hvad dashboardet antyder, men dashboardet tæller kun de fejl, nogen har fundet.">Den steg i takt med tilliden.</button>
+<button data-fb="Antallet af fundne fejl lå ganske vist fladt, men det måler, hvad der bliver fundet, ikke fejlene.">Den var nogenlunde uændret.</button>
+<button data-ok data-fb="Den faktiske pålidelighed toppede det første år og faldt de næste ni, mens tilliden blev ved med at stige.">Den faldt støt.</button>
+<button data-fb="Det er det ærlige svar, og det er netop problemet: intet på dette dashboard kan fortælle dig det. Se nu, hvad modellen siger.">Det kan man ikke se på dette dashboard.</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="prose">
+<h2>Hvad der skete</h2>
+<p>De første to år voksede tilliden af gode grunde: AI'en var virkelig mere pålidelig, end folk forventede. Derefter faldt den faktiske pålidelighed, mens tilliden forblev høj. I år ti havde AI'en kun omkring en tredjedel af den pålidelighed, folk troede, målt på samme skala.</p>
+<p>Så kom en forstyrrelse: en havn lukkede, efterspørgslen eksploderede, en leverandør gik ned. Den afslørede de skjulte fejl på én gang. Tilliden styrtdykkede, folk tog beslutningerne tilbage og opdagede, at deres egne færdigheder var svundet. Nogle år senere begyndte cyklussen forfra.</p>
+
+<div class="box key">
+<p class="tag">Hovedidéen</p>
+<p><b>Fundne fejl = skjulte fejl × den andel af dem, der bliver fundet.</b> Hvis den fundne andel falder lige så hurtigt, som de skjulte fejl vokser, ligger antallet af fundne fejl fladt. Dashboardet ser roligt ud, mens problemet vokser.</p>
+</div>
+
+<h2>Hvorfor der bliver fundet færre fejl</h2>
+<p>Fire kræfter mindsker den andel af fejlene, som nogen opdager, og alle fire vokser med afhængigheden af AI:</p>
+<ol>
+<li><b>Selvtilfredshed.</b> Når folk stoler på et system, kontrollerer de det mindre.</li>
+<li><b>Færdighedstab.</b> De, der ikke længere træffer beslutningerne, mister dømmekraften til at se en dårlig beslutning.</li>
+<li><b>Ensretning.</b> Jo flere virksomheder der bruger lignende modeller, jo færre i branchen ser problemet anderledes, så færre fejl stikker ud.</li>
+<li><b>Uigennemsigtighed.</b> Jo mere AI'en beslutter, jo sværere er dens ræsonnement at efterprøve.</li>
+</ol>
+<p>Ingen af dem er nogens fejl. Hver af dem er en fornuftig reaktion på et system, der ser ud til at virke. Illusionen kommer af strukturen, ikke af skødesløshed. Du ser strukturen i <a href="m2-stocks-flows.html">modul 2</a> og dens feedbacksløjfer i <a href="m3-loops.html">modul 3</a>.</p>
+
+<div class="box lv-m">
+<p class="tag">For ledere: advarselstegn</p>
+<ul>
+<li>Antallet af fundne AI-fejl ligger fladt eller falder, mens andelen af beslutninger truffet af AI bliver ved med at stige.</li>
+<li>Medarbejderne tilsidesætter AI'en sjældnere år for år, og færre af dem kan forklare, hvorfor den besluttede, som den gjorde.</li>
+<li>De fleste af dine konkurrenter, eller dine leverandørers systemer, kører på de samme få modeller eller leverandører.</li>
+<li>Fejl bliver kun gennemgået, når nogen klager, aldrig på en tilfældig stikprøve.</li>
+<li>Efter en modelopdatering er autonomien den samme som før.</li>
+</ul>
+<p><b>Et spørgsmål til dit team:</b> "Hvor mange fejl laver AI'en, som ingen har fundet endnu, og hvordan ved vi det?" Hvis svaret er et gæt, ser du på dashboardet, ikke på systemet.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For fagfolk: referenceforløbet</p>
+<p>To mål ligger på samme skala fra 0 til 1. Den faktiske AI-pålidelighed falder, når de skjulte (latente) fejl <i>L</i> vokser. Den synlige pålidelighed, som folk kan observere, falder, når fejl bliver opdaget (<i>D</i>) eller afsløret af en forstyrrelse (<i>F</i>):</p>
+<div class="eq">faktisk pålidelighed AR = 1 / (1 + L / Lref)           Lref = 10
+synlig pålidelighed  VR = 1 / (1 + (D + F) / Dvis)     Dvis = 25
+opdagede fejl        D  = opdagelsesandel × L</div>
+<p>Den opfattede pålidelighed bevæger sig mod <i>VR</i>, ikke mod <i>AR</i> (antagelse A3 i <a href="m6-assumptions.html">modul 6</a>). I basiskørslen ligger <i>D</i> mellem 1,9 og 3,3 fejl om året fra år 1 til år 10, mens <i>L</i> vokser omkring femten gange, fra 1,7 til 26,5. Den opfattede pålidelighed starter under den faktiske (0,50 mod 0,77), og de to linjer krydser hinanden i år 2,1. Referenceforløbet er en voksende kløft, der ender med et chok, efterfulgt af delvis genopretning og en gentagelse.</p>
+</div>
+
+<h2>Hvor har vi set det før?</h2>
+<p>Modellen er abstrakt, men mønstret er veldokumenteret:</p>
+<ul>
+<li><b>Automationsselvtilfredshed.</b> Årtiers forskning viser, at folk overvåger pålidelig automation mindre nøje og overser dens sjældne fejl (Parasuraman og Manzey, 2010).</li>
+<li><b>Automationens ironier.</b> Når rutinearbejdet automatiseres, forsvinder den øvelse, operatørerne har brug for i de sjældne situationer, hvor de skal tage over (Bainbridge, 1983). Tabet af Air France 447 i 2009 bliver ofte nævnt som et eksempel på svækkede manuelle færdigheder, efter at automatikken koblede ud.</li>
+<li><b>Algoritmisk monokultur.</b> Når mange beslutningstagere bruger den samme model, bliver deres fejl korrelerede, og det samlede resultat kan blive dårligere, selv om hver model er præcis (Kleinberg og Raghavan, 2021).</li>
+</ul>
+<p class="note">Den fulde litteraturliste står i <a href="teach.html#refs">undervisningsmaterialet</a>.</p>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m1.js"></script>
+</body>
+</html>
