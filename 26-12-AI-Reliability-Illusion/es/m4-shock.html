@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 · El shock · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Módulo 4: la fragilidad se acumula en tiempos tranquilos. Mueva el shock en el tiempo y vea cómo se multiplica el daño.">
+<link rel="alternate" hreflang="en" href="../m4-shock.html"><link rel="alternate" hreflang="da" href="../da/m4-shock.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m4">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Módulo 4 de 6 · 10 minutos</p>
+<h1>Los años tranquilos acumulan el daño</h1>
+<p class="lede">La misma disrupción puede ser una molestia o una crisis. Lo que decide no es el shock en sí, sino el estado del sistema cuando llega.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Dos cosas empeoran un shock</h2>
+<p>En el modelo, una disrupción es cualquier suceso repentino para el que la IA no fue entrenada: una pandemia, el cierre de un puerto, un ciberataque, un cambio brusco de la demanda. Su gravedad se multiplica por dos factores que crecen en silencio:</p>
+<ul>
+<li><b>Correlación.</b> Si la mayoría de las empresas dependen de modelos parecidos, cometen el mismo error a la vez. No queda nadie que absorba el shock o lo vea de otra manera.</li>
+<li><b>Errores ocultos.</b> Los errores que nadie encontró antes salen todos a la luz bajo presión, en el peor momento.</li>
+</ul>
+<p>El gráfico muestra una simulación <b>sin ningún shock</b>. La línea gruesa indica cuánto se amplificaría un shock si llegara ese año. Sube durante todos los años tranquilos.</p>
+</div>
+
+<div class="lab">
+<h3 id="h-win">La ventana de vulnerabilidad</h3>
+<div id="kW" data-cf="Factor de correlación" data-ef="Factor de errores ocultos"></div>
+<div class="fig" id="fW"></div>
+<p class="note" id="nW">Amplificación = factor de correlación × factor de errores ocultos. Un valor de 1 significa que el shock no hace más daño del que haría a un sistema limpio y diverso.</p>
+</div>
+
+<div class="q">
+<p class="qq">Prediga: el mismo shock llega en el año 2 o en el año 10. ¿Cuánto peor es la disrupción del año 10?</p>
+<div class="opts">
+<button data-fb="Mucho más. Ocho años de dependencia creciente multiplican el daño varias veces.">Un 20 % peor</button>
+<button data-fb="Más. Los dos multiplicadores crecen a la vez, así que su producto crece rápido.">El doble de grave</button>
+<button data-ok data-fb="La amplificación es de unas 1,6 veces en el año 2 y de unas 10,5 en el año 10, así que la disrupción del año 10 es entre seis y siete veces peor.">Entre seis y siete veces más grave</button>
+<button data-fb="No tanto en el año 10, aunque sí llega a unas 20 veces en el año 18 si antes no hay ningún shock.">Unas veinte veces más grave</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="prose">
+<h2>Experimento: elija cuándo llega el shock</h2>
+<p>Mueva el primer shock y active o desactive el segundo. Observe la peor amplificación y cuánto cae el juicio humano.</p>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="ctl">
+<label class="switch"><input type="checkbox" id="second" checked><span><b id="secondLbl">Segundo shock en el año 22</b></span></label>
+</div>
+<div>
+<div id="tS"></div>
+<span class="ct" id="ctS1"></span><div id="kS1"></div><div class="fig sm" id="fS1"></div>
+<span class="ct" id="ctS2"></span><div id="kS2"></div><div class="fig sm" id="fS2"></div>
+<p class="note" id="nS"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Después del shock</h2>
+<p>Observe qué ocurre en el año siguiente a un shock en la simulación base:</p>
+<ul>
+<li><b>La confianza se desploma</b> de unos 0,88 a unos 0,12, muy por debajo de la fiabilidad real. Durante un tiempo la gente infravalora la IA.</li>
+<li><b>Los errores ocultos salen a la luz</b> y se corrigen, así que la fiabilidad real mejora algo.</li>
+<li><b>El juicio humano solo se recupera en parte</b>, de 0,19 a unos 0,48, más o menos la mitad de su nivel inicial. Unos meses de crisis no reconstruyen una década de práctica.</li>
+<li><b>El ciclo vuelve a empezar.</b> En unos cinco años la dependencia vuelve a 0,75, y el segundo shock llega en un momento aún peor que el primero.</li>
+</ul>
+<p>El sistema no aprende por sí solo. Una crisis reinicia las creencias, pero no la estructura que las produjo.</p>
+
+<div class="box lv-m">
+<p class="tag">Para directivos: la exposición es un stock</p>
+<ul>
+<li><b>La calma no prueba la seguridad.</b> Su exposición crece durante los años tranquilos. Someta los procesos basados en IA a pruebas de estrés con escenarios que nunca han visto, sobre todo tras años sin incidentes.</li>
+<li><b>Mantenga una reserva de juicio.</b> Decida de antemano quién asume qué decisiones cuando la IA se equivoque, y asegúrese de que esas personas sigan practicando.</li>
+<li><b>La correlación es compartida.</b> Si sus proveedores, socios logísticos y competidores usan los mismos modelos, un shock les golpea a todos a la vez. Pregunte por ello en las revisiones de riesgo de proveedores.</li>
+<li><b>Prepárese para la sobrecorrección.</b> Tras un shock, la confianza puede caer demasiado y abandonarse una automatización que era buena. Planifique restablecer la autonomía paso a paso, según la evidencia de la auditoría.</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">Para especialistas: las ecuaciones del shock</p>
+<div class="eq">shock(t)         = tamaño durante [t1, t1 + w) y [t2, t2 + w), si no 0
+amplificación    = (1 + aC · H · R) · (1 + aL · L / Lref)     aC = 3, aL = 1
+disrupción X     = shock · amplificación
+revelados F      = kF · L durante un shock                      kF = 1 /año
+pérdida confianza = PR · eX · X                                 eX = 1,5
+destreza en crisis = (1 − J) · kX · X                           kX = 0,12</div>
+<p>Los dos factores se multiplican, así que la amplificación crece más rápido que cualquiera de ellos. Por eso la respuesta a un shock depende mucho de cuándo ocurre. El pulso es un rectángulo de seis meses, así que con integración de Euler y dt = 1/52 dura 26 pasos. Los errores revelados (supuesto A16) son nuevos en la versión 2: vacían el stock de errores ocultos durante un shock y cuentan como errores visibles, así que la confianza también cae a través de la fiabilidad visible, no solo a través del término de disrupción.</p>
+<p>El shock exógeno es la parte más débil de la frontera del modelo. En la realidad, una correlación alta también puede hacer los shocks más probables, por ejemplo cuando muchos sistemas reaccionan a la misma señal a la vez. Vea Haldane y May (2011) sobre homogeneidad y riesgo sistémico en la banca, y Bommasani et al. (2022) sobre homogeneización de resultados en aprendizaje automático.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m4.js"></script>
+</body>
+</html>

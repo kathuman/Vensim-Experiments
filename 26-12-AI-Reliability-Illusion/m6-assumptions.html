@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 · Assumptions and limits · The AI reliability illusion</title>
+<meta name="description" content="Module 6: every assumption of the model stated in plain words, with sensitivity analysis showing which ones matter.">
+<link rel="alternate" hreflang="es" href="es/m6-assumptions.html"><link rel="alternate" hreflang="da" href="da/m6-assumptions.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m6">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Module 6 of 6 · 20 minutes</p>
+<h1>What the model assumes, and how much it matters</h1>
+<p class="lede">Every model is a set of assumptions. Here they all are, in plain words, with a test of which ones change the conclusions.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>How to read this page</h2>
+<p>Each assumption below says what the model takes as given, why that is plausible, and what would change if it were wrong. Open any of them for details. At the practitioner level you will also see the equation and the parameter values.</p>
+<p>The model is <b>plausible, not calibrated</b>. Its numbers were chosen to be reasonable, not estimated from data. Trust the shapes and the comparisons between policies more than any single number.</p>
+</div>
+
+<h2>Boundary and structure</h2>
+<details><summary>A1 · One representative industry, over 32 years</summary>
+<p>The model treats an industry as one aggregate decision maker. All decisions are alike, and "reliance" is the share made by AI. Firms are not modelled separately, so competition, imitation and differences between firms are left out, except through homogeneity.</p>
+<p><b>If wrong:</b> leaders and laggards could behave differently, and a few cautious firms could provide diversity that the aggregate model misses.</p>
+<p class="lv-p"><b>Time unit:</b> years. <b>Horizon:</b> 32 years. Five stocks plus two policy stocks.</p>
+</details>
+<details><summary>A2 · People delegate according to what they believe, not to what is true</summary>
+<p>Decisions move to the AI faster when perceived reliability is high, and back to people when it is low. Nobody in the model can see actual reliability directly.</p>
+<p><b>Why plausible:</b> adoption decisions are based on observed performance and reputation, not on unknown error rates.</p>
+<p><b>If wrong:</b> if organisations measured actual reliability routinely, the illusion would shrink. That is exactly what the audit and governor policies do.</p>
+<div class="eq lv-p">delegation  = (1 − R) · kR · PR          kR  = 0.5 /yr
+reclamation = R · kRr · (1 − PR)          kRr = 0.6 /yr</div>
+</details>
+
+<h2>Trust</h2>
+<details><summary>A3 · Trust moves towards what people can see, faster with more use</summary>
+<p>Perceived reliability adjusts towards <i>visible reliability</i>, which falls as more errors are found or revealed. The more people use the AI, the faster their beliefs adjust, because they see more outcomes.</p>
+<p><b>Why plausible:</b> people judge a system by the failures they notice. This is the heart of the illusion: if detection falls, visible reliability stays high while actual reliability falls.</p>
+<p><b>If wrong:</b> if trust also responded to other evidence, such as industry reports or near misses, the gap would be smaller. Try lowering the trust learning speed in the lab.</p>
+<div class="eq lv-p">d(PR)/dt = kT · (a0 + R) · (VR − PR) − PR · eX · X
+VR = 1 / (1 + (D + F) / Dvis)             kT = 1, a0 = 0.3, Dvis = 25 errors/yr</div>
+<p class="lv-p"><b>Changed in version 2.</b> In version 1, trust grew with use at a constant rate (a fixed "perceived performance" of 1.2), whatever the AI actually did. Now trust has to be earned through visible performance, which makes the mechanism explicit and testable.</p>
+</details>
+<details><summary>A4 · At the start, people under-trust the AI</summary>
+<p>The run starts with perceived reliability at 0.5 and actual reliability at 0.77: a new technology meets scepticism. Trust then rises for good reasons for about two years before the illusion sets in.</p>
+<p><b>If wrong:</b> starting with over-trust, for example because of vendor marketing, would bring the illusion forward. Starting values do not change the long-run pattern.</p>
+</details>
+<details><summary>A5 · Disruptions destroy trust directly</summary>
+<p>A disruption cuts trust in proportion to its severity, on top of the errors it reveals.</p>
+<p><b>Why plausible:</b> crises are salient. People react to the damage, not only to error counts.</p>
+<p class="lv-p">Trust loss = PR · eX · X, with eX = 1.5.</p>
+</details>
+
+<h2>Errors and detection</h2>
+<details><summary>A6 · Actual reliability depends only on hidden AI errors</summary>
+<p>Actual AI reliability falls smoothly as hidden errors grow, and halves when they reach the reference level. The quality of the decisions people still make by hand is not included.</p>
+<p><b>If wrong:</b> an overall measure that included human decisions would fall less when reliance is low and more when human judgment has decayed.</p>
+<div class="eq lv-p">AR = 1 / (1 + L / Lref)                   Lref = 10 error units</div>
+</details>
+<details><summary>A7 · New errors come from model updates and a changing world, in proportion to reliance</summary>
+<p>Each model update and every change in the environment can introduce errors, but only in decisions the AI actually makes. With no reliance, no AI errors are created.</p>
+<div class="eq lv-p">generation = R · (U · eU + env) + kC · R · L      eU = 1.5, env = 4 /yr</div>
+</details>
+<details><summary>A8 · Fixing errors triggers more updates</summary>
+<p>Each detected error increases the update rate, and updates can introduce new errors. This "fix churn" loop is weak with the default values.</p>
+<div class="eq lv-p">U = U0 · (1 + kU · D / Dref)                U0 = 2 /yr, kU = 1, Dref = 10 /yr</div>
+</details>
+<details><summary>A9 · The share of errors found depends on scrutiny, diversity and opacity</summary>
+<p>Errors are found through human checking and through diverse judgment across the industry. Opacity reduces both. Scrutiny and diversity add together; opacity multiplies.</p>
+<p><b>If wrong:</b> automated monitoring that does not depend on people would weaken the illusion. In the model, that is what the audit does.</p>
+<div class="eq lv-p">DF = d0 · (wS · S + wV · (1 − H)) · (1 − O)     d0 = 3 /yr, wS = 0.6, wV = 0.4
+D  = (DF + audit) · L</div>
+</details>
+<details><summary>A10 · Complacency: checking falls as trust rises, and requires judgment</summary>
+<p>Scrutiny is the product of people's judgment and their willingness to check. Willingness falls as trust rises.</p>
+<p><b>Evidence:</b> research on automation complacency and automation bias (Parasuraman and Manzey, 2010; Goddard et al., 2012).</p>
+<div class="eq lv-p">S = J · (1 − cS · PR)                       cS = 0.8</div>
+</details>
+<details><summary>A11 · The AI becomes harder to inspect as it takes on more decisions</summary>
+<p>Opacity rises in a straight line with reliance: the more the AI decides, the fewer people understand its reasoning in context.</p>
+<div class="eq lv-p">O = O0 + kO · R                            O0 = 0.2, kO = 0.6</div>
+</details>
+<details><summary>A12 · The industry converges on similar models as reliance grows</summary>
+<p>Homogeneity moves towards the level of reliance over several years, as firms adopt similar vendors, data and methods. Diversity of judgment is the complement of homogeneity.</p>
+<p><b>Evidence:</b> algorithmic monoculture (Kleinberg and Raghavan, 2021) and outcome homogenisation (Bommasani et al., 2022).</p>
+<div class="eq lv-p">d(H)/dt = (min(R, Hcap) − H) / tH           tH = 4 yr, Hcap = 1 (no cap)</div>
+</details>
+<details><summary>A13 · Judgment grows with practice and crises, and decays with disuse</summary>
+<p>People build judgment by making decisions and by handling disruptions. They lose it when the AI makes the decisions.</p>
+<p><b>Evidence:</b> skill decay after automation (Bainbridge, 1983; Casner et al., 2014 on pilots' manual skills).</p>
+<div class="eq lv-p">d(J)/dt = (1 − J) · (kJ · max(1 − R, floor) + kX · X) − J · dJ · R
+kJ = 0.25 /yr, kX = 0.12, dJ = 0.35 /yr</div>
+</details>
+<h2>Shocks</h2>
+<details><summary>A14 · Shocks come from outside, at fixed times</summary>
+<p>Two shocks of equal size arrive in years 10 and 22 and last six months each. Their timing does not depend on the system.</p>
+<p><b>If wrong:</b> highly correlated systems may also make shocks more likely. That would make the illusion more dangerous than shown.</p>
+</details>
+<details><summary>A15 · Correlation and hidden errors multiply the damage</summary>
+<p>A shock does more damage when decisions are correlated across firms and when many errors are hidden. The two effects multiply.</p>
+<div class="eq lv-p">X = shock · (1 + aC · H · R) · (1 + aL · L / Lref)    aC = 3, aL = 1</div>
+</details>
+<details><summary>A16 · Shocks bring hidden errors to light</summary>
+<p>During a shock, hidden errors surface quickly, are fixed and count as visible failures. This replaces the version 1 limitation that hidden errors never surfaced as failures.</p>
+<div class="eq lv-p">F = kF · L during a shock                      kF = 1 /yr</div>
+</details>
+
+<h2>Other simplifications</h2>
+<details><summary>A17 · Errors that are found are fixed at once</summary>
+<p>A detected error leaves the stock immediately. In reality fixes take time, so hidden errors would be somewhat higher than shown.</p>
+</details>
+<details><summary>A18 · No self-contamination by default</summary>
+<p>An AI that retrains on outcomes its own decisions shaped can lock in its errors. This loop is included but switched off (kC = 0). Turn it on in the lab to see a faster decline.</p>
+<div class="eq lv-p">extra generation = kC · R · L               kC = 0 (try 0.1 to 0.2)</div>
+</details>
+
+<h2>Policies</h2>
+<details><summary>A19 · The audit is independent; the governor acts on the audit's estimate</summary>
+<p>The audit finds errors whatever people's trust, skill or the AI's opacity. The governor sets a ceiling on autonomy from a delayed estimate of hidden errors, lowers it after each model update and hands excess decisions back to people within months.</p>
+<p class="lv-p">Equations are in <a href="m5-policies.html">module 5</a>.</p>
+</details>
+<details><summary>A20 · Costs and benefits are not modelled</summary>
+<p>The model does not count the money saved by automation, the cost of audits or the financial loss from disruptions. Average reliance is used as a rough measure of what a policy gives up.</p>
+<p><b>Consequence:</b> an intensive audit looks almost free. Any real decision needs these costs added.</p>
+</details>
+
+<h2>Numbers and method</h2>
+<details><summary>A21 · Values are plausible, not estimated</summary>
+<p>Every parameter was chosen to be reasonable and to reproduce the expected pattern. None was estimated from data. The sensitivity analysis below shows which ones matter most.</p>
+</details>
+<details><summary>A22 · Euler integration with a weekly step</summary>
+<p class="lv-p">dt = 1/52 year. The results are stable with smaller steps; check with <code>python model.py</code> and the Vensim model, which use the same equations.</p>
+<p>The model is solved in weekly steps. The browser, Python and Vensim versions use the same equations.</p>
+</details>
+
+<h2>Which assumptions matter? Sensitivity analysis</h2>
+<div class="prose">
+<p>The chart changes each parameter by 25% up and down, one at a time, and shows how much the result moves. Long bars are the assumptions that matter most and most need data.</p>
+</div>
+<div class="lab">
+<div class="chips" id="metric"><button data-m="gap">Largest gap</button><button data-m="peak">Worst shock amplification</button><button data-m="lowJ">Lowest human judgment</button></div>
+<div id="kTor" class="key"><span><i style="background:var(--c1)"></i>−25%</span><span><i style="background:var(--c2)"></i>+25%</span></div>
+<div class="fig" id="tor" style="height:440px"></div>
+</div>
+
+<div class="prose">
+<p>Next, every parameter changes at the same time, at random, within ±25%, over 300 runs. The bands show where the middle 50% and 90% of runs fall.</p>
+</div>
+<div class="lab">
+<div class="key"><span><i style="background:var(--c1)"></i><span id="mcPR"></span></span><span><i style="background:var(--c2)"></i><span id="mcAR"></span></span></div>
+<div class="fig" id="mc"></div>
+<p id="mcText" data-t="In {n}% of runs the largest gap between perceived and actual reliability is above 0.3. The median largest gap is {m}."></p>
+</div>
+
+<div class="prose">
+<div class="box key">
+<p class="tag">What the analysis says</p>
+<p>The illusion is robust. When every parameter varies at random by up to 25%, belief and reality still diverge strongly in every run. The size of the gap depends most on four things: how quickly the AI becomes opaque as reliance grows, how many visible errors it takes to shake trust, how fast decisions are delegated, and how powerful detection is to begin with. Those are the first assumptions to check with data.</p>
+</div>
+
+<h2>What changed from version 1</h2>
+<ul>
+<li><b>Trust from visible performance (A3).</b> It replaces a constant growth term.</li>
+<li><b>Shocks reveal hidden errors (A16).</b> This closes a known limitation.</li>
+<li><b>Self-contamination is available as an option (A18).</b> This closes the second known limitation.</li>
+<li><b>Shock timing and size are adjustable (A14).</b></li>
+<li><b>Two new policy levers:</b> a manual practice floor and a diversity cap.</li>
+<li><b>Disruption is reported as amplification</b> relative to a clean, diverse system, so the number has a meaning.</li>
+</ul>
+<p>The main results keep the same shape as in version 1. The largest gap is 0.66 against 0.64; with the governor it is 0.15 against 0.12.</p>
+
+<div class="box lv-m">
+<p class="tag">For managers: questions to ask before trusting any model like this</p>
+<ul>
+<li>Which three assumptions does the conclusion depend on most? (Here: how quickly the AI becomes opaque, and how many visible errors it takes to shake trust.)</li>
+<li>What data could we collect to check them? (Override logs, audit samples, skill exercises, vendor concentration.)</li>
+<li>Would the policy recommendation change if those assumptions were wrong? (Here, for most plausible values, no.)</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For practitioners: a calibration plan</p>
+<ol>
+<li><b>Reliance:</b> the share of AI decisions accepted without change, from decision logs.</li>
+<li><b>Hidden errors:</b> blind re-decisions of a random sample, to estimate the error rate and hence <i>L</i>.</li>
+<li><b>Detection fraction:</b> the ratio of errors found in normal operation to errors found by the audit.</li>
+<li><b>Perceived reliability:</b> short surveys of users, plus override rates as a behavioural measure.</li>
+<li><b>Judgment:</b> scored exercises without AI support.</li>
+<li><b>Homogeneity:</b> vendor and model concentration across the network, and the correlation of decisions between firms.</li>
+</ol>
+<p>Fit with partial model calibration (one sector at a time), then test against history, extreme conditions and dimensional consistency (Sterman, 2000, chapter 21). Run sensitivity analyses on the policy conclusions, not only on the behaviour.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/m6.js"></script>
+</body>
+</html>

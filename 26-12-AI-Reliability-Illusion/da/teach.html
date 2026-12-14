@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undervisningsmateriale · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Undervisningsmateriale til kurset om AI-pålidelighedsillusionen: lektionsplaner, diskussionsspørgsmål, quiz, øvelser, ordliste og litteratur.">
+<link rel="alternate" hreflang="en" href="../teach.html"><link rel="alternate" hreflang="es" href="../es/teach.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="teach">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Undervisningsmateriale</p>
+<h1>Til undervisere og facilitatorer</h1>
+<p class="lede">Alt, hvad du skal bruge for at køre kurset i et klasselokale, en workshop eller et bestyrelsesmøde: planer, spørgsmål, en quiz, øvelser og kilder.</p>
+</div></header>
+
+<main class="band"><div class="wrap"><div class="prose">
+<h2>Læringsmål</h2>
+<p>Efter kurset kan deltagerne:</p>
+<ol>
+<li>Forklare forskellen mellem fundne fejl og eksisterende fejl ved hjælp af idéen om lagre og strømme.</li>
+<li>Beskrive mindst tre feedbacksløjfer, der får tilliden til AI til at forstærke sig selv.</li>
+<li>Forklare, hvorfor skaden fra et chok afhænger af, hvornår det kommer.</li>
+<li>Sammenligne politikker ud fra, hvad de ændrer i strukturen, ikke kun ud fra deres resultater.</li>
+<li>Nævne modellens vigtigste antagelser og sige, hvordan de kan efterprøves.</li>
+</ol>
+
+<h2>Lektionsplaner</h2>
+<details open><summary>Bredt publikum · 45 minutter</summary>
+<ol>
+<li><b>5 min</b>: Spørg: "Hvordan ville du vide, om din AI blev dårligere?" Saml svarene.</li>
+<li><b>10 min</b>: Modul 1. Alle svarer på forudsigelsen, før resultatet afsløres. Diskutér, hvorfor de fleste vælger "den steg" eller "den var uændret".</li>
+<li><b>10 min</b>: Modul 2. Afspil modellen sammen. Stop ved år 5, og spørg, hvad dashboardet viser, og hvad virkeligheden er.</li>
+<li><b>10 min</b>: Modul 4. Små grupper flytter chokket og rapporterer den værste forstærkning, de finder.</li>
+<li><b>10 min</b>: Diskussion: hvor har I set noget, der så fint ud, indtil det pludselig ikke gjorde?</li>
+</ol>
+</details>
+<details><summary>Ledere og direktører · 90 minutter</summary>
+<ol>
+<li><b>10 min</b>: Modul 1 med lederniveauet slået til. Bed deltagerne om at holde advarselstegnene op mod et AI-system, de kender.</li>
+<li><b>15 min</b>: Modul 3. Hver gruppe tager én forstærkende sløjfe og foreslår et greb mod den.</li>
+<li><b>25 min</b>: Modul 5. Hver gruppe designer en politikpakke i politiklaboratoriet og forsvarer den med afvejningsgrafen.</li>
+<li><b>15 min</b>: Modul 6. Vælg de tre antagelser, I helst vil have data om, og sig, hvem i organisationen der har de data.</li>
+<li><b>25 min</b>: Handlingsplan: én måling og én beslutningsregel, der skal indføres inden for 90 dage.</li>
+</ol>
+</details>
+<details><summary>Studerende og fagfolk · to sessioner af 90 minutter</summary>
+<ol>
+<li><b>Session 1</b>: Modul 1 til 3 på fagpersonniveau. Udled sløjfernes polaritet i hånden. Kør sløjfe-knockout-eksperimentet, og forklar hvert resultat.</li>
+<li><b>Mellem sessionerne</b>: Øvelse 1 og 2 nedenfor, i Python eller Vensim.</li>
+<li><b>Session 2</b>: Modul 4 til 6. Præsentér resultaterne af øvelserne. Diskutér antagelse A3 (tillid ud fra synlig præstation), og foreslå en alternativ formulering.</li>
+</ol>
+</details>
+
+<h2>Diskussionsspørgsmål</h2>
+<ol>
+<li>Hvilke AI-systemer i dit arbejde har man fulgt antallet af fejl for, og hvilke har man målt fejlraten for?</li>
+<li>Hvis alle i en branche bruger den samme model, hvis opgave er det så at bevare mangfoldigheden?</li>
+<li>Efter et chok falder tilliden under den faktiske pålidelighed. Er det et problem? Hvad koster det?</li>
+<li>Er det nogensinde rigtigt at automatisere mindre, end man kunne? Hvordan ville du forklare det for en bestyrelse?</li>
+<li>Hvilken antagelse i modul 6 finder du mindst overbevisende, og hvad ville ændre sig, hvis den var forkert?</li>
+</ol>
+
+<h2>Quiz</h2>
+<p id="score" class="note" aria-live="polite"></p>
+<div class="q"><p class="qq">1. Antallet af fundne AI-fejl pr. år har ligget fladt i fem år. Hvad kan du konkludere?</p><div class="opts">
+<button data-fb="Fundne fejl = fejl × fundet andel. Et fladt tal passer både med et stabilt system og et voksende problem.">At AI'ens pålidelighed er stabil.</button>
+<button data-ok data-fb="Tallet måler opdagelse lige så meget som fejl. Du har brug for et uafhængigt estimat.">Ingenting, uden at vide hvordan andelen af fundne fejl har ændret sig.</button>
+<button data-fb="Muligt, men det kan ikke konkluderes ud fra et fladt tal.">At AI'en bliver dårligere.</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">2. Set som lagre og strømme er skjulte fejl…</p><div class="opts">
+<button data-ok data-fb="De hober sig op: nye fejl strømmer ind, opdagede og afslørede fejl strømmer ud.">et lager</button>
+<button data-fb="Opdagede fejl pr. år er en strøm. Skjulte fejl hober sig op.">en strøm</button>
+<button data-fb="Skjulte fejl ændrer sig over tid i modellen.">en konstant</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">3. Selvtilfredshed er en forstærkende sløjfe, fordi…</p><div class="opts">
+<button data-fb="Ikke i modellen: tillid øger afhængigheden, og uigennemsigtighed følger af afhængigheden, i en anden sløjfe.">tillid gør AI'en mere uigennemsigtig</button>
+<button data-ok data-fb="Tillid → mindre kontrol → færre fundne fejl → AI'en ser bedre ud → mere tillid.">tillid mindsker kontrollen, hvilket skjuler fejl, hvilket øger tilliden</button>
+<button data-fb="Forstyrrelser mindsker tilliden: det er en balancerende effekt.">forstyrrelser øger tilliden</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">4. Hvilken sløjfe øger mest, hvor kraftigt et chok forstærkes?</p><div class="opts">
+<button data-fb="Den betyder noget, men den har ikke den største effekt på chok.">Rettelsesspiral</button>
+<button data-fb="Den betyder noget, men den har ikke den største effekt på chok.">Selvtilfredshed</button>
+<button data-ok data-fb="Korrelerede beslutninger betyder, at alle svigter samtidig.">Ensretning</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">5. Hvorfor gør det samme chok mere skade i år 10 end i år 2?</p><div class="opts">
+<button data-ok data-fb="Begge faktorer vokser gennem de rolige år og ganges med hinanden.">Korrelation og skjulte fejl har hobet sig op</button>
+<button data-fb="Chokkene er lige store i dette eksperiment.">Chokket er større</button>
+<button data-fb="Dømmekraft betyder noget for genopretningen, men forstærkningen kommer fra korrelation og skjulte fejl.">Folk har mere dømmekraft</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">6. En tilfældig audit alene…</p><div class="opts">
+<button data-fb="Den retter fejl, men autonomien følger stadig tilliden.">stopper afhængighedscyklussen</button>
+<button data-ok data-fb="Den er en sensor uden aktuator: fejlene falder, men afhængighed og færdighedstab fortsætter.">mindsker de skjulte fejl, men ændrer ikke afhængighed og færdighedstab</button>
+<button data-fb="I denne model koster auditten intet og mindsker ikke afhængigheden.">mindsker automationen</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">7. Hvad gør governoren anderledes end auditten?</p><div class="opts">
+<button data-fb="Den bruger den samme audit.">Den finder flere fejl</button>
+<button data-ok data-fb="Den lukker en balancerende sløjfe: målte fejl begrænser autonomien.">Den knytter målingen til autonomien</button>
+<button data-fb="I denne model koster den autonomi, ikke penge.">Den er billigere</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">8. Hvorfor ser en intensiv audit så god ud i denne model?</p><div class="opts">
+<button data-ok data-fb="Antagelse A20: omkostninger indgår ikke. Virkelige audits koster tid og penge.">Fordi audits ikke koster noget i modellen</button>
+<button data-fb="Det gør den ikke: med auditten alene styrtdykker dømmekraften stadig.">Fordi den beskytter den menneskelige dømmekraft</button>
+<button data-fb="Auditten ændrer ikke, hvornår chokkene kommer.">Fordi den forhindrer chok</button></div><div class="fb"></div></div>
+
+<h2>Øvelser</h2>
+<ol>
+<li><b>Omformulér tilliden.</b> Erstat antagelse A3 med din egen formulering, for eksempel en tillid, der også reagerer på brancherapporter om hændelser. Overlever illusionen? (Python: ret <code>t_adj</code> i <code>model.py</code>.)</li>
+<li><b>Tilføj omkostninger.</b> Tilføj en gevinst pr. enhed afhængighed, en omkostning pr. enhed auditrate og en omkostning pr. enhed forstyrrelse. Find den bedste politik, og se, hvordan den ændrer sig med chokkenes hyppighed.</li>
+<li><b>Endogene chok.</b> Lad sandsynligheden for et chok stige med beslutningskorrelationen <i>H·R</i>. Kør 500 tilfældige simuleringer, og sammenlign fordelingen af tab under hver politik.</li>
+<li><b>To virksomheder.</b> Del branchen i en forsigtig og en aggressiv virksomhed. Beskytter den forsigtige virksomhed branchen ved at bevare mangfoldigheden?</li>
+<li><b>Selvforurening.</b> Slå <i>kC</i> til, og find den værdi, hvor systemet ikke længere kommer sig efter et chok.</li>
+</ol>
+
+<h2>Ordliste</h2>
+<dl>
+<dt><b>Lager</b></dt><dd>Noget, der hober sig op over tid, som skjulte fejl eller menneskelig dømmekraft.</dd>
+<dt><b>Strøm</b></dt><dd>En rate, der ændrer et lager, som fundne fejl pr. år.</dd>
+<dt><b>Forstærkende sløjfe</b></dt><dd>En kæde af årsager, der forstærker forandring. Den giver vækst eller kollaps.</dd>
+<dt><b>Balancerende sløjfe</b></dt><dd>En kæde af årsager, der modvirker forandring og trækker mod et mål.</dd>
+<dt><b>Forsinkelse</b></dt><dd>Tiden mellem en årsag og dens virkning. Forsinkelser i balancerende sløjfer giver overskridelser.</dd>
+<dt><b>Opfattet pålidelighed</b></dt><dd>Hvor pålidelig folk tror, AI'en er.</dd>
+<dt><b>Synlig pålidelighed</b></dt><dd>Hvor pålidelig AI'en ser ud ud fra de fejl, folk kan se.</dd>
+<dt><b>Faktisk pålidelighed</b></dt><dd>Hvor pålidelig AI'en virkelig er, med alle dens fejl, fundne eller ej.</dd>
+<dt><b>Ensartethed</b></dt><dd>Hvor ens AI-systemerne er på tværs af virksomheder. Høj ensartethed betyder korrelerede beslutninger.</dd>
+<dt><b>Forstærkning</b></dt><dd>Hvor mange gange værre et chok er, end det ville være for et rent og mangfoldigt system.</dd>
+<dt><b>Governor</b></dt><dd>En politik, der begrænser autonomien efter målte fejl, ikke efter tillid.</dd>
+<dt><b>Sløjfe-knockout</b></dt><dd>At teste en sløjfes betydning ved at fjerne en af dens forbindelser.</dd>
+</dl>
+
+<h2 id="refs">Litteratur</h2>
+<ul>
+<li>Bainbridge, L. (1983). Ironies of automation. <i>Automatica</i>, 19(6), 775–779.</li>
+<li>Bommasani, R., Creel, K. A., Kumar, A., Jurafsky, D. og Liang, P. (2022). Picking on the same person: Does algorithmic monoculture lead to outcome homogenization? <i>Advances in Neural Information Processing Systems</i>, 35.</li>
+<li>Casner, S. M., Geven, R. W., Recker, M. P. og Schooler, J. W. (2014). The retention of manual flying skills in the automated cockpit. <i>Human Factors</i>, 56(8), 1506–1516.</li>
+<li>Goddard, K., Roudsari, A. og Wyatt, J. C. (2012). Automation bias: a systematic review of frequency, effect mediators, and mitigators. <i>Journal of the American Medical Informatics Association</i>, 19(1), 121–127.</li>
+<li>Haldane, A. G. og May, R. M. (2011). Systemic risk in banking ecosystems. <i>Nature</i>, 469, 351–355.</li>
+<li>Kleinberg, J. og Raghavan, M. (2021). Algorithmic monoculture and social welfare. <i>Proceedings of the National Academy of Sciences</i>, 118(22), e2018340118.</li>
+<li>Leveson, N. G. (2011). <i>Engineering a Safer World: Systems Thinking Applied to Safety</i>. MIT Press.</li>
+<li>Parasuraman, R. og Manzey, D. H. (2010). Complacency and bias in human use of automation: an attentional integration. <i>Human Factors</i>, 52(3), 381–410.</li>
+<li>Rasmussen, J. (1997). Risk management in a dynamic society: a modelling problem. <i>Safety Science</i>, 27(2–3), 183–213.</li>
+<li>Schoenberg, W., Davidsen, P. og Eberlein, R. (2020). Understanding model behavior using the Loops that Matter method. <i>System Dynamics Review</i>, 36(2), 158–190.</li>
+<li>Sterman, J. D. (2000). <i>Business Dynamics: Systems Thinking and Modeling for a Complex World</i>. Irwin/McGraw-Hill.</li>
+</ul>
+
+<h2>Downloads</h2>
+<ul>
+<li><a href="../model/reliability-illusion.mdl">Vensim-model</a> (åbner i Vensim PLE og nyere)</li>
+<li><a href="../model/model.py">Python-model</a> (kun standardbiblioteket; <code>python model.py --scenario all</code>)</li>
+<li>Simuleringsdata som CSV: brug "Hent CSV" i <a href="lab.html">laboratoriet</a>.</li>
+</ul>
+
+<h2>Sådan citerer du</h2>
+<p>Sepulveda Estay, D. (2026). <i>The AI reliability illusion: an interactive system dynamics course</i>, modelversion 2. Estay Dynamics. https://kathuman.github.io/Vensim-Experiments/26-12-AI-Reliability-Illusion/</p>
+</div></div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+</body>
+</html>

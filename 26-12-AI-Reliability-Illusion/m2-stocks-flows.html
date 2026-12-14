@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 · Stocks and flows · The AI reliability illusion</title>
+<meta name="description" content="Module 2: why a report of errors found tells you little about errors that exist. Watch the stock and flow model run.">
+<link rel="alternate" hreflang="es" href="es/m2-stocks-flows.html"><link rel="alternate" hreflang="da" href="da/m2-stocks-flows.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m2">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Module 2 of 6 · 12 minutes</p>
+<h1>A bathtub of hidden errors</h1>
+<p class="lede">The dashboard reports a flow, errors found per year. The danger is a stock, errors that exist. You will watch both move.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Stocks and flows in two minutes</h2>
+<p>Think of a bathtub. The water in the tub is a <b>stock</b>: it accumulates. The tap and the drain are <b>flows</b>: they change the stock over time. The level rises whenever more water comes in than goes out, however steady the drain looks.</p>
+<p>Hidden AI errors behave the same way. New errors flow in when the model is updated or the world changes. Errors drain out when someone finds and fixes them. The dashboard measures the drain. Nobody measures the tub.</p>
+<div class="box key">
+<p class="tag">The key idea</p>
+<p>A steady outflow tells you nothing about the level. If errors arrive faster than they are found, the stock of hidden errors grows, even when the number found each year never changes.</p>
+</div>
+<h2>The model, running</h2>
+<p>The model has five stocks. Press play, or drag the slider, to watch 32 years. Box fill shows each stock's level. Pipe thickness shows how fast each flow is running. In the centre, compare what the dashboard shows with the reality.</p>
+</div>
+
+<div class="lab">
+<div id="scrub"></div>
+<div class="sfd" id="sfd"></div>
+<div class="cols" style="margin-top:6px">
+<div><span class="ct" id="ctA"></span><div id="kA"></div><div class="fig sm" id="fA"></div></div>
+<div><span class="ct" id="ctB"></span><div id="kB"></div><div class="fig sm" id="fB"></div></div>
+</div>
+<p class="note" id="nA"></p>
+</div>
+
+<div class="prose">
+<h2>Things to notice</h2>
+<ul>
+<li><b>Years 0 to 2.</b> People check carefully, so errors are found faster than they arrive. Hidden errors fall and the AI really does improve.</li>
+<li><b>Years 2 to 10.</b> The inflow of new errors rises with reliance, but the outflow barely moves, because a shrinking share of errors is found. The tub fills. The dashboard still shows about 0.9.</li>
+<li><b>The shock in year 10.</b> The disruption suddenly reveals errors, so the drain opens wide. Visible reliability drops and trust falls with it.</li>
+<li><b>After the shock.</b> Reliance and trust recover within a few years. Human judgment does not: it recovers only about halfway.</li>
+</ul>
+
+<h2>The five stocks</h2>
+<div class="tw"><table>
+<thead><tr><th>Stock</th><th>What it means</th><th>Fills with</th><th>Drains with</th></tr></thead>
+<tbody>
+<tr><td><b>AI reliance</b></td><td>Share of decisions the AI makes without a person changing them</td><td>Delegation, faster when trust is high</td><td>Reclamation, faster when trust is low</td></tr>
+<tr><td><b>Perceived AI reliability</b></td><td>How reliable people believe the AI is</td><td>Moves towards what people can see</td><td>Disruptions</td></tr>
+<tr><td><b>Human judgment capacity</b></td><td>How well people could still make these decisions themselves</td><td>Practice, and learning during crises</td><td>Decay when people stop deciding</td></tr>
+<tr><td><b>Hidden errors</b></td><td>AI mistakes that nobody has found yet</td><td>Model updates and a changing world</td><td>Detection, and errors revealed by shocks</td></tr>
+<tr><td><b>Model homogeneity</b></td><td>How similar firms' AI systems are across the industry</td><td>Converges towards the level of reliance, over several years</td><td>(the same flow, when reliance falls)</td></tr>
+</tbody></table></div>
+
+<div class="box lv-m">
+<p class="tag">For managers: measure the stocks, not only the flows</p>
+<p>Most AI reporting counts flows: errors found, incidents, overrides. Those numbers can stay calm while the stocks that matter drift. Three ways to estimate the stocks directly:</p>
+<ul>
+<li><b>Hidden errors:</b> have independent reviewers re-decide a random sample of AI decisions every quarter. The share they would change estimates the error rate, whatever the dashboard says.</li>
+<li><b>Human judgment:</b> run regular exercises where teams make decisions without the AI, and score them.</li>
+<li><b>Homogeneity:</b> know which models and vendors your suppliers, customers and competitors use.</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For practitioners: the stock equations</p>
+<div class="eq">d(AI reliance)/dt         = delegation − reclamation
+  delegation  = (1 − R) · kR · PR            kR  = 0.5 /yr
+  reclamation = R · kRr · (1 − PR)           kRr = 0.6 /yr
+d(perceived reliability)/dt = kT · (a0 + R) · (VR − PR) − PR · eX · X
+d(judgment)/dt            = (1 − J) · (kJ · max(1 − R, floor) + kX · X) − J · dJ · R
+d(hidden errors)/dt       = R · (U · eU + env) + kC · R · L − D − F
+d(homogeneity)/dt         = (min(R, Hcap) − H) / tH
+  U = U0 · (1 + kU · D / Dref)               model updates per year
+  D = detection fraction · L                 detected errors per year
+  F = kF · L during a shock, otherwise 0     errors revealed by the shock</div>
+<p>All stocks except hidden errors are dimensionless indices from 0 to 1. Hidden errors are counted in error units; <i>Lref</i> = 10 sets the scale where actual reliability is 0.5. The time unit is the year. Integration is Euler with dt = 1/52. Initial values: R = 0.1, PR = 0.5, J = 0.9, L = 3, H = 0.1. Full equations are in <a href="m6-assumptions.html">module 6</a>, <a href="model/model.py">model.py</a> and the <a href="model/reliability-illusion.mdl">Vensim model</a>.</p>
+<p><b>Exercise.</b> Identify the stock that has no real outflow (homogeneity only adjusts towards a goal) and the flow that can change sign (trust adjustment). What does each imply for how fast the system can recover?</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/m2.js"></script>
+</body>
+</html>

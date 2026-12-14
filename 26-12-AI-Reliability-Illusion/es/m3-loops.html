@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 · Bucles de realimentación · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Módulo 3: cinco bucles de refuerzo y cuatro de equilibrio. Desactívelos uno a uno y vea qué cambia.">
+<link rel="alternate" hreflang="en" href="../m3-loops.html"><link rel="alternate" hreflang="da" href="../da/m3-loops.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m3">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Módulo 3 de 6 · 15 minutos</p>
+<h1>Bucles que se alimentan del éxito</h1>
+<p class="lede">La ilusión no nace de una mala decisión. Surge de varios bucles de realimentación que, cada uno por separado, tienen sentido y que juntos desvían al sistema.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Dos tipos de bucle</h2>
+<p>Un <b>bucle de refuerzo</b> amplifica el cambio: más lleva a más. Los ahorros que generan intereses crecen más rápido cuanto mayores son. Un <b>bucle de equilibrio</b> se resiste al cambio y tira hacia un objetivo, como un termostato.</p>
+<p>En este modelo, los bucles de refuerzo empujan la dependencia hacia arriba y la detección hacia abajo. Los bucles de equilibrio deberían detectar los problemas. El problema es que los bucles de refuerzo debilitan precisamente la señal de la que dependen los de equilibrio.</p>
+<h2>El mapa de bucles</h2>
+<p>Elija un bucle para resaltarlo. Un <b>+</b> en una flecha significa que las dos variables se mueven en el mismo sentido. Un <b>−</b> significa que se mueven en sentidos opuestos. Un bucle con un número par de signos − es de refuerzo; con un número impar, de equilibrio.</p>
+</div>
+
+<div class="lab">
+<div class="chips" id="chips">
+<button data-loop="R1">R1 Complacencia</button>
+<button data-loop="R2">R2 Pérdida de destreza</button>
+<button data-loop="R3">R3 Homogeneización</button>
+<button data-loop="R4">R4 Opacidad</button>
+<button data-loop="R5">R5 Correcciones en cadena</button>
+<button data-loop="B1">B1 Corrección de errores</button>
+<button data-loop="B2">B2 Errores visibles</button>
+<button data-loop="B3">B3 Freno por disrupción</button>
+<button data-loop="B4">B4 Aprendizaje en crisis</button>
+</div>
+<div class="cld" id="cld" data-labels='{"R":"Dependencia de la IA","PR":"Fiabilidad percibida","VR":"Fiabilidad visible","S":"Escrutinio","J":"Juicio humano","O":"Opacidad","H":"Homogeneidad","DF":"Fracción detectada","D":"Errores detectados","L":"Errores ocultos","U":"Actualizaciones","X":"Disrupción"}'></div>
+<div id="loopdesc" class="box" aria-live="polite">
+<div data-loop="none"><p>Elija un bucle arriba para ver cómo funciona.</p></div>
+<div data-loop="R1" hidden><p><b>R1 Complacencia (refuerzo).</b> Más confianza significa menos escrutinio, así que se encuentra una parte menor de los errores. Menos errores visibles hacen que la IA parezca más fiable, lo que sube aún más la confianza.</p></div>
+<div data-loop="R2" hidden><p><b>R2 Pérdida de destreza (refuerzo).</b> La confianza aumenta la dependencia. Quien deja de decidir pierde criterio, así que revisa peor, se encuentran menos errores y la IA parece todavía mejor.</p></div>
+<div data-loop="R3" hidden><p><b>R3 Homogeneización (refuerzo).</b> Al crecer la dependencia, las empresas convergen en modelos parecidos. Con menos diversidad de juicio, destacan menos errores, la IA parece mejor y la dependencia vuelve a crecer.</p></div>
+<div data-loop="R4" hidden><p><b>R4 Opacidad (refuerzo).</b> Cuantas más decisiones toma la IA, más difícil es inspeccionar su razonamiento. La opacidad reduce la detección, lo que favorece la imagen de la IA e invita a depender más de ella.</p></div>
+<div data-loop="R5" hidden><p><b>R5 Correcciones en cadena (refuerzo).</b> Cada error encontrado provoca correcciones y actualizaciones del modelo, y cada actualización puede introducir nuevos errores ocultos. En este modelo el bucle es débil.</p></div>
+<div data-loop="B1" hidden><p><b>B1 Corrección de errores (equilibrio).</b> Cuantos más errores ocultos hay, más se encuentran y se corrigen, lo que vacía el stock. Es el freno principal, y R1 a R4 lo debilitan al reducir la fracción detectada.</p></div>
+<div data-loop="B2" hidden><p><b>B2 Errores visibles (equilibrio).</b> Es la salvaguarda que debería funcionar: más dependencia crea más errores, se encuentran más, la IA parece peor y la confianza y la dependencia bajan. Falla cuando la parte de errores encontrados cae más rápido de lo que crecen los errores.</p></div>
+<div data-loop="B3" hidden><p><b>B3 Freno por disrupción (equilibrio).</b> Una dependencia alta empeora un shock, por las decisiones correlacionadas y los errores ocultos, y una disrupción grave destruye la confianza. Solo actúa cuando hay un shock, así que lo hace tarde y con fuerza.</p></div>
+<div data-loop="B4" hidden><p><b>B4 Aprendizaje en crisis (equilibrio).</b> Una disrupción obliga a la gente a volver a decidir a mano. Eso reconstruye parte del juicio, así que se encuentran más errores y la siguiente disrupción es menor.</p></div>
+</div>
+</div>
+
+<div class="prose">
+<h2>Experimento: desactive bucles</h2>
+<p>Una buena manera de entender un bucle es quitarlo y ver qué cambia. Cada interruptor corta un bucle de refuerzo anulando su efecto clave. La línea tenue es el modelo completo.</p>
+</div>
+
+<div class="q">
+<p class="qq">Prediga primero: ¿qué bucle, si se elimina, reduce más la amplificación de un shock?</p>
+<div class="opts">
+<button data-fb="Eliminar la complacencia reduce la peor amplificación de unas 14 veces a unas 10. Ayuda, pero otros bucles importan más para los shocks.">R1 Complacencia</button>
+<button data-fb="Sin pérdida de destreza, el juicio se mantiene en 0,9 y la amplificación baja a unas 9 veces. Un gran efecto, pero no el mayor.">R2 Pérdida de destreza</button>
+<button data-ok data-fb="Sin homogeneización, la amplificación baja de unas 14 veces a unas 3. Los shocks hacen más daño cuando las decisiones de todos fallan a la vez.">R3 Homogeneización</button>
+<button data-fb="Eliminar la opacidad reduce la amplificación a unas 8 veces. Mucho, pero la homogeneización importa más para los shocks.">R4 Opacidad</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="sw">
+<label class="switch"><input type="checkbox" data-off="cS"><span><b>Cortar R1 Complacencia</b><small>La revisión ya no cae cuando sube la confianza</small></span></label>
+<label class="switch"><input type="checkbox" data-off="dJ"><span><b>Cortar R2 Pérdida de destreza</b><small>El juicio ya no se pierde por falta de uso</small></span></label>
+<label class="switch"><input type="checkbox" data-off="tH"><span><b>Cortar R3 Homogeneización</b><small>Los modelos de las empresas siguen tan distintos como al principio</small></span></label>
+<label class="switch"><input type="checkbox" data-off="kO"><span><b>Cortar R4 Opacidad</b><small>La IA no se vuelve más difícil de inspeccionar al crecer la dependencia</small></span></label>
+<label class="switch"><input type="checkbox" data-off="kU"><span><b>Cortar R5 Correcciones en cadena</b><small>Corregir errores ya no provoca actualizaciones adicionales</small></span></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="all">Cortar los cinco</button><button class="btn" id="none">Restaurar todos</button></div>
+</div>
+<div>
+<div id="t3"></div>
+<div id="k3"></div>
+<div class="fig" id="f3"></div>
+<p class="note" id="n3"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Qué muestra el experimento</h2>
+<ul>
+<li><b>Ningún bucle por sí solo explica la ilusión.</b> Cortar cualquiera de ellos estrecha la brecha entre creencia y realidad, pero ninguno la cierra.</li>
+<li><b>Juntos, sí.</b> Corte los cinco y la mayor brecha baja de 0,66 a 0,03: la confianza sigue a la realidad. La ilusión surge de bucles que actúan juntos.</li>
+<li><b>Cada bucle pesa en un daño distinto.</b> La pérdida de destreza es la que más afecta al juicio humano. La homogeneización es la que más afecta a los shocks.</li>
+</ul>
+
+<div class="box lv-m">
+<p class="tag">Para directivos: ¿en qué bucles puede influir?</p>
+<div class="tw"><table>
+<thead><tr><th>Bucle</th><th>Palanca</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>R1 Complacencia</td><td>Revisión que no dependa de la confianza</td><td>Revisiones aleatorias obligatorias; esfuerzo de revisión fijado por política, no por lo seguros que se sientan los equipos</td></tr>
+<tr><td>R2 Pérdida de destreza</td><td>Práctica deliberada</td><td>Rotaciones en las que los equipos deciden sin la IA; simulacros; «días manuales»</td></tr>
+<tr><td>R3 Homogeneización</td><td>Diversidad de modelos y datos</td><td>Un segundo modelo distinto como contraste; evitar depender de un único proveedor en toda la red</td></tr>
+<tr><td>R4 Opacidad</td><td>Posibilidad de inspección</td><td>Requisitos de explicación, registros de decisiones y acceso al comportamiento del modelo en los contratos</td></tr>
+<tr><td>R5 Correcciones en cadena</td><td>Disciplina en las versiones</td><td>Pruebas antes de publicar, despliegues escalonados y grupos de control</td></tr>
+</tbody></table></div>
+<p>La homogeneización escapa en parte al control de una sola empresa. Es un riesgo del sector, lo que la convierte en un asunto para asociaciones sectoriales, reguladores y grandes compradores.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">Para especialistas: polaridad y método</p>
+<p>Los enlaces y sus polaridades, tal como están en las ecuaciones:</p>
+<div class="eq">PR → R (+) vía delegación        PR → S (−) complacencia, S = J·(1 − cS·PR)
+R → J (−) pérdida de destreza     J → S (+)
+R → O (+)  O = O0 + kO·R          R → H (+)  la homogeneidad converge hacia R
+S → DF (+), H → DF (−), O → DF (−)   DF = d0·(wS·S + wV·(1 − H))·(1 − O)
+DF → D (+), L → D (+)            D → L (−) corrección
+D → VR (−)  VR = 1/(1 + (D + F)/Dvis)   VR → PR (+) búsqueda de objetivo
+D → U (+) → L (+)  correcciones   R → L (+) generación de errores
+H·R, L → X (+)   X → PR (−)     X → J (+) aprendizaje en crisis</div>
+<p>La polaridad de un bucle es el producto de las polaridades de sus enlaces: R1 = (−)(+)(+)(−)(+) = +. Cortar un bucle aquí significa poner a cero una ganancia (cS, dJ, kO o kU) o hacer la homogeneización infinitamente lenta (tH → ∞). Esta prueba de «eliminación de bucles» es sencilla pero aproximada. La mayoría de las variables están en varios bucles, así que cortar un enlace elimina todos los bucles que pasan por él. Para un análisis formal de dominancia de bucles, vea el método Loops that Matter (Schoenberg, Davidsen y Eberlein, 2020) o el análisis de elasticidad de autovalores.</p>
+<p>La <a href="../diagrams/causal-loop.html">ficha causal de la versión 1</a> (en inglés) enumera los 19 ciclos elementales de la tabla de enlaces anterior. Los nueve bucles con nombre de esta página son los mecanismos que implementan las ecuaciones de la versión 2.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m3.js"></script>
+</body>
+</html>

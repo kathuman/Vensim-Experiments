@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 · Lagre og strømme · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Modul 2: hvorfor en rapport over fundne fejl siger lidt om de fejl, der findes. Se lager-strømningsmodellen køre.">
+<link rel="alternate" hreflang="en" href="../m2-stocks-flows.html"><link rel="alternate" hreflang="es" href="../es/m2-stocks-flows.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m2">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Modul 2 af 6 · 12 minutter</p>
+<h1>Et badekar fuldt af skjulte fejl</h1>
+<p class="lede">Dashboardet rapporterer en strøm: fundne fejl pr. år. Faren er et lager: de fejl, der findes. Du kommer til at se begge bevæge sig.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Lagre og strømme på to minutter</h2>
+<p>Tænk på et badekar. Vandet i karret er et <b>lager</b>: det hober sig op. Hanen og afløbet er <b>strømme</b>: de ændrer lageret over tid. Niveauet stiger, når der løber mere vand ind end ud, uanset hvor stabilt afløbet ser ud.</p>
+<p>Skjulte AI-fejl opfører sig på samme måde. Nye fejl strømmer ind, når modellen opdateres, eller verden ændrer sig. Fejl løber ud, når nogen finder og retter dem. Dashboardet måler afløbet. Ingen måler badekarret.</p>
+<div class="box key">
+<p class="tag">Hovedidéen</p>
+<p>En stabil udstrømning siger intet om niveauet. Hvis fejlene kommer hurtigere, end de bliver fundet, vokser lageret af skjulte fejl, selv om antallet af fundne fejl pr. år aldrig ændrer sig.</p>
+</div>
+<h2>Modellen i gang</h2>
+<p>Modellen har fem lagre. Tryk på afspil, eller træk i skyderen, for at se 32 år. Fyldet i hver boks viser lagerets niveau. Rørenes tykkelse viser, hvor hurtigt hver strøm løber. I midten kan du sammenligne, hvad dashboardet viser, med virkeligheden.</p>
+</div>
+
+<div class="lab">
+<div id="scrub"></div>
+<div class="sfd" id="sfd"></div>
+<div class="cols" style="margin-top:6px">
+<div><span class="ct" id="ctA"></span><div id="kA"></div><div class="fig sm" id="fA"></div></div>
+<div><span class="ct" id="ctB"></span><div id="kB"></div><div class="fig sm" id="fB"></div></div>
+</div>
+<p class="note" id="nA"></p>
+</div>
+
+<div class="prose">
+<h2>Læg mærke til</h2>
+<ul>
+<li><b>År 0 til 2.</b> Folk kontrollerer omhyggeligt, så fejl bliver fundet hurtigere, end de opstår. De skjulte fejl falder, og AI'en bliver virkelig bedre.</li>
+<li><b>År 2 til 10.</b> Tilstrømningen af nye fejl stiger med afhængigheden, men udstrømningen rører sig næsten ikke, fordi en stadig mindre andel af fejlene bliver fundet. Karret fyldes. Dashboardet viser stadig omkring 0,9.</li>
+<li><b>Chokket i år 10.</b> Forstyrrelsen afslører pludselig fejl, så afløbet åbner sig helt. Den synlige pålidelighed falder, og tilliden med den.</li>
+<li><b>Efter chokket.</b> Afhængighed og tillid kommer sig inden for få år. Den menneskelige dømmekraft gør ikke: den kommer kun omkring halvvejs tilbage.</li>
+</ul>
+
+<h2>De fem lagre</h2>
+<div class="tw"><table>
+<thead><tr><th>Lager</th><th>Hvad det betyder</th><th>Fyldes af</th><th>Tømmes af</th></tr></thead>
+<tbody>
+<tr><td><b>Afhængighed af AI</b></td><td>Andelen af beslutninger, AI'en træffer, uden at et menneske ændrer dem</td><td>Delegering, hurtigere ved høj tillid</td><td>Tilbagetagning, hurtigere ved lav tillid</td></tr>
+<tr><td><b>Opfattet AI-pålidelighed</b></td><td>Hvor pålidelig folk tror, AI'en er</td><td>Bevæger sig mod det, folk kan se</td><td>Forstyrrelser</td></tr>
+<tr><td><b>Menneskelig dømmekraft</b></td><td>Hvor godt folk selv stadig kunne træffe disse beslutninger</td><td>Praksis og læring under kriser</td><td>Tab, når folk holder op med at beslutte</td></tr>
+<tr><td><b>Skjulte fejl</b></td><td>AI-fejl, som ingen har fundet endnu</td><td>Modelopdateringer og en verden i forandring</td><td>Opdagelse og fejl afsløret af chok</td></tr>
+<tr><td><b>Modelensartethed</b></td><td>Hvor ens virksomhedernes AI-systemer er på tværs af branchen</td><td>Nærmer sig afhængighedens niveau over flere år</td><td>(samme strøm, når afhængigheden falder)</td></tr>
+</tbody></table></div>
+
+<div class="box lv-m">
+<p class="tag">For ledere: mål lagrene, ikke kun strømmene</p>
+<p>De fleste AI-rapporter tæller strømme: fundne fejl, hændelser, tilsidesættelser. Tallene kan forblive rolige, mens de lagre, der betyder noget, driver. Tre måder at estimere lagrene direkte på:</p>
+<ul>
+<li><b>Skjulte fejl:</b> lad uafhængige bedømmere træffe en tilfældig stikprøve af AI-beslutninger igen hvert kvartal. Den andel, de ville ændre, estimerer fejlraten, uanset hvad dashboardet siger.</li>
+<li><b>Menneskelig dømmekraft:</b> hold jævnlige øvelser, hvor teams beslutter uden AI, og giv dem point.</li>
+<li><b>Ensartethed:</b> vid, hvilke modeller og leverandører dine leverandører, kunder og konkurrenter bruger.</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For fagfolk: lagerligningerne</p>
+<div class="eq">d(afhængighed)/dt           = delegering − tilbagetagning
+  delegering     = (1 − R) · kR · PR         kR  = 0,5 /år
+  tilbagetagning = R · kRr · (1 − PR)        kRr = 0,6 /år
+d(opfattet pålidelighed)/dt = kT · (a0 + R) · (VR − PR) − PR · eX · X
+d(dømmekraft)/dt            = (1 − J) · (kJ · max(1 − R, floor) + kX · X) − J · dJ · R
+d(skjulte fejl)/dt          = R · (U · eU + env) + kC · R · L − D − F
+d(ensartethed)/dt           = (min(R, Hcap) − H) / tH
+  U = U0 · (1 + kU · D / Dref)               modelopdateringer pr. år
+  D = opdagelsesandel · L                    opdagede fejl pr. år
+  F = kF · L under et chok, ellers 0         fejl afsløret af chokket</div>
+<p>Alle lagre undtagen de skjulte fejl er dimensionsløse indeks fra 0 til 1. Skjulte fejl tælles i fejlenheder; <i>Lref</i> = 10 fastlægger skalaen, hvor den faktiske pålidelighed er 0,5. Tidsenheden er år. Integrationen er Euler med dt = 1/52. Startværdier: R = 0,1, PR = 0,5, J = 0,9, L = 3, H = 0,1. De fulde ligninger står i <a href="m6-assumptions.html">modul 6</a>, i <a href="../model/model.py">model.py</a> og i <a href="../model/reliability-illusion.mdl">Vensim-modellen</a>.</p>
+<p><b>Øvelse.</b> Find det lager, der ikke har nogen egentlig udstrømning (ensartetheden justerer sig kun mod et mål), og den strøm, der kan skifte fortegn (tillidsjusteringen). Hvad betyder hver af dem for, hvor hurtigt systemet kan komme sig?</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m2.js"></script>
+</body>
+</html>

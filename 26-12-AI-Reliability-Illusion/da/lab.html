@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorium · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Den fulde simulator for AI-pålidelighedsillusionen: alle parametre, tre politikker, data til download og links, der kan deles.">
+<meta property="og:title" content="AI-pålidelighedsillusionen: laboratoriet">
+<meta property="og:image" content="../images/preview.png">
+<link rel="alternate" hreflang="en" href="../lab.html"><link rel="alternate" hreflang="es" href="../es/lab.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="lab">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Laboratorium</p>
+<h1>Den fulde simulator</h1>
+<p class="lede">Alle modellens parametre samlet ét sted. Vælg en politik, ændr en hvilken som helst antagelse, og sammenlign resultatet med basis. Hold musen over en graf for at aflæse værdierne.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="grid2">
+<div class="panel" id="ctl">
+<div id="scen"></div>
+<div id="quick"></div>
+<div id="groups"></div>
+<div class="row" style="margin-top:14px">
+<button class="btn" id="reset"></button>
+<button class="btn" id="csv"></button>
+<button class="btn" id="link"></button>
+</div>
+<p class="note" id="msg" aria-live="polite"></p>
+</div>
+<div>
+<div id="tiles"></div>
+<span class="ct" id="ct1"></span><div id="k1"></div><div class="fig" id="f1"></div>
+<span class="ct" id="ct2"></span><div id="k2"></div><div class="fig sm" id="f2"></div>
+<span class="ct" id="ct3"></span><div id="k3"></div><div class="fig sm" id="f3"></div>
+<span class="ct" id="ct4"></span><div id="k4"></div><div class="fig sm" id="f4"></div>
+<p class="note" id="note"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Forslag til eksperimenter</h2>
+<ol>
+<li><b>Bryd illusionen.</b> Sæt selvtilfredshed og voksende uigennemsigtighed til 0. Hvor meget af kløften er tilbage?</li>
+<li><b>Et tidligere chok.</b> Flyt det første chok til år 4. Har systemet det samlet set bedre eller værre?</li>
+<li><b>Selvforurening.</b> Sæt selvforurening til 0,2. Hvad sker der med genopretningen efter hvert chok?</li>
+<li><b>En træg sensor.</b> Vælg governoren, og sæt forsinkelsen i auditestimatet til 2 år. Hvor meget skyder afhængigheden over?</li>
+<li><b>Billig tillid.</b> Fordobl "synlige fejl, der halverer tilliden". Hvad gør en mere tilgivende kultur?</li>
+</ol>
+<p class="note">Antagelserne forklares i <a href="m6-assumptions.html">modul 6</a>. Den samme model kører i <a href="../model/model.py">Python</a> og <a href="../model/reliability-illusion.mdl">Vensim</a>.</p>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 · Feedbacksløjfer · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Modul 3: fem forstærkende og fire balancerende sløjfer. Slå dem fra én ad gangen, og se hvad der ændrer sig.">
+<link rel="alternate" hreflang="en" href="../m3-loops.html"><link rel="alternate" hreflang="es" href="../es/m3-loops.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m3">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Modul 3 af 6 · 15 minutter</p>
+<h1>Sløjfer, der lever af succes</h1>
+<p class="lede">Illusionen skyldes ikke én dårlig beslutning. Den opstår af flere feedbacksløjfer, som hver for sig giver mening, og som tilsammen trækker systemet af kurs.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>To slags sløjfer</h2>
+<p>En <b>forstærkende sløjfe</b> forstærker forandring: mere fører til mere. En opsparing med renter vokser hurtigere, jo større den bliver. En <b>balancerende sløjfe</b> modvirker forandring og trækker mod et mål, som en termostat.</p>
+<p>I denne model skubber de forstærkende sløjfer afhængigheden op og opdagelsen ned. De balancerende sløjfer burde fange problemerne. Men de forstærkende sløjfer svækker netop det signal, de balancerende sløjfer er afhængige af.</p>
+<h2>Sløjfekortet</h2>
+<p>Vælg en sløjfe for at fremhæve den. Et <b>+</b> på en pil betyder, at de to variable bevæger sig i samme retning. Et <b>−</b> betyder, at de bevæger sig i modsat retning. En sløjfe med et lige antal −-tegn er forstærkende; et ulige antal gør den balancerende.</p>
+</div>
+
+<div class="lab">
+<div class="chips" id="chips">
+<button data-loop="R1">R1 Selvtilfredshed</button>
+<button data-loop="R2">R2 Færdighedstab</button>
+<button data-loop="R3">R3 Ensretning</button>
+<button data-loop="R4">R4 Uigennemsigtighed</button>
+<button data-loop="R5">R5 Rettelsesspiral</button>
+<button data-loop="B1">B1 Fejlretning</button>
+<button data-loop="B2">B2 Synlige fejl</button>
+<button data-loop="B3">B3 Forstyrrelsesbremse</button>
+<button data-loop="B4">B4 Læring i krise</button>
+</div>
+<div class="cld" id="cld" data-labels='{"R":"Afhængighed af AI","PR":"Opfattet pålidelighed","VR":"Synlig pålidelighed","S":"Kontrol","J":"Dømmekraft","O":"Uigennemsigtighed","H":"Ensartethed","DF":"Opdagelsesandel","D":"Opdagede fejl","L":"Skjulte fejl","U":"Opdateringer","X":"Forstyrrelse"}'></div>
+<div id="loopdesc" class="box" aria-live="polite">
+<div data-loop="none"><p>Vælg en sløjfe ovenfor for at se, hvordan den virker.</p></div>
+<div data-loop="R1" hidden><p><b>R1 Selvtilfredshed (forstærkende).</b> Højere tillid betyder mindre kontrol, så en mindre andel af fejlene bliver fundet. Færre synlige fejl får AI'en til at se mere pålidelig ud, hvilket øger tilliden yderligere.</p></div>
+<div data-loop="R2" hidden><p><b>R2 Færdighedstab (forstærkende).</b> Tillid øger afhængigheden. De, der ikke længere beslutter, mister dømmekraft, så de kontrollerer dårligere, færre fejl bliver fundet, og AI'en ser endnu bedre ud.</p></div>
+<div data-loop="R3" hidden><p><b>R3 Ensretning (forstærkende).</b> Når afhængigheden vokser, samles virksomhederne om lignende modeller. Med mindre mangfoldighed i vurderingerne stikker færre fejl ud, AI'en ser bedre ud, og afhængigheden vokser igen.</p></div>
+<div data-loop="R4" hidden><p><b>R4 Uigennemsigtighed (forstærkende).</b> Jo flere beslutninger AI'en træffer, jo sværere er dens ræsonnement at efterprøve. Uigennemsigtighed mindsker opdagelsen, hvilket smigrer AI'en og inviterer til mere afhængighed.</p></div>
+<div data-loop="R5" hidden><p><b>R5 Rettelsesspiral (forstærkende).</b> Hver fundet fejl udløser rettelser og modelopdateringer, og hver opdatering kan indføre nye skjulte fejl. I denne model er sløjfen svag.</p></div>
+<div data-loop="B1" hidden><p><b>B1 Fejlretning (balancerende).</b> Jo flere skjulte fejl der er, jo flere bliver fundet og rettet, hvilket tømmer lageret. Det er hovedbremsen, og R1 til R4 svækker den ved at sænke opdagelsesandelen.</p></div>
+<div data-loop="B2" hidden><p><b>B2 Synlige fejl (balancerende).</b> Dette er sikkerhedsmekanismen, der burde virke: mere afhængighed skaber flere fejl, flere af dem bliver fundet, AI'en ser dårligere ud, og tillid og afhængighed falder. Den svigter, når andelen af fundne fejl falder hurtigere, end fejlene vokser.</p></div>
+<div data-loop="B3" hidden><p><b>B3 Forstyrrelsesbremse (balancerende).</b> Høj afhængighed gør et chok værre, gennem korrelerede beslutninger og skjulte fejl, og en alvorlig forstyrrelse ødelægger tilliden. Den virker kun, når der kommer et chok, så den virker sent og hårdt.</p></div>
+<div data-loop="B4" hidden><p><b>B4 Læring i krise (balancerende).</b> En forstyrrelse tvinger folk til at beslutte manuelt igen. Det genopbygger noget dømmekraft, så flere fejl bliver fundet, og den næste forstyrrelse bliver mindre.</p></div>
+</div>
+</div>
+
+<div class="prose">
+<h2>Eksperiment: slå sløjfer fra</h2>
+<p>En god måde at forstå en sløjfe på er at fjerne den og se, hvad der ændrer sig. Hver kontakt nedenfor bryder én forstærkende sløjfe ved at sætte dens nøgleeffekt til nul. Den svage linje er den fulde model.</p>
+</div>
+
+<div class="q">
+<p class="qq">Forudsig først: hvilken enkelt sløjfe mindsker mest, hvor kraftigt et chok forstærkes, hvis den fjernes?</p>
+<div class="opts">
+<button data-fb="Uden selvtilfredshed falder den værste forstærkning fra omkring 14 gange til omkring 10. Det hjælper, men andre sløjfer betyder mere for chok.">R1 Selvtilfredshed</button>
+<button data-fb="Uden færdighedstab bliver dømmekraften på 0,9, og forstærkningen falder til omkring 9 gange. En stor effekt, men ikke den største.">R2 Færdighedstab</button>
+<button data-ok data-fb="Uden ensretning falder forstærkningen fra omkring 14 gange til omkring 3. Chok gør mest skade, når alles beslutninger svigter på samme tid.">R3 Ensretning</button>
+<button data-fb="Uden uigennemsigtighed falder forstærkningen til omkring 8 gange. Meget, men ensretning betyder mere for chok.">R4 Uigennemsigtighed</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="sw">
+<label class="switch"><input type="checkbox" data-off="cS"><span><b>Bryd R1 Selvtilfredshed</b><small>Kontrollen falder ikke længere, når tilliden stiger</small></span></label>
+<label class="switch"><input type="checkbox" data-off="dJ"><span><b>Bryd R2 Færdighedstab</b><small>Dømmekraften svinder ikke længere, når den ikke bruges</small></span></label>
+<label class="switch"><input type="checkbox" data-off="tH"><span><b>Bryd R3 Ensretning</b><small>Virksomhedernes modeller forbliver lige så forskellige som i starten</small></span></label>
+<label class="switch"><input type="checkbox" data-off="kO"><span><b>Bryd R4 Uigennemsigtighed</b><small>AI'en bliver ikke sværere at efterprøve, når afhængigheden vokser</small></span></label>
+<label class="switch"><input type="checkbox" data-off="kU"><span><b>Bryd R5 Rettelsesspiral</b><small>Rettelser udløser ikke længere ekstra opdateringer</small></span></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="all">Bryd alle fem</button><button class="btn" id="none">Gendan alle</button></div>
+</div>
+<div>
+<div id="t3"></div>
+<div id="k3"></div>
+<div class="fig" id="f3"></div>
+<p class="note" id="n3"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>Det viser eksperimentet</h2>
+<ul>
+<li><b>Ingen enkelt sløjfe forklarer illusionen.</b> At bryde en hvilken som helst af dem mindsker kløften mellem tro og virkelighed, men ingen lukker den.</li>
+<li><b>Tilsammen gør de.</b> Bryd alle fem, og den største kløft falder fra 0,66 til 0,03: tilliden følger virkeligheden. Illusionen opstår af sløjfer, der virker sammen.</li>
+<li><b>Forskellige sløjfer betyder noget for forskellige skader.</b> Færdighedstab betyder mest for den menneskelige dømmekraft. Ensretning betyder mest for chok.</li>
+</ul>
+
+<div class="box lv-m">
+<p class="tag">For ledere: hvilke sløjfer kan du påvirke?</p>
+<div class="tw"><table>
+<thead><tr><th>Sløjfe</th><th>Greb</th><th>Eksempler</th></tr></thead>
+<tbody>
+<tr><td>R1 Selvtilfredshed</td><td>Kontrol, der ikke afhænger af tillid</td><td>Obligatoriske tilfældige gennemgange; kontrolindsats fastsat af en politik, ikke af hvor sikre folk føler sig</td></tr>
+<tr><td>R2 Færdighedstab</td><td>Bevidst øvelse</td><td>Rotationer, hvor teams beslutter uden AI; øvelser; "manuelle dage"</td></tr>
+<tr><td>R3 Ensretning</td><td>Mangfoldighed i modeller og data</td><td>En anden, anderledes model som udfordrer; undgå at hele netværket låses til én leverandør</td></tr>
+<tr><td>R4 Uigennemsigtighed</td><td>Mulighed for at efterprøve</td><td>Krav om forklaringer, beslutningslog og adgang til modellens adfærd i kontrakterne</td></tr>
+<tr><td>R5 Rettelsesspiral</td><td>Disciplin ved udgivelser</td><td>Test før udgivelse, trinvis udrulning og kontrolgrupper</td></tr>
+</tbody></table></div>
+<p>Ensretning ligger delvis uden for den enkelte virksomheds kontrol. Det er en risiko for hele branchen og dermed et emne for brancheorganisationer, tilsynsmyndigheder og store indkøbere.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For fagfolk: polaritet og metode</p>
+<p>Forbindelserne og deres polaritet, som de er implementeret i ligningerne:</p>
+<div class="eq">PR → R (+) via delegering         PR → S (−) selvtilfredshed, S = J·(1 − cS·PR)
+R → J (−) færdighedstab           J → S (+)
+R → O (+)  O = O0 + kO·R          R → H (+)  ensartetheden nærmer sig R
+S → DF (+), H → DF (−), O → DF (−)   DF = d0·(wS·S + wV·(1 − H))·(1 − O)
+DF → D (+), L → D (+)            D → L (−) fejlretning
+D → VR (−)  VR = 1/(1 + (D + F)/Dvis)   VR → PR (+) målsøgning
+D → U (+) → L (+)  rettelsesspiral   R → L (+) fejldannelse
+H·R, L → X (+)   X → PR (−)     X → J (+) læring i krise</div>
+<p>En sløjfes polaritet er produktet af forbindelsernes polariteter: R1 = (−)(+)(+)(−)(+) = +. At bryde en sløjfe betyder her at sætte én forstærkning til nul (cS, dJ, kO eller kU) eller at gøre ensretningen uendeligt langsom (tH → ∞). Denne "sløjfe-knockout" er enkel, men tilnærmet. De fleste variable ligger på flere sløjfer, så når en forbindelse brydes, forsvinder alle de sløjfer, der går gennem den. Til en formel analyse af sløjfedominans kan du bruge Loops that Matter-metoden (Schoenberg, Davidsen og Eberlein, 2020) eller egenværdi-elasticitetsanalyse.</p>
+<p><a href="../diagrams/causal-loop.html">Kausalarket fra version 1</a> (på engelsk) opregner alle 19 elementære cykler i den tidligere forbindelsestabel. De ni navngivne sløjfer her er de mekanismer, ligningerne i version 2 implementerer.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m3.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material docente · La ilusión de fiabilidad de la IA</title>
+<meta name="description" content="Material docente del curso sobre la ilusión de fiabilidad de la IA: planes de sesión, preguntas de debate, cuestionario, ejercicios, glosario y referencias.">
+<link rel="alternate" hreflang="en" href="../teach.html"><link rel="alternate" hreflang="da" href="../da/teach.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="teach">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Material docente</p>
+<h1>Para docentes y facilitadores</h1>
+<p class="lede">Todo lo necesario para impartir este curso en un aula, un taller o una sesión de consejo: planes, preguntas, un cuestionario, ejercicios y fuentes.</p>
+</div></header>
+
+<main class="band"><div class="wrap"><div class="prose">
+<h2>Objetivos de aprendizaje</h2>
+<p>Al terminar el curso, los participantes pueden:</p>
+<ol>
+<li>Explicar la diferencia entre errores encontrados y errores existentes, usando la idea de stocks y flujos.</li>
+<li>Describir al menos tres bucles de realimentación que hacen que la confianza en la IA se refuerce a sí misma.</li>
+<li>Explicar por qué el daño de un shock depende de cuándo ocurre.</li>
+<li>Comparar políticas por lo que cambian en la estructura, no solo por sus resultados.</li>
+<li>Nombrar los supuestos clave del modelo y decir cómo contrastarlos.</li>
+</ol>
+
+<h2>Planes de sesión</h2>
+<details open><summary>Público general · 45 minutos</summary>
+<ol>
+<li><b>5 min</b>: Pregunte «¿Cómo sabría si su IA está empeorando?». Recoja las respuestas.</li>
+<li><b>10 min</b>: Módulo 1. Todos responden la predicción antes de descubrir el resultado. Comenten por qué la mayoría elige «subió» o «se mantuvo».</li>
+<li><b>10 min</b>: Módulo 2. Reproduzcan el modelo juntos. Detengan en el año 5 y pregunten qué muestra el panel y cuál es la realidad.</li>
+<li><b>10 min</b>: Módulo 4. Pequeños grupos mueven el shock e informan de la peor amplificación que encuentran.</li>
+<li><b>10 min</b>: Debate: ¿dónde han visto algo que parecía ir bien hasta que de repente dejó de ir bien?</li>
+</ol>
+</details>
+<details><summary>Directivos · 90 minutos</summary>
+<ol>
+<li><b>10 min</b>: Módulo 1, con el nivel de directivo activado. Pida a los participantes que contrasten las señales de alerta con un sistema de IA que conozcan.</li>
+<li><b>15 min</b>: Módulo 3. Cada grupo toma un bucle de refuerzo y propone una palanca para él.</li>
+<li><b>25 min</b>: Módulo 5. Cada grupo diseña un paquete de políticas en el laboratorio de políticas y lo defiende con el gráfico de compromiso.</li>
+<li><b>15 min</b>: Módulo 6. Elijan los tres supuestos sobre los que más querrían datos, y digan quién en la organización tiene esos datos.</li>
+<li><b>25 min</b>: Plan de acción: una medición y una regla de decisión que introducir en 90 días.</li>
+</ol>
+</details>
+<details><summary>Estudiantes y especialistas · dos sesiones de 90 minutos</summary>
+<ol>
+<li><b>Sesión 1</b>: Módulos 1 a 3 en el nivel de especialista. Deduzcan a mano las polaridades de los bucles. Hagan el experimento de eliminación de bucles y expliquen cada resultado.</li>
+<li><b>Entre sesiones</b>: Ejercicios 1 y 2, en Python o en Vensim.</li>
+<li><b>Sesión 2</b>: Módulos 4 a 6. Presenten los resultados de los ejercicios. Debatan el supuesto A3 (confianza a partir del rendimiento visible) y propongan una formulación alternativa.</li>
+</ol>
+</details>
+
+<h2>Preguntas de debate</h2>
+<ol>
+<li>¿En qué sistemas de IA de su trabajo se ha vigilado el número de errores y en cuáles se ha medido su tasa de error?</li>
+<li>Si todo un sector usa el mismo modelo, ¿a quién le corresponde mantener la diversidad?</li>
+<li>Tras un shock, la confianza cae por debajo de la fiabilidad real. ¿Es un problema? ¿Qué cuesta?</li>
+<li>¿Es correcto alguna vez automatizar menos de lo que se podría? ¿Cómo se lo explicaría a un consejo?</li>
+<li>¿Qué supuesto del módulo 6 le parece menos convincente, y qué cambiaría si fuera falso?</li>
+</ol>
+
+<h2>Cuestionario</h2>
+<p id="score" class="note" aria-live="polite"></p>
+<div class="q"><p class="qq">1. El número de errores de la IA encontrados al año lleva cinco años estable. ¿Qué puede concluir?</p><div class="opts">
+<button data-fb="Errores encontrados = errores × parte encontrada. Una cifra estable encaja tanto con un sistema estable como con un problema creciente.">Que la fiabilidad de la IA es estable.</button>
+<button data-ok data-fb="La cifra mide la detección tanto como los errores. Necesita una estimación independiente.">Nada, sin saber cómo ha cambiado la parte de errores que se encuentra.</button>
+<button data-fb="Es posible, pero no se puede concluir de una cifra estable.">Que la IA está empeorando.</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">2. En términos de stocks y flujos, los errores ocultos son…</p><div class="opts">
+<button data-ok data-fb="Se acumulan: entran errores nuevos y salen los detectados y los revelados.">un stock</button>
+<button data-fb="Los errores detectados al año son un flujo. Los errores ocultos se acumulan.">un flujo</button>
+<button data-fb="Los errores ocultos cambian con el tiempo dentro del modelo.">una constante</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">3. La complacencia es un bucle de refuerzo porque…</p><div class="opts">
+<button data-fb="No en el modelo: la confianza aumenta la dependencia, y la opacidad se deriva de la dependencia, en otro bucle.">la confianza hace la IA más opaca</button>
+<button data-ok data-fb="Confianza → menos escrutinio → menos errores encontrados → la IA parece mejor → más confianza.">la confianza reduce la revisión, lo que oculta errores, lo que aumenta la confianza</button>
+<button data-fb="Las disrupciones reducen la confianza: es un efecto de equilibrio.">las disrupciones aumentan la confianza</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">4. ¿Qué bucle aumenta más la amplificación de un shock?</p><div class="opts">
+<button data-fb="Importa, pero no es el mayor efecto sobre los shocks.">Correcciones en cadena</button>
+<button data-fb="Importa, pero no es el mayor efecto sobre los shocks.">Complacencia</button>
+<button data-ok data-fb="Las decisiones correlacionadas hacen que todos fallen a la vez.">Homogeneización</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">5. ¿Por qué el mismo shock hace más daño en el año 10 que en el año 2?</p><div class="opts">
+<button data-ok data-fb="Los dos multiplicadores crecen durante los años tranquilos y se multiplican entre sí.">Porque la correlación y los errores ocultos se han acumulado</button>
+<button data-fb="En este experimento los shocks tienen el mismo tamaño.">Porque el shock es mayor</button>
+<button data-fb="El juicio importa para la recuperación, pero la amplificación viene de la correlación y los errores ocultos.">Porque la gente tiene más juicio</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">6. Una auditoría aleatoria por sí sola…</p><div class="opts">
+<button data-fb="Corrige errores, pero la autonomía sigue a la confianza.">detiene el ciclo de dependencia</button>
+<button data-ok data-fb="Es un sensor sin actuador: los errores bajan, pero la dependencia y la pérdida de destreza continúan.">reduce los errores ocultos pero no cambia la dependencia ni la pérdida de destreza</button>
+<button data-fb="En este modelo la auditoría no cuesta nada y no reduce la dependencia.">reduce la automatización</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">7. ¿Qué diferencia al gobernador de la auditoría?</p><div class="opts">
+<button data-fb="Usa la misma auditoría.">Que encuentra más errores</button>
+<button data-ok data-fb="Cierra un bucle de equilibrio: los errores medidos limitan la autonomía.">Que vincula la medición a la autonomía</button>
+<button data-fb="En este modelo cuesta autonomía, no dinero.">Que es más barato</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">8. ¿Por qué una auditoría intensiva parece tan buena en este modelo?</p><div class="opts">
+<button data-ok data-fb="Supuesto A20: no se modelan costes. Las auditorías reales cuestan tiempo y dinero.">Porque en el modelo las auditorías no cuestan nada</button>
+<button data-fb="No es así: con la auditoría sola el juicio se sigue desplomando.">Porque protege el juicio humano</button>
+<button data-fb="La auditoría no cambia el calendario de los shocks.">Porque evita los shocks</button></div><div class="fb"></div></div>
+
+<h2>Ejercicios</h2>
+<ol>
+<li><b>Recalibre la confianza.</b> Sustituya el supuesto A3 por su propia formulación, por ejemplo una confianza que también responda a informes de incidentes del sector. ¿Sobrevive la ilusión? (Python: modifique <code>t_adj</code> en <code>model.py</code>.)</li>
+<li><b>Añada costes.</b> Añada un beneficio por unidad de dependencia, un coste por unidad de tasa de auditoría y un coste por unidad de disrupción. Encuentre la mejor política y vea cómo cambia con la frecuencia de los shocks.</li>
+<li><b>Shocks endógenos.</b> Haga que la probabilidad de un shock crezca con la correlación de decisiones <i>H·R</i>. Haga 500 simulaciones aleatorias y compare la distribución de pérdidas con cada política.</li>
+<li><b>Dos empresas.</b> Divida el sector en una empresa prudente y otra agresiva. ¿Protege la empresa prudente al sector manteniendo la diversidad?</li>
+<li><b>Autocontaminación.</b> Active <i>kC</i> y encuentre el valor a partir del cual el sistema ya no se recupera tras un shock.</li>
+</ol>
+
+<h2>Glosario</h2>
+<dl>
+<dt><b>Stock</b></dt><dd>Algo que se acumula con el tiempo, como los errores ocultos o el juicio humano.</dd>
+<dt><b>Flujo</b></dt><dd>Una tasa que cambia un stock, como los errores encontrados al año.</dd>
+<dt><b>Bucle de refuerzo</b></dt><dd>Una cadena de causas que amplifica el cambio. Produce crecimiento o colapso.</dd>
+<dt><b>Bucle de equilibrio</b></dt><dd>Una cadena de causas que se resiste al cambio y tira hacia un objetivo.</dd>
+<dt><b>Retraso</b></dt><dd>El tiempo entre una causa y su efecto. Los retrasos en los bucles de equilibrio producen sobreoscilaciones.</dd>
+<dt><b>Fiabilidad percibida</b></dt><dd>Lo fiable que la gente cree que es la IA.</dd>
+<dt><b>Fiabilidad visible</b></dt><dd>Lo fiable que parece la IA a partir de los errores que la gente puede ver.</dd>
+<dt><b>Fiabilidad real</b></dt><dd>Lo fiable que es de verdad la IA, teniendo en cuenta todos sus errores, encontrados o no.</dd>
+<dt><b>Homogeneidad</b></dt><dd>Grado de similitud entre los sistemas de IA de las empresas. Una homogeneidad alta significa decisiones correlacionadas.</dd>
+<dt><b>Amplificación</b></dt><dd>Cuántas veces peor es un shock de lo que sería para un sistema limpio y diverso.</dd>
+<dt><b>Gobernador</b></dt><dd>Una política que limita la autonomía según los errores medidos, no según la confianza.</dd>
+<dt><b>Eliminación de bucles</b></dt><dd>Comprobar la importancia de un bucle quitando uno de sus enlaces.</dd>
+</dl>
+
+<h2 id="refs">Referencias</h2>
+<ul>
+<li>Bainbridge, L. (1983). Ironies of automation. <i>Automatica</i>, 19(6), 775–779.</li>
+<li>Bommasani, R., Creel, K. A., Kumar, A., Jurafsky, D. y Liang, P. (2022). Picking on the same person: Does algorithmic monoculture lead to outcome homogenization? <i>Advances in Neural Information Processing Systems</i>, 35.</li>
+<li>Casner, S. M., Geven, R. W., Recker, M. P. y Schooler, J. W. (2014). The retention of manual flying skills in the automated cockpit. <i>Human Factors</i>, 56(8), 1506–1516.</li>
+<li>Goddard, K., Roudsari, A. y Wyatt, J. C. (2012). Automation bias: a systematic review of frequency, effect mediators, and mitigators. <i>Journal of the American Medical Informatics Association</i>, 19(1), 121–127.</li>
+<li>Haldane, A. G. y May, R. M. (2011). Systemic risk in banking ecosystems. <i>Nature</i>, 469, 351–355.</li>
+<li>Kleinberg, J. y Raghavan, M. (2021). Algorithmic monoculture and social welfare. <i>Proceedings of the National Academy of Sciences</i>, 118(22), e2018340118.</li>
+<li>Leveson, N. G. (2011). <i>Engineering a Safer World: Systems Thinking Applied to Safety</i>. MIT Press.</li>
+<li>Parasuraman, R. y Manzey, D. H. (2010). Complacency and bias in human use of automation: an attentional integration. <i>Human Factors</i>, 52(3), 381–410.</li>
+<li>Rasmussen, J. (1997). Risk management in a dynamic society: a modelling problem. <i>Safety Science</i>, 27(2–3), 183–213.</li>
+<li>Schoenberg, W., Davidsen, P. y Eberlein, R. (2020). Understanding model behavior using the Loops that Matter method. <i>System Dynamics Review</i>, 36(2), 158–190.</li>
+<li>Sterman, J. D. (2000). <i>Business Dynamics: Systems Thinking and Modeling for a Complex World</i>. Irwin/McGraw-Hill.</li>
+</ul>
+
+<h2>Descargas</h2>
+<ul>
+<li><a href="../model/reliability-illusion.mdl">Modelo de Vensim</a> (se abre en Vensim PLE y posteriores)</li>
+<li><a href="../model/model.py">Modelo en Python</a> (solo biblioteca estándar; <code>python model.py --scenario all</code>)</li>
+<li>Datos de simulación en CSV: use «Descargar CSV» en el <a href="lab.html">laboratorio</a>.</li>
+</ul>
+
+<h2>Cómo citar</h2>
+<p>Sepulveda Estay, D. (2026). <i>The AI reliability illusion: an interactive system dynamics course</i>, versión 2 del modelo. Estay Dynamics. https://kathuman.github.io/Vensim-Experiments/26-12-AI-Reliability-Illusion/</p>
+</div></div></main>
+
+<nav id="pager" class="band" aria-label="Páginas"></nav>
+<footer class="band site"><div class="wrap note">Modelo de dinámica de sistemas de Daniel Sepulveda Estay, Estay Dynamics. Ilustrativo y sin calibrar; no es un pronóstico. Código bajo licencia MIT.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+</body>
+</html>

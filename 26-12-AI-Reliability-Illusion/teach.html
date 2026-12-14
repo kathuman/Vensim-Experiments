@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching kit · The AI reliability illusion</title>
+<meta name="description" content="Teaching kit for the AI reliability illusion course: lesson plans, discussion questions, quiz, exercises, glossary and references.">
+<link rel="alternate" hreflang="es" href="es/teach.html"><link rel="alternate" hreflang="da" href="da/teach.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="teach">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Teaching kit</p>
+<h1>For teachers and facilitators</h1>
+<p class="lede">Everything you need to run this course in a classroom, a workshop or a board session: plans, questions, a quiz, exercises and sources.</p>
+</div></header>
+
+<main class="band"><div class="wrap"><div class="prose">
+<h2>Learning objectives</h2>
+<p>After the course, participants can:</p>
+<ol>
+<li>Explain the difference between errors found and errors that exist, using the idea of stocks and flows.</li>
+<li>Describe at least three feedback loops that make trust in AI self-reinforcing.</li>
+<li>Explain why the damage from a shock depends on when it happens.</li>
+<li>Compare policies by what they change in the structure, not only by their results.</li>
+<li>Name the model's key assumptions and say how to test them.</li>
+</ol>
+
+<h2>Session plans</h2>
+<details open><summary>General audience · 45 minutes</summary>
+<ol>
+<li><b>5 min</b>: Ask "How would you know if your AI was getting worse?" Collect answers.</li>
+<li><b>10 min</b>: Module 1. Everyone answers the prediction before the reveal. Discuss why most people choose "it rose" or "stayed the same".</li>
+<li><b>10 min</b>: Module 2. Play the model together. Pause at year 5 and ask what the dashboard shows and what reality is.</li>
+<li><b>10 min</b>: Module 4. Let small groups move the shock and report the worst amplification they find.</li>
+<li><b>10 min</b>: Discussion: where have you seen something look fine until it suddenly wasn't?</li>
+</ol>
+</details>
+<details><summary>Managers and executives · 90 minutes</summary>
+<ol>
+<li><b>10 min</b>: Module 1, with the manager layer on. Ask participants to check the warning signs against one AI system they know.</li>
+<li><b>15 min</b>: Module 3. Groups take one reinforcing loop each and propose a lever for it.</li>
+<li><b>25 min</b>: Module 5. Each group designs a policy package in the policy lab and defends it using the trade-off chart.</li>
+<li><b>15 min</b>: Module 6. Choose the three assumptions you would most want data on, and say who in the organisation holds that data.</li>
+<li><b>25 min</b>: Action planning: one measurement and one decision rule to introduce within 90 days.</li>
+</ol>
+</details>
+<details><summary>Students and practitioners · two sessions of 90 minutes</summary>
+<ol>
+<li><b>Session 1</b>: Modules 1 to 3 at practitioner level. Derive the loop polarities by hand. Run the loop knockout experiment and explain each result.</li>
+<li><b>Between sessions</b>: Exercises 1 and 2 below, in Python or Vensim.</li>
+<li><b>Session 2</b>: Modules 4 to 6. Present the exercise results. Debate assumption A3 (trust from visible performance) and propose an alternative formulation.</li>
+</ol>
+</details>
+
+<h2>Discussion questions</h2>
+<ol>
+<li>Which AI systems in your work have the error counts been watched for, and which have had their error rate measured?</li>
+<li>If everyone in an industry uses the same model, whose job is it to keep diversity?</li>
+<li>After a shock, trust falls below actual reliability. Is that a problem? What does it cost?</li>
+<li>Is it ever right to automate less than you could? How would you explain that to a board?</li>
+<li>Which assumption in module 6 do you find least convincing, and what would change if it were wrong?</li>
+</ol>
+
+<h2>Quiz</h2>
+<p id="score" class="note" aria-live="polite"></p>
+<div class="q"><p class="qq">1. The number of AI errors found each year has been flat for five years. What can you conclude?</p><div class="opts">
+<button data-fb="Errors found = errors × share found. A flat count fits both a stable system and a growing problem.">The AI's reliability is stable.</button>
+<button data-ok data-fb="The count measures finding as much as errors. You need an independent estimate.">Nothing, without knowing how the share of errors found has changed.</button>
+<button data-fb="Possible, but not something you can conclude from a flat count.">The AI is getting worse.</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">2. In stock and flow terms, hidden errors are…</p><div class="opts">
+<button data-ok data-fb="They accumulate: new errors flow in, detected and revealed errors flow out.">a stock</button>
+<button data-fb="Detected errors per year is a flow. Hidden errors accumulate.">a flow</button>
+<button data-fb="Hidden errors change over time inside the model.">a constant</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">3. Complacency is a reinforcing loop because…</p><div class="opts">
+<button data-fb="Not in the model: trust raises reliance, and opacity follows from reliance, a different loop.">trust makes the AI more opaque</button>
+<button data-ok data-fb="Trust → less scrutiny → fewer errors found → AI looks better → more trust.">trust reduces checking, which hides errors, which raises trust</button>
+<button data-fb="Disruptions reduce trust: that is a balancing effect.">disruptions raise trust</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">4. Which loop most increases how badly a shock is amplified?</p><div class="opts">
+<button data-fb="It matters, but it is not the largest effect on shocks.">Fix churn</button>
+<button data-fb="It matters, but it is not the largest effect on shocks.">Complacency</button>
+<button data-ok data-fb="Correlated decisions mean everyone fails together.">Homogenisation</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">5. Why does the same shock do more damage in year 10 than in year 2?</p><div class="opts">
+<button data-ok data-fb="Both multipliers grow during the calm years and multiply each other.">Correlation and hidden errors have built up</button>
+<button data-fb="Shocks are the same size in this experiment.">The shock is bigger</button>
+<button data-fb="Judgment matters for recovery, but amplification comes from correlation and hidden errors.">People have more judgment</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">6. A random audit on its own…</p><div class="opts">
+<button data-fb="It corrects errors, but autonomy still follows trust.">stops the cycle of reliance</button>
+<button data-ok data-fb="It is a sensor without an actuator: errors fall, but reliance and skill decay continue.">reduces hidden errors but leaves reliance and skill decay unchanged</button>
+<button data-fb="In this model the audit costs nothing and does not reduce reliance.">reduces automation</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">7. What makes the governor different from the audit?</p><div class="opts">
+<button data-fb="It uses the same audit.">It finds more errors</button>
+<button data-ok data-fb="It closes a balancing loop: measured errors limit autonomy.">It links the measurement to autonomy</button>
+<button data-fb="It costs autonomy, not money, in this model.">It is cheaper</button></div><div class="fb"></div></div>
+<div class="q"><p class="qq">8. Why does an intensive audit look so good in this model?</p><div class="opts">
+<button data-ok data-fb="Assumption A20: costs are not modelled. Real audits cost time and money.">Because audits cost nothing in the model</button>
+<button data-fb="It does not: judgment still collapses under the audit alone.">Because it protects human judgment</button>
+<button data-fb="The audit does not change the shock schedule.">Because it prevents shocks</button></div><div class="fb"></div></div>
+
+<h2>Exercises</h2>
+<ol>
+<li><b>Recalibrate trust.</b> Replace assumption A3 with your own formulation, for example trust that also responds to industry incident reports. Does the illusion survive? (Python: edit <code>t_adj</code> in <code>model.py</code>.)</li>
+<li><b>Add costs.</b> Add a benefit per unit of reliance, a cost per unit of audit rate and a cost per unit of disruption. Find the best policy, and see how it changes with the frequency of shocks.</li>
+<li><b>Endogenous shocks.</b> Make the probability of a shock rise with decision correlation <i>H·R</i>. Run 500 random simulations and compare the distribution of losses under each policy.</li>
+<li><b>Two firms.</b> Split the industry into a cautious firm and an aggressive one. Does the cautious firm protect the industry by keeping diversity?</li>
+<li><b>Self-contamination.</b> Turn on <i>kC</i> and find the value at which the system no longer recovers after a shock.</li>
+</ol>
+
+<h2>Glossary</h2>
+<dl>
+<dt><b>Stock</b></dt><dd>Something that accumulates over time, such as hidden errors or human judgment.</dd>
+<dt><b>Flow</b></dt><dd>A rate that changes a stock, such as errors found per year.</dd>
+<dt><b>Reinforcing loop</b></dt><dd>A chain of causes that amplifies change. It produces growth or collapse.</dd>
+<dt><b>Balancing loop</b></dt><dd>A chain of causes that resists change and pulls towards a goal.</dd>
+<dt><b>Delay</b></dt><dd>Time between a cause and its effect. Delays in balancing loops cause overshoot.</dd>
+<dt><b>Perceived reliability</b></dt><dd>How reliable people believe the AI is.</dd>
+<dt><b>Visible reliability</b></dt><dd>How reliable the AI looks from the errors people can see.</dd>
+<dt><b>Actual reliability</b></dt><dd>How reliable the AI really is, given all its errors, found or not.</dd>
+<dt><b>Homogeneity</b></dt><dd>How similar AI systems are across firms. High homogeneity means correlated decisions.</dd>
+<dt><b>Amplification</b></dt><dd>How many times worse a shock is than it would be for a clean, diverse system.</dd>
+<dt><b>Governor</b></dt><dd>A policy that limits autonomy according to measured errors, not trust.</dd>
+<dt><b>Loop knockout</b></dt><dd>Testing a loop's importance by removing one of its links.</dd>
+</dl>
+
+<h2 id="refs">References</h2>
+<ul>
+<li>Bainbridge, L. (1983). Ironies of automation. <i>Automatica</i>, 19(6), 775–779.</li>
+<li>Bommasani, R., Creel, K. A., Kumar, A., Jurafsky, D., and Liang, P. (2022). Picking on the same person: Does algorithmic monoculture lead to outcome homogenization? <i>Advances in Neural Information Processing Systems</i>, 35.</li>
+<li>Casner, S. M., Geven, R. W., Recker, M. P., and Schooler, J. W. (2014). The retention of manual flying skills in the automated cockpit. <i>Human Factors</i>, 56(8), 1506–1516.</li>
+<li>Goddard, K., Roudsari, A., and Wyatt, J. C. (2012). Automation bias: a systematic review of frequency, effect mediators, and mitigators. <i>Journal of the American Medical Informatics Association</i>, 19(1), 121–127.</li>
+<li>Haldane, A. G., and May, R. M. (2011). Systemic risk in banking ecosystems. <i>Nature</i>, 469, 351–355.</li>
+<li>Kleinberg, J., and Raghavan, M. (2021). Algorithmic monoculture and social welfare. <i>Proceedings of the National Academy of Sciences</i>, 118(22), e2018340118.</li>
+<li>Leveson, N. G. (2011). <i>Engineering a Safer World: Systems Thinking Applied to Safety</i>. MIT Press.</li>
+<li>Parasuraman, R., and Manzey, D. H. (2010). Complacency and bias in human use of automation: an attentional integration. <i>Human Factors</i>, 52(3), 381–410.</li>
+<li>Rasmussen, J. (1997). Risk management in a dynamic society: a modelling problem. <i>Safety Science</i>, 27(2–3), 183–213.</li>
+<li>Schoenberg, W., Davidsen, P., and Eberlein, R. (2020). Understanding model behavior using the Loops that Matter method. <i>System Dynamics Review</i>, 36(2), 158–190.</li>
+<li>Sterman, J. D. (2000). <i>Business Dynamics: Systems Thinking and Modeling for a Complex World</i>. Irwin/McGraw-Hill.</li>
+</ul>
+
+<h2>Downloads</h2>
+<ul>
+<li><a href="model/reliability-illusion.mdl">Vensim model</a> (opens in Vensim PLE and later)</li>
+<li><a href="model/model.py">Python model</a> (standard library only; <code>python model.py --scenario all</code>)</li>
+<li>Simulation data as CSV: use "Download CSV" in the <a href="lab.html">lab</a>.</li>
+</ul>
+
+<h2>How to cite</h2>
+<p>Sepulveda Estay, D. (2026). <i>The AI reliability illusion: an interactive system dynamics course</i>, model version 2. Estay Dynamics. https://kathuman.github.io/Vensim-Experiments/26-12-AI-Reliability-Illusion/</p>
+</div></div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+</body>
+</html>

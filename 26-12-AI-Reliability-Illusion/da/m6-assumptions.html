@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 · Antagelser og begrænsninger · AI-pålidelighedsillusionen</title>
+<meta name="description" content="Modul 6: alle modellens antagelser forklaret i almindelige ord, med en følsomhedsanalyse, der viser, hvilke der betyder noget.">
+<link rel="alternate" hreflang="en" href="../m6-assumptions.html"><link rel="alternate" hreflang="es" href="../es/m6-assumptions.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m6">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Modul 6 af 6 · 20 minutter</p>
+<h1>Hvad modellen antager, og hvor meget det betyder</h1>
+<p class="lede">Enhver model er et sæt antagelser. Her er de alle, i almindelige ord, sammen med en test af, hvilke der ændrer konklusionerne.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Sådan læser du siden</h2>
+<p>Hver antagelse nedenfor fortæller, hvad modellen tager for givet, hvorfor det er plausibelt, og hvad der ville ændre sig, hvis det var forkert. Åbn en hvilken som helst for at se detaljerne. På fagpersonniveau ser du også ligningen og parameterværdierne.</p>
+<p>Modellen er <b>plausibel, ikke kalibreret</b>. Tallene er valgt, fordi de er rimelige, ikke estimeret ud fra data. Stol mere på formerne og på sammenligningerne mellem politikker end på et enkelt tal.</p>
+</div>
+
+<h2>Afgrænsning og struktur</h2>
+<details><summary>A1 · Én repræsentativ branche over 32 år</summary>
+<p>Modellen behandler en branche som én samlet beslutningstager. Alle beslutninger er ens, og "afhængighed" er den andel, AI træffer. Virksomhederne modelleres ikke hver for sig, så konkurrence, efterligning og forskelle mellem virksomheder er udeladt, undtagen gennem ensartetheden.</p>
+<p><b>Hvis det er forkert:</b> førende og efternølende virksomheder kan opføre sig forskelligt, og nogle få forsigtige virksomheder kan sikre en mangfoldighed, som den samlede model ikke fanger.</p>
+<p class="lv-p"><b>Tidsenhed:</b> år. <b>Horisont:</b> 32 år. Fem lagre plus to politiklagre.</p>
+</details>
+<details><summary>A2 · Folk delegerer efter, hvad de tror, ikke efter, hvad der er sandt</summary>
+<p>Beslutninger overgår hurtigere til AI, når den opfattede pålidelighed er høj, og tilbage til mennesker, når den er lav. Ingen i modellen kan se den faktiske pålidelighed direkte.</p>
+<p><b>Hvorfor det er plausibelt:</b> beslutninger om at tage teknologi i brug bygger på observeret præstation og omdømme, ikke på ukendte fejlrater.</p>
+<p><b>Hvis det er forkert:</b> hvis organisationer rutinemæssigt målte den faktiske pålidelighed, ville illusionen skrumpe. Det er præcis, hvad audit- og governor-politikkerne gør.</p>
+<div class="eq lv-p">delegering     = (1 − R) · kR · PR        kR  = 0,5 /år
+tilbagetagning = R · kRr · (1 − PR)        kRr = 0,6 /år</div>
+</details>
+
+<h2>Tillid</h2>
+<details><summary>A3 · Tilliden bevæger sig mod det, folk kan se, og hurtigere jo mere AI bruges</summary>
+<p>Den opfattede pålidelighed justeres mod den <i>synlige pålidelighed</i>, som falder, jo flere fejl der bliver fundet eller afsløret. Jo mere folk bruger AI'en, jo hurtigere justeres deres opfattelse, fordi de ser flere resultater.</p>
+<p><b>Hvorfor det er plausibelt:</b> folk bedømmer et system efter de fejl, de bemærker. Dette er kernen i illusionen: hvis opdagelsen falder, forbliver den synlige pålidelighed høj, mens den faktiske falder.</p>
+<p><b>Hvis det er forkert:</b> hvis tilliden også reagerede på andre oplysninger, for eksempel brancherapporter eller nærved-hændelser, ville kløften være mindre. Prøv at sænke tillidens læringshastighed i laboratoriet.</p>
+<div class="eq lv-p">d(PR)/dt = kT · (a0 + R) · (VR − PR) − PR · eX · X
+VR = 1 / (1 + (D + F) / Dvis)             kT = 1, a0 = 0,3, Dvis = 25 fejl/år</div>
+<p class="lv-p"><b>Ændret i version 2.</b> I version 1 voksede tilliden med brugen i et konstant tempo (en fast "opfattet præstation" på 1,2), uanset hvad AI'en faktisk gjorde. Nu skal tilliden fortjenes gennem synlig præstation, hvilket gør mekanismen eksplicit og testbar.</p>
+</details>
+<details><summary>A4 · I starten har folk for lidt tillid til AI'en</summary>
+<p>Kørslen starter med en opfattet pålidelighed på 0,5 og en faktisk på 0,77: en ny teknologi møder skepsis. Tilliden stiger derefter af gode grunde i omkring to år, før illusionen sætter ind.</p>
+<p><b>Hvis det er forkert:</b> at starte med for meget tillid, for eksempel på grund af leverandørens markedsføring, ville fremskynde illusionen. Startværdierne ændrer ikke det langsigtede mønster.</p>
+</details>
+<details><summary>A5 · Forstyrrelser ødelægger tilliden direkte</summary>
+<p>En forstyrrelse mindsker tilliden i forhold til sin alvor, oven i de fejl, den afslører.</p>
+<p><b>Hvorfor det er plausibelt:</b> kriser er iøjnefaldende. Folk reagerer på skaden, ikke kun på antallet af fejl.</p>
+<p class="lv-p">Tillidstab = PR · eX · X, med eX = 1,5.</p>
+</details>
+
+<h2>Fejl og opdagelse</h2>
+<details><summary>A6 · Den faktiske pålidelighed afhænger kun af skjulte AI-fejl</summary>
+<p>Den faktiske AI-pålidelighed falder jævnt, når de skjulte fejl vokser, og halveres, når de når referenceniveauet. Kvaliteten af de beslutninger, folk stadig træffer manuelt, indgår ikke.</p>
+<p><b>Hvis det er forkert:</b> et samlet mål, der omfattede menneskelige beslutninger, ville falde mindre ved lav afhængighed og mere, når den menneskelige dømmekraft er svækket.</p>
+<div class="eq lv-p">AR = 1 / (1 + L / Lref)                   Lref = 10 fejlenheder</div>
+</details>
+<details><summary>A7 · Nye fejl kommer fra modelopdateringer og en verden i forandring, i forhold til afhængigheden</summary>
+<p>Hver modelopdatering og hver ændring i omgivelserne kan indføre fejl, men kun i de beslutninger, AI'en faktisk træffer. Uden afhængighed opstår der ingen AI-fejl.</p>
+<div class="eq lv-p">fejldannelse = R · (U · eU + env) + kC · R · L      eU = 1,5, env = 4 /år</div>
+</details>
+<details><summary>A8 · Rettelser udløser flere opdateringer</summary>
+<p>Hver opdaget fejl øger opdateringsraten, og opdateringer kan indføre nye fejl. Denne "rettelsesspiral" er svag med standardværdierne.</p>
+<div class="eq lv-p">U = U0 · (1 + kU · D / Dref)                U0 = 2 /år, kU = 1, Dref = 10 /år</div>
+</details>
+<details><summary>A9 · Andelen af fundne fejl afhænger af kontrol, mangfoldighed og uigennemsigtighed</summary>
+<p>Fejl bliver fundet gennem menneskelig kontrol og gennem forskellige vurderinger i branchen. Uigennemsigtighed mindsker begge. Kontrol og mangfoldighed lægges sammen; uigennemsigtighed ganges på.</p>
+<p><b>Hvis det er forkert:</b> automatisk overvågning, der ikke afhænger af mennesker, ville svække illusionen. I modellen er det, hvad auditten gør.</p>
+<div class="eq lv-p">DF = d0 · (wS · S + wV · (1 − H)) · (1 − O)     d0 = 3 /år, wS = 0,6, wV = 0,4
+D  = (DF + audit) · L</div>
+</details>
+<details><summary>A10 · Selvtilfredshed: kontrollen falder, når tilliden stiger, og kræver dømmekraft</summary>
+<p>Kontrol er produktet af folks dømmekraft og deres vilje til at kontrollere. Viljen falder, når tilliden stiger.</p>
+<p><b>Dokumentation:</b> forskning i automationsselvtilfredshed og automationsbias (Parasuraman og Manzey, 2010; Goddard et al., 2012).</p>
+<div class="eq lv-p">S = J · (1 − cS · PR)                       cS = 0,8</div>
+</details>
+<details><summary>A11 · AI'en bliver sværere at efterprøve, jo flere beslutninger den overtager</summary>
+<p>Uigennemsigtigheden vokser lineært med afhængigheden: jo mere AI'en beslutter, jo færre forstår dens ræsonnement i sammenhæng.</p>
+<div class="eq lv-p">O = O0 + kO · R                            O0 = 0,2, kO = 0,6</div>
+</details>
+<details><summary>A12 · Branchen samles om lignende modeller, når afhængigheden vokser</summary>
+<p>Ensartetheden nærmer sig afhængighedens niveau over flere år, efterhånden som virksomhederne tager lignende leverandører, data og metoder i brug. Mangfoldigheden i vurderingerne er komplementet til ensartetheden.</p>
+<p><b>Dokumentation:</b> algoritmisk monokultur (Kleinberg og Raghavan, 2021) og ensretning af udfald (Bommasani et al., 2022).</p>
+<div class="eq lv-p">d(H)/dt = (min(R, Hcap) − H) / tH           tH = 4 år, Hcap = 1 (intet loft)</div>
+</details>
+<details><summary>A13 · Dømmekraften vokser med praksis og kriser og svinder ved manglende brug</summary>
+<p>Folk opbygger dømmekraft ved at træffe beslutninger og håndtere forstyrrelser. De mister den, når AI'en træffer beslutningerne.</p>
+<p><b>Dokumentation:</b> færdighedstab efter automation (Bainbridge, 1983; Casner et al., 2014, om pilotters manuelle færdigheder).</p>
+<div class="eq lv-p">d(J)/dt = (1 − J) · (kJ · max(1 − R, floor) + kX · X) − J · dJ · R
+kJ = 0,25 /år, kX = 0,12, dJ = 0,35 /år</div>
+</details>
+
+<h2>Chok</h2>
+<details><summary>A14 · Chok kommer udefra, på faste tidspunkter</summary>
+<p>To lige store chok kommer i år 10 og 22 og varer seks måneder hver. Deres tidspunkt afhænger ikke af systemet.</p>
+<p><b>Hvis det er forkert:</b> stærkt korrelerede systemer kan også gøre chok mere sandsynlige. Det ville gøre illusionen farligere, end den fremstår her.</p>
+</details>
+<details><summary>A15 · Korrelation og skjulte fejl mangedobler skaden</summary>
+<p>Et chok gør mere skade, når beslutningerne er korrelerede på tværs af virksomheder, og når mange fejl er skjulte. De to effekter ganges.</p>
+<div class="eq lv-p">X = chok · (1 + aC · H · R) · (1 + aL · L / Lref)    aC = 3, aL = 1</div>
+</details>
+<details><summary>A16 · Chok bringer skjulte fejl frem i lyset</summary>
+<p>Under et chok kommer skjulte fejl hurtigt frem, bliver rettet og tæller som synlige svigt. Det erstatter begrænsningen i version 1, hvor skjulte fejl aldrig viste sig som svigt.</p>
+<div class="eq lv-p">F = kF · L under et chok                        kF = 1 /år</div>
+</details>
+
+<h2>Andre forenklinger</h2>
+<details><summary>A17 · Fundne fejl rettes med det samme</summary>
+<p>En opdaget fejl forlader lageret med det samme. I virkeligheden tager rettelser tid, så de skjulte fejl ville være lidt højere end vist.</p>
+</details>
+<details><summary>A18 · Ingen selvforurening som standard</summary>
+<p>En AI, der gentrænes på udfald, som dens egne beslutninger har formet, kan fastlåse sine fejl. Denne sløjfe er med, men slået fra (kC = 0). Slå den til i laboratoriet for at se et hurtigere forfald.</p>
+<div class="eq lv-p">ekstra fejldannelse = kC · R · L               kC = 0 (prøv 0,1 til 0,2)</div>
+</details>
+
+<h2>Politikker</h2>
+<details><summary>A19 · Auditten er uafhængig; governoren handler på auditens estimat</summary>
+<p>Auditten finder fejl uanset folks tillid, færdigheder eller AI'ens uigennemsigtighed. Governoren sætter et loft over autonomien ud fra et forsinket estimat af de skjulte fejl, sænker det efter hver modelopdatering og giver overskydende beslutninger tilbage til mennesker inden for få måneder.</p>
+<p class="lv-p">Ligningerne står i <a href="m5-policies.html">modul 5</a>.</p>
+</details>
+<details><summary>A20 · Omkostninger og gevinster indgår ikke</summary>
+<p>Modellen tæller ikke de penge, automationen sparer, prisen på audits eller det økonomiske tab ved forstyrrelser. Den gennemsnitlige afhængighed bruges som et groft mål for, hvad en politik opgiver.</p>
+<p><b>Konsekvens:</b> en intensiv audit ser næsten gratis ud. Enhver virkelig beslutning kræver, at disse omkostninger lægges til.</p>
+</details>
+
+<h2>Tal og metode</h2>
+<details><summary>A21 · Værdierne er plausible, ikke estimerede</summary>
+<p>Hver parameter er valgt, fordi den er rimelig og gengiver det forventede mønster. Ingen er estimeret ud fra data. Følsomhedsanalysen nedenfor viser, hvilke der betyder mest.</p>
+</details>
+<details><summary>A22 · Euler-integration med ugentligt tidsskridt</summary>
+<p>Modellen løses i ugentlige skridt. Browser-, Python- og Vensim-versionerne bruger de samme ligninger.</p>
+<p class="lv-p">dt = 1/52 år. Resultaterne er stabile med mindre skridt; tjek det med <code>python model.py</code> og Vensim-modellen, som bruger de samme ligninger.</p>
+</details>
+
+<h2>Hvilke antagelser betyder noget? Følsomhedsanalyse</h2>
+<div class="prose">
+<p>Grafen ændrer hver parameter 25 % op og ned, én ad gangen, og viser, hvor meget resultatet flytter sig. Lange søjler er de antagelser, der betyder mest og har mest brug for data.</p>
+</div>
+<div class="lab">
+<div class="chips" id="metric"><button data-m="gap">Største kløft</button><button data-m="peak">Værste chokforstærkning</button><button data-m="lowJ">Laveste dømmekraft</button></div>
+<div id="kTor" class="key"><span><i style="background:var(--c1)"></i>−25 %</span><span><i style="background:var(--c2)"></i>+25 %</span></div>
+<div class="fig" id="tor" style="height:440px"></div>
+</div>
+
+<div class="prose">
+<p>Dernæst ændres alle parametre på én gang, tilfældigt, inden for ±25 %, i 300 kørsler. Båndene viser, hvor de midterste 50 % og 90 % af kørslerne ligger.</p>
+</div>
+<div class="lab">
+<div class="key"><span><i style="background:var(--c1)"></i><span id="mcPR"></span></span><span><i style="background:var(--c2)"></i><span id="mcAR"></span></span></div>
+<div class="fig" id="mc"></div>
+<p id="mcText" data-t="I {n} % af kørslerne er den største kløft mellem opfattet og faktisk pålidelighed over 0,3. Medianen for den største kløft er {m}."></p>
+</div>
+
+<div class="prose">
+<div class="box key">
+<p class="tag">Det siger analysen</p>
+<p>Illusionen er robust. Når alle parametre varierer tilfældigt med op til 25 %, divergerer tro og virkelighed stadig kraftigt i hver eneste kørsel. Kløftens størrelse afhænger mest af fire ting: hvor hurtigt AI'en bliver uigennemsigtig, når afhængigheden vokser, hvor mange synlige fejl der skal til for at ryste tilliden, hvor hurtigt beslutninger delegeres, og hvor stærk opdagelsen er fra starten. Det er de første antagelser, der bør efterprøves med data.</p>
+</div>
+
+<h2>Hvad der er ændret siden version 1</h2>
+<ul>
+<li><b>Tillid ud fra synlig præstation (A3).</b> Erstatter et konstant vækstled.</li>
+<li><b>Chok afslører skjulte fejl (A16).</b> Lukker en kendt begrænsning.</li>
+<li><b>Selvforurening kan slås til (A18).</b> Lukker den anden kendte begrænsning.</li>
+<li><b>Chokkenes tidspunkt og størrelse kan justeres (A14).</b></li>
+<li><b>To nye politikgreb:</b> et minimum af manuel praksis og et loft over ensartethed.</li>
+<li><b>Forstyrrelser angives som forstærkning</b> i forhold til et rent og mangfoldigt system, så tallet har en betydning.</li>
+</ul>
+<p>Hovedresultaterne har samme form som i version 1. Den største kløft er 0,66 mod 0,64; med governoren 0,15 mod 0,12.</p>
+
+<div class="box lv-m">
+<p class="tag">For ledere: spørgsmål, før man stoler på en model som denne</p>
+<ul>
+<li>Hvilke tre antagelser afhænger konklusionen mest af? (Her: hvor hurtigt AI'en bliver uigennemsigtig, og hvor mange synlige fejl der skal til for at ryste tilliden.)</li>
+<li>Hvilke data kunne vi indsamle for at efterprøve dem? (Logfiler over tilsidesættelser, auditstikprøver, færdighedsøvelser, leverandørkoncentration.)</li>
+<li>Ville politikanbefalingen ændre sig, hvis antagelserne var forkerte? (Her: for de fleste plausible værdier, nej.)</li>
+</ul>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For fagfolk: en kalibreringsplan</p>
+<ol>
+<li><b>Afhængighed:</b> andelen af AI-beslutninger, der accepteres uændret, ud fra beslutningslogfiler.</li>
+<li><b>Skjulte fejl:</b> blinde genbedømmelser af en tilfældig stikprøve for at estimere fejlraten og dermed <i>L</i>.</li>
+<li><b>Opdagelsesandel:</b> forholdet mellem fejl fundet i den daglige drift og fejl fundet af auditten.</li>
+<li><b>Opfattet pålidelighed:</b> korte brugerundersøgelser plus tilsidesættelsesrater som adfærdsmål.</li>
+<li><b>Dømmekraft:</b> pointgivne øvelser uden AI-støtte.</li>
+<li><b>Ensartethed:</b> leverandør- og modelkoncentration i netværket og korrelationen mellem virksomhedernes beslutninger.</li>
+</ol>
+<p>Tilpas med delvis modelkalibrering (én sektor ad gangen), og test derefter mod historiske data, ekstreme forhold og dimensionel konsistens (Sterman, 2000, kapitel 21). Lav følsomhedsanalyser af politikkonklusionerne, ikke kun af adfærden.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Sider"></nav>
+<footer class="band site"><div class="wrap note">System dynamics-model af Daniel Sepulveda Estay, Estay Dynamics. Illustrativ og ikke kalibreret; ikke en prognose. Koden er under MIT-licensen.</div></footer>
+<script src="../assets/i18n.js"></script><script src="../assets/model.js"></script><script src="../assets/ui.js"></script>
+<script src="../assets/pages/m6.js"></script>
+</body>
+</html>

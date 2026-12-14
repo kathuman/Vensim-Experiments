@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 · Feedback loops · The AI reliability illusion</title>
+<meta name="description" content="Module 3: five reinforcing loops and four balancing ones. Switch them off one by one and see what changes.">
+<link rel="alternate" hreflang="es" href="es/m3-loops.html"><link rel="alternate" hreflang="da" href="da/m3-loops.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m3">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Module 3 of 6 · 15 minutes</p>
+<h1>Loops that feed on success</h1>
+<p class="lede">The illusion is not caused by one bad decision. It comes from several feedback loops that each make sense and together pull the system off course.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>Two kinds of loop</h2>
+<p>A <b>reinforcing loop</b> amplifies change: more leads to more. Savings that earn interest grow faster the bigger they get. A <b>balancing loop</b> resists change and pulls towards a target, like a thermostat.</p>
+<p>In this model, reinforcing loops push reliance up and detection down. Balancing loops are supposed to catch problems. The trouble is that the reinforcing loops weaken the very signal the balancing loops depend on.</p>
+<h2>The loop map</h2>
+<p>Choose a loop to highlight it. A <b>+</b> on an arrow means the two variables move in the same direction. A <b>−</b> means they move in opposite directions. A loop with an even number of − signs is reinforcing; an odd number makes it balancing.</p>
+</div>
+
+<div class="lab">
+<div class="chips" id="chips">
+<button data-loop="R1">R1 Complacency</button>
+<button data-loop="R2">R2 Skill erosion</button>
+<button data-loop="R3">R3 Homogenisation</button>
+<button data-loop="R4">R4 Opacity</button>
+<button data-loop="R5">R5 Fix churn</button>
+<button data-loop="B1">B1 Error correction</button>
+<button data-loop="B2">B2 Visible errors</button>
+<button data-loop="B3">B3 Disruption brake</button>
+<button data-loop="B4">B4 Crisis learning</button>
+</div>
+<div class="cld" id="cld" data-labels='{"R":"AI reliance","PR":"Perceived reliability","VR":"Visible reliability","S":"Scrutiny","J":"Human judgment","O":"Opacity","H":"Homogeneity","DF":"Detection fraction","D":"Detected errors","L":"Hidden errors","U":"Model updates","X":"Disruption"}'></div>
+<div id="loopdesc" class="box" aria-live="polite">
+<div data-loop="none"><p>Choose a loop above to see how it works.</p></div>
+<div data-loop="R1" hidden><p><b>R1 Complacency (reinforcing).</b> Higher trust means less scrutiny, so a smaller share of errors is found. Fewer visible errors make the AI look more reliable, which raises trust further.</p></div>
+<div data-loop="R2" hidden><p><b>R2 Skill erosion (reinforcing).</b> Trust raises reliance. People who no longer decide lose judgment, so they scrutinise less well, fewer errors are found, and the AI looks better still.</p></div>
+<div data-loop="R3" hidden><p><b>R3 Homogenisation (reinforcing).</b> As reliance grows, firms converge on similar models. With less diversity of judgment, fewer errors stand out, the AI looks better, and reliance grows again.</p></div>
+<div data-loop="R4" hidden><p><b>R4 Opacity (reinforcing).</b> The more decisions the AI makes, the harder its reasoning is to inspect. Opacity cuts detection, which flatters the AI and invites more reliance.</p></div>
+<div data-loop="R5" hidden><p><b>R5 Fix churn (reinforcing).</b> Each error found triggers fixes and model updates, and each update can introduce new hidden errors. In this model the loop is weak.</p></div>
+<div data-loop="B1" hidden><p><b>B1 Error correction (balancing).</b> The more hidden errors there are, the more get found and fixed, which drains the stock. This is the main brake, and R1 to R4 weaken it by lowering the detection fraction.</p></div>
+<div data-loop="B2" hidden><p><b>B2 Visible errors (balancing).</b> This is the safeguard that should work: more reliance creates more errors, more of them get found, the AI looks worse, and trust and reliance fall. It fails when the share of errors found falls faster than errors grow.</p></div>
+<div data-loop="B3" hidden><p><b>B3 Disruption brake (balancing).</b> High reliance makes a shock worse, through correlated decisions and hidden errors, and a bad disruption destroys trust. It works only when a shock happens, so it acts late and hard.</p></div>
+<div data-loop="B4" hidden><p><b>B4 Crisis learning (balancing).</b> A disruption forces people to decide by hand again. That rebuilds some judgment, so more errors get found and the next disruption is smaller.</p></div>
+</div>
+</div>
+
+<div class="prose">
+<h2>Experiment: switch loops off</h2>
+<p>A good way to understand a loop is to remove it and see what changes. Each switch below cuts one reinforcing loop by setting its key effect to zero. The faint line is the full model.</p>
+</div>
+
+<div class="q">
+<p class="qq">Predict first: which single loop, when removed, most reduces how badly a shock is amplified?</p>
+<div class="opts">
+<button data-fb="Removing complacency cuts the worst amplification from about 14 times to about 10. It helps, but other loops matter more for shocks.">R1 Complacency</button>
+<button data-fb="Without skill decay, judgment stays at 0.9 and amplification falls to about 9 times. A big effect, but not the biggest.">R2 Skill erosion</button>
+<button data-ok data-fb="Without homogenisation, amplification falls from about 14 times to about 3. Shocks hurt most when everyone's decisions fail together.">R3 Homogenisation</button>
+<button data-fb="Removing opacity cuts amplification to about 8 times. Large, but homogenisation matters more for shocks.">R4 Opacity</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="lab grid2">
+<div class="panel" id="sw">
+<label class="switch"><input type="checkbox" data-off="cS"><span><b>Cut R1 Complacency</b><small>Checking no longer falls as trust rises</small></span></label>
+<label class="switch"><input type="checkbox" data-off="dJ"><span><b>Cut R2 Skill erosion</b><small>Judgment no longer decays when unused</small></span></label>
+<label class="switch"><input type="checkbox" data-off="tH"><span><b>Cut R3 Homogenisation</b><small>Firms' models stay as different as at the start</small></span></label>
+<label class="switch"><input type="checkbox" data-off="kO"><span><b>Cut R4 Opacity</b><small>The AI is no harder to inspect as reliance grows</small></span></label>
+<label class="switch"><input type="checkbox" data-off="kU"><span><b>Cut R5 Fix churn</b><small>Fixing errors no longer triggers extra updates</small></span></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="all">Cut all five</button><button class="btn" id="none">Restore all</button></div>
+</div>
+<div>
+<div id="t3"></div>
+<div id="k3"></div>
+<div class="fig" id="f3"></div>
+<p class="note" id="n3"></p>
+</div>
+</div>
+
+<div class="prose">
+<h2>What the experiment shows</h2>
+<ul>
+<li><b>No single loop explains the illusion.</b> Cutting any one of them narrows the gap between belief and reality, but none closes it.</li>
+<li><b>Together they do.</b> Cut all five and the largest gap falls from 0.66 to 0.03: trust tracks reality. The illusion comes from loops working together.</li>
+<li><b>Different loops matter for different harms.</b> Skill erosion matters most for human judgment. Homogenisation matters most for shocks.</li>
+</ul>
+
+<div class="box lv-m">
+<p class="tag">For managers: which loops can you influence?</p>
+<div class="tw"><table>
+<thead><tr><th>Loop</th><th>Lever</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>R1 Complacency</td><td>Checking that does not depend on trust</td><td>Mandatory random reviews; review effort set by policy, not by how confident people feel</td></tr>
+<tr><td>R2 Skill erosion</td><td>Deliberate practice</td><td>Rotations where teams decide without the AI; drills; "manual days"</td></tr>
+<tr><td>R3 Homogenisation</td><td>Diversity of models and data</td><td>A second, different model as a challenger; avoiding single-vendor lock-in across a network</td></tr>
+<tr><td>R4 Opacity</td><td>Inspectability</td><td>Explanation requirements, decision logs and access to model behaviour in contracts</td></tr>
+<tr><td>R5 Fix churn</td><td>Release discipline</td><td>Testing before release, staged roll-outs and holdback groups</td></tr>
+</tbody></table></div>
+<p>Homogenisation is partly outside any one firm's control. It is an industry-level risk, which makes it a topic for industry bodies, regulators and large buyers.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For practitioners: polarity and method</p>
+<p>The links and their polarities, as implemented in the equations:</p>
+<div class="eq">PR → R (+) via delegation        PR → S (−) complacency, S = J·(1 − cS·PR)
+R → J (−) skill decay             J → S (+)
+R → O (+)  O = O0 + kO·R          R → H (+)  homogeneity converges towards R
+S → DF (+), H → DF (−), O → DF (−)   DF = d0·(wS·S + wV·(1 − H))·(1 − O)
+DF → D (+), L → D (+)            D → L (−) correction
+D → VR (−)  VR = 1/(1 + (D + F)/Dvis)   VR → PR (+) goal seeking
+D → U (+) → L (+)  fix churn     R → L (+) error generation
+H·R, L → X (+)   X → PR (−)     X → J (+) crisis learning</div>
+<p>Loop polarity is the product of link polarities: R1 = (−)(+)(+)(−)(+) = +. Cutting a loop here means setting one gain to zero (cS, dJ, kO or kU) or making homogenisation infinitely slow (tH → ∞). This "loop knockout" test is simple but approximate. Most variables sit on several loops, so cutting a link removes every loop that passes through it. For formal loop dominance analysis, see the loops that matter method (Schoenberg, Davidsen and Eberlein, 2020) or eigenvalue elasticity analysis.</p>
+<p>The <a href="diagrams/causal-loop.html">version 1 causal loop sheet</a> lists all 19 elementary cycles of the earlier link table. The nine named loops here are the mechanisms that the equations in version 2 implement.</p>
+</div>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/m3.js"></script>
+</body>
+</html>

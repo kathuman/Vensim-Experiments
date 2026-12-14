@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 · The illusion · The AI reliability illusion</title>
+<meta name="description" content="Module 1: a dashboard that looks better every year. Predict what is really happening, then reveal it.">
+<link rel="alternate" hreflang="es" href="es/m1-illusion.html"><link rel="alternate" hreflang="da" href="da/m1-illusion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.dataset.level=new URLSearchParams(location.search).get('level')||localStorage.getItem('ri-level')||'g'}catch(e){}</script>
+</head>
+<body data-page="m1">
+<header class="band strip"><div class="wrap">
+<p class="kicker">Module 1 of 6 · 10 minutes</p>
+<h1>The dashboard that only gets better</h1>
+<p class="lede">You will look at what managers see, predict what is really happening, and then see the difference.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="prose">
+<h2>A story</h2>
+<p>You run planning at a large distributor. Ten years ago your team started using AI to set replenishment orders. At first people checked every order. The AI did well, so they checked fewer. Today it places most orders without anyone changing them.</p>
+<p>Every quarter you get the same report: how reliable people believe the AI is, how many AI errors were found, and what share of decisions the AI makes. Here is that report for the past ten years.</p>
+</div>
+
+<div class="lab" id="dash">
+<h3 id="dash-title" data-real="The dashboard and the reality">What the dashboard shows</h3>
+<div id="k1"></div>
+<div class="fig" id="f1"></div>
+<span class="ct" id="ct2"></span>
+<div id="k2"></div>
+<div class="fig sm" id="f2"></div>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="reveal" hidden></button></div>
+<p class="note" id="n1"></p>
+</div>
+
+<div class="q" data-reveal="riReveal">
+<p class="qq">Predict before you reveal: over these ten years, what happened to the actual reliability of the AI's decisions?</p>
+<div class="opts">
+<button data-fb="That is what the dashboard suggests, but the dashboard only counts errors that someone found.">It rose, in line with trust.</button>
+<button data-fb="The count of errors found did stay flat, but that measures finding, not errors.">It stayed about the same.</button>
+<button data-ok data-fb="Actual reliability peaked in the first year and fell for the next nine, while trust kept rising.">It fell steadily.</button>
+<button data-fb="This is the honest answer, and it is the problem: nothing on this dashboard can tell you. Now look at what the model says.">You cannot tell from this dashboard.</button>
+</div>
+<div class="fb"></div>
+</div>
+
+<div class="prose">
+<h2>What happened</h2>
+<p>In the first two years trust grew for good reasons: the AI really was more reliable than people expected. After that, actual reliability fell while trust stayed high. By year ten the AI was about a third as reliable as people believed, measured on the same scale.</p>
+<p>Then a disruption arrived: a port closure, a demand spike, a supplier failure. It revealed the hidden errors all at once. Trust collapsed, people took decisions back, and they found that their own skills had faded. A few years later the cycle started again.</p>
+
+<div class="box key">
+<p class="tag">The key idea</p>
+<p><b>Errors found = hidden errors × the share of them that gets found.</b> If the share found falls as fast as hidden errors grow, the number of errors found stays flat. The dashboard looks calm while the problem grows.</p>
+</div>
+
+<h2>Why fewer errors get found</h2>
+<p>Four forces reduce the share of errors that anyone notices, and all four grow with reliance on AI:</p>
+<ol>
+<li><b>Complacency.</b> When people trust a system, they check it less.</li>
+<li><b>Skill decay.</b> People who no longer make the decisions lose the judgment to spot a bad one.</li>
+<li><b>Homogenisation.</b> As more firms use similar models, fewer people in the industry see the problem differently, so fewer errors stand out.</li>
+<li><b>Opacity.</b> The more the AI decides, the harder its reasoning is to inspect.</li>
+</ol>
+<p>None of these is a mistake by anyone. Each is a sensible response to a system that seems to work. The illusion comes from the structure, not from carelessness. You will see that structure in <a href="m2-stocks-flows.html">module 2</a> and its feedback loops in <a href="m3-loops.html">module 3</a>.</p>
+
+<div class="box lv-m">
+<p class="tag">For managers: warning signs</p>
+<ul>
+<li>The count of AI errors found stays flat or falls while the share of decisions made by AI keeps rising.</li>
+<li>Staff override the AI less often each year, and fewer of them can explain why it decided what it did.</li>
+<li>Most of your competitors, or your suppliers' systems, run on the same few models or vendors.</li>
+<li>Error reviews happen only when someone complains, never on a random sample.</li>
+<li>After a model update, autonomy stays the same as before.</li>
+</ul>
+<p><b>A question to ask your team:</b> "How many errors does the AI make that nobody has found yet, and how do we know?" If the answer is a guess, you are watching the dashboard, not the system.</p>
+</div>
+
+<div class="box lv-p">
+<p class="tag">For practitioners: the reference mode</p>
+<p>Two measures sit on the same 0 to 1 scale. Actual AI reliability falls as hidden (latent) errors <i>L</i> grow. Visible reliability, which is what people can observe, falls as errors are detected (<i>D</i>) or revealed by a disruption (<i>F</i>):</p>
+<div class="eq">actual reliability  AR = 1 / (1 + L / Lref)           Lref = 10
+visible reliability VR = 1 / (1 + (D + F) / Dvis)     Dvis = 25
+detected errors     D  = detection fraction × L</div>
+<p>Perceived reliability moves towards <i>VR</i>, not <i>AR</i> (assumption A3 in <a href="m6-assumptions.html">module 6</a>). In the baseline run, <i>D</i> stays between 1.9 and 3.3 errors a year from year 1 to year 10 while <i>L</i> grows about fifteenfold, from 1.7 to 26.5. Perceived reliability starts below actual reliability (0.50 against 0.77) and the two lines cross in year 2.1. The reference mode is a growing divergence ended by a shock, followed by partial recovery and a repeat.</p>
+</div>
+
+<h2>Where have we seen this?</h2>
+<p>The model is abstract, but the pattern is well documented:</p>
+<ul>
+<li><b>Automation complacency.</b> Decades of research show that people monitor reliable automation less closely and miss its rare failures (Parasuraman and Manzey, 2010).</li>
+<li><b>The ironies of automation.</b> Automating the routine work removes the practice operators need for the rare situations where they must take over (Bainbridge, 1983). The loss of the Air France 447 flight in 2009 is often discussed as an example of degraded manual skills after an automation handover.</li>
+<li><b>Algorithmic monoculture.</b> When many decision makers use the same model, their errors become correlated, and the overall result can be worse even if each model is accurate (Kleinberg and Raghavan, 2021).</li>
+</ul>
+<p class="note">Full references are in the <a href="teach.html#refs">teaching kit</a>.</p>
+</div>
+</div></main>
+
+<nav id="pager" class="band" aria-label="Pages"></nav>
+<footer class="band site"><div class="wrap note">System dynamics model by Daniel Sepulveda Estay, Estay Dynamics. Illustrative and uncalibrated; not a forecast. Code under the MIT licence.</div></footer>
+<script src="assets/i18n.js"></script><script src="assets/model.js"></script><script src="assets/ui.js"></script>
+<script src="assets/pages/m1.js"></script>
+</body>
+</html>
